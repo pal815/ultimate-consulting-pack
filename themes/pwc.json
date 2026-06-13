@@ -1,0 +1,179 @@
+{
+  "firm": "PwC (Samil PwC / 삼일PwC — PwC Korea member firm), incl. Strategy& (PwC strategy consulting sub-brand)",
+  "era_note": "기본/우선 토큰은 현행 PwC 브랜드(2022+ 'The New Equation' 비주얼 시스템) 기준이다. 현행 시그니처는 단일 오렌지/탠저린 액센트(#FC5107 또는 레드시프트 #EF4B3D 계열) + 화이트 베이스 + 산세리프 본문 + 라운드 코너 색블록(또는 떠있는 오렌지 평행사변형 'dynamic mark') + 멀티컬러 누적 큐브 'pwc' 로고. 두 현행 덱이 주조색에서 갈린다: (a) AI Issue Brief는 #FC5107(탠저린), (b) Directorate Trend Report는 #EF4B3D(레드시프트). 둘 다 현행이며 같은 시스템의 톤 변주로 본다 — 기본 primary는 #FC5107로 두되 red_variant로 #EF4B3D를 제공. 분석 근거 덱은 현행 [AI Issue Brief]·[Directorate Trend Report]와 빈티지 [Strategy& 2017] 3종이 일차 근거이며, design_extract 폴더 세트에 함께 포함된 [거버넌스 포커스 2026.5 Vol.35](소스 폴더 pwc_kr_gov_focus_2026, 현행 오렌지+산스 덱)을 현행 표지 패턴 A(오렌지 평행사변형)의 추가 사례로 등재한다. 이 덱은 본문 p006에서 오렌지 라인 픽토그램 6개 행을 실제 사용하므로, 현행 PwC 덱이 라인/필 아이콘을 능동적으로 쓰는 반례 근거이기도 하다. 반대로 Strategy& 2017 화이트페이퍼는 빈티지/레거시(pre-2022, 2014~2022 Strategy&-under-PwC)로 세리프 타이포 + 딥 버건디(#7E0010) 액센트 + 풀블리드 다크 차콜(#221E1F) 표지 + 'ㄱ'자 코너 룰 + 앰퍼샌드(&) 원형 배지를 쓴다. 이 빈티지 언어는 현행 200장 템플릿에 섞지 말고 반드시 vintage_variant 키로 격리한다. 현행 우선 원칙: 빈티지 세리프+버건디는 'Strategy& vintage' 변형으로만 사용하고 기본값은 오렌지+산세리프+화이트.",
+  "colors": {
+    "primary": "#FC5107",
+    "primary_red_variant": "#EF4B3D",
+    "accent": "#FC5107",
+    "accent_secondary": "#FD7B39",
+    "background": "#FFFFFF",
+    "ink": "#051924",
+    "ink_alt": "#403F41",
+    "body_text": "#403F41",
+    "caption_grey": "#666666",
+    "caption_grey_alt": "#898B8E",
+    "charcoal_series": "#626366",
+    "grid_grey": "#EBEBEB",
+    "grid_grey_alt": "#E8E9EA",
+    "navy_screenshot": "#042C60",
+    "sky_blue": "#57ACFF",
+    "magenta_future": "#FD51BD",
+    "coral_tint": "#FFAA71",
+    "peach_panel": "#FCD8CA",
+    "peach_panel_lt": "#FDEAE1",
+    "salmon_tint": "#FFDCCE",
+    "coral_pink": "#FDB89C",
+    "orange_secondary_accent": "#F7901D",
+    "chart_series": ["#FC5107", "#626366", "#898B8E", "#FFAA71", "#57ACFF", "#F7901D"],
+    "chart_series_red_variant": ["#EF4B3D", "#626366", "#898B8E", "#FCD8CA", "#F7901D"],
+    "future_gradient": ["#FD51BD", "#FD8EF4", "#57ACFF"],
+    "table_header_fill": "#EBEBEB",
+    "table_header_fill_alt": "#E8E9EA",
+    "table_category_col_fill": "#FFDCCE",
+    "_color_roles": {
+      "#FC5107": "주조 액센트(PwC Orange/Tangerine) — 표지 색블록, 모든 차트 주시리즈, 강조 룰선, 키 데이터 라벨, 디바이더 거대 로마숫자. (AI Issue Brief)",
+      "#EF4B3D": "주조 액센트 레드 변주(레드시프트) — 차트 주시리즈, 챕터 밴드, 표지 색블록, 헤딩/번호배지. (Directorate Trend Report)",
+      "#FD7B39": "보조 오렌지(밝은 톤) — 차트 2차 시리즈/그라데이션 중간색",
+      "#051924": "잉크 다크네이비 — 헤딩/타이틀 텍스트, 풀폭 룰선(도표 상단경계), 다크 인포그래픽 배경",
+      "#403F41": "잉크/본문 텍스트 블랙 계열(타이틀·본문, Directorate Report)",
+      "#666666": "본문 보조 텍스트/캡션 그레이 — 차트 축 라벨, '자료:' 출처, 푸터 (AI Brief)",
+      "#898B8E": "미디엄 그레이 — 캡션/축라벨/푸터/키커, 차트 3차 시리즈 (Directorate)",
+      "#626366": "다크 그레이/차콜 — 차트 2차 비교 시리즈, 본문 강조 수치",
+      "#EBEBEB": "라이트 그레이 — 표 헤더 배경, 차트 그리드라인 베이스, 구분 룰선 (AI Brief)",
+      "#E8E9EA": "라이트 그레이 — 표 헤더 음영, 목차 패널 바탕 (Directorate)",
+      "#FFDCCE": "살구/코랄 틴트 — 표 좌측 '구분'열 셀 배경(카테고리 강조) (AI Brief 표 p018)",
+      "#FCD8CA": "연핑크/살몬 틴트 — Key Findings 패널, 라벨 띠 바탕, 면적 강조 배경 (Directorate)",
+      "#FDEAE1": "더 옅은 피치 틴트 — 2차 배경, 표 음영 (Directorate)",
+      "#042C60": "딥 네이비 — 제품 UI 스크린샷류 원본색 유지(Salesforce 등)",
+      "#57ACFF": "스카이 블루 — 차트 2차 범주, Future 그라데이션 끝색",
+      "#FD51BD": "마젠타/핫핑크 — 'Future' 확장 팔레트 네온 그라데이션 주색(AI 주제 인포그래픽)",
+      "#F7901D": "보조 액센트 오렌지 — 차트 4번째 시리즈/대비용(드물게)",
+      "#FFFFFF": "페이지/슬라이드 배경(전 페이지 지배)"
+    }
+  },
+  "typography": {
+    "family_hint": "현행(2022+): 전부 산세리프. 라틴 'Arial/Helvetica' 또는 본고딕/Noto, 한글 'Noto Sans KR/돋움' 계열. 단 AI Issue Brief는 표지·섹션 타이틀·'Contents'에 세리프(명조, Georgia/ITC Charter 계열) 디스플레이를 혼용하고 본문·캡션·차트라벨은 산세리프(혼합 서체 시스템). Directorate Report는 타이틀까지 전부 산세리프(세리프 없음). 폴백: 세리프 'Georgia', 산세리프 'Arial'.",
+    "scale": {
+      "cover_title": 46,
+      "section_number": 130,
+      "divider_title": 30,
+      "chapter_band_title": 32,
+      "action_title": 13,
+      "contents_title": 28,
+      "body": 11,
+      "exhibit_label": 13,
+      "data_label": 10,
+      "caption": 9,
+      "footnote": 9
+    },
+    "weights": "헤딩=Bold + 다크잉크(#051924/#403F41) 또는 흑. 키커=Bold + 오렌지(#FC5107/#EF4B3D). 본문=Regular + 잉크. 출처/푸터/캡션=Regular + 그레이(#666666/#898B8E). 차트 데이터라벨=Bold(시리즈 색). 본문 내 강조 수치(예 '36%')=Bold + 액센트색. AI Brief 디스플레이는 세리프 Bold, 본문은 산세리프 Regular/Bold 위계."
+  },
+  "geometry": {
+    "page_orientation": "portrait (A4 세로 / 7.5x10in 비율 마스터). 원본 셋이 전부 세로 리포트형 — 16:9 슬라이드 빌더에 이식 시 가구 규약만 유지하고 비율 재배치.",
+    "margin_pct": 12,
+    "margin_detail": { "left": 12, "right": 12, "top": 8, "bottom": 8 },
+    "title_band_pct": 19,
+    "rail": {
+      "note": "현행 본문에는 별도 색 밴드/사이드레일 없음 — 도표 상단 경계는 풀폭 가로 룰선(약 1.5~2.25pt, #051924)이 대신함. 챕터 오프너만 상단 풀폭 색 밴드(높이 18~20%, 우하단 모서리만 라운드).",
+      "chapter_band_height_pct": 19,
+      "chapter_band_rounded_corner": "bottom_right_only"
+    },
+    "split_ratios": [
+      "본문 1단(single column), 텍스트 폭 60~76%",
+      "표지/디바이더: 좌 카피 / 우 사진 (좌1/3 우2/3 또는 풀블리드 사진 + 색블록 오버레이)",
+      "Key Findings: 좌 텍스트 50~55% / 우 차트 45~50%",
+      "도표: 텍스트-엑시빗 상하 수직 스택(상단 본문 40~50% + 하단 도표 40%)",
+      "표 2열: 좌 '구분'열 18% / 우 '내용'열 82%"
+    ],
+    "footer": {
+      "left": "회사명 'Samil PwC' 또는 페이지번호 (그레이 9pt)",
+      "right": "페이지번호 또는 회사명 (그레이 9pt)",
+      "running_head": "현행 일부 덱: 우상단 2줄 우측정렬 미디엄그레이 러닝헤드('삼일PwC 거버넌스센터' / 리포트명), 좌상단 모서리 페이지번호",
+      "confidential": "없음",
+      "source": "도표 하단 좌측 '자료:'/'출처:' 그레이 소형 산세리프 1줄"
+    }
+  },
+  "cover_spec": "현행 표지 2패턴. [A. 사진 + 떠있는 오렌지 평행사변형] (AI Issue Brief p001): 밝은 자연광 실내 컬러 사진을 100% 풀블리드로 깔고, 사진 중앙~좌측을 가로지르는 오렌지(#FC5107) 평행사변형(rhomboid/슬래시) 색블록 2~3개를 우상향 사선(약 -10°, 폭 ~55%, y 58~70%)으로 겹쳐 띄운다(PwC dynamic mark — 최강 시그니처). 타이틀은 좌상단 1/3(y~30%, 폭 82%)에 다크잉크(#051924) 세리프 볼드 1줄. 그 아래 키커는 산세리프 볼드 오렌지 '연구원 ㅣ Issue Brief', 그 아래 그레이 'July 2025'. 로고는 좌상단(x8% y6%) 검정 'pwc' + 우측 오렌지 사선마크 + 국문 병기. [B. 사진 + 라운드 코너 색블록] (Directorate Report p001): 회의실/이사회실 스톡 사진을 하단 ~62%에 깔고, 상단 0~37% 높이에 우하단 모서리만 둥근 색블록(상부 #EF4B3D 레드 → 하부 차콜 세로 그라데이션 + 좌상단 옐로 악센트 스트립)을 얹어 타이틀 영역을 만든다. 타이틀은 블록 위 좌측정렬, 위→아래 [키커(작은 흰) → 메인타이틀(흰, 최대, 연도는 라이트웨이트) → 서브(중간 흰)]. 로고 락업은 페이지 최하단 좌측(멀티컬러 큐브 + 검정 'pwc' + 국문).",
+  "divider_spec": "현행 디바이더 2패턴. [A. 거대 오렌지 로마숫자 + 세리프 섹션명 + 하단 와이드 사진] (AI Brief p004): 상단 ~1/3에 대형 오렌지(#FC5107) 로마숫자 챕터 마커(I/II/III)를 세리프 초대형(높이 ~12%)으로 좌측정렬, 그 아래 다크잉크 세리프 볼드 섹션 타이틀 1줄(폭 75%), 페이지 하단 ~45% 영역에 풀폭 가로 밴드 컬러 사진(회의/태블릿 장면)을 좌우 마진폭에 맞춰 삽입. [B. 라운드 코너 색 밴드 챕터 오프너] (Directorate p006 '1. 구성'): 페이지 최상단에 풀폭 레드(#EF4B3D) 밴드(높이 18~20%, 우하단 모서리만 라운드)를 깔고 흰색 대형 'N. 제목'을 좌측정렬, 밴드 아래는 흰 본문. 본문 내부 서브섹션 마커는 가는 레드 톱-룰 + 레드 볼드 헤딩(또는 짧은 레드→투명 그라데이션 칩 띠).",
+  "motifs": [
+    "오렌지 평행사변형/슬래시 색블록(rhomboid dynamic mark) — 표지 최강 브랜드 시그니처(AI Brief)",
+    "거대 오렌지 로마숫자(I/II/III) — 섹션 오프너 챕터 마커",
+    "라운드 코너 색블록 — 한쪽 모서리만 둥근(우하단/좌상단) 레드 밴드/블록(표지·챕터 오프너, Directorate)",
+    "단일 액센트 규율 — 오렌지/레드 하나로 강조 통일, 본문은 거의 흑/백/회 무채색(미니멀 모노+1액센트)",
+    "네온 그라데이션 인포그래픽 — 다크 네이비 위 마젠타→코랄→블루(#FD51BD→#FD8EF4→#57ACFF) 글로우(AI/Future 주제 전용 확장 팔레트)",
+    "레드→차콜/레드→투명 그라데이션 띠(표지 색블록, Key Findings 단계 칩)",
+    "굵은 가로 룰선이 도표 상단 경계로 반복(AI Brief)",
+    "연핑크(#FCD8CA) 풀폭 라벨 띠 + 레드 원형 체크(✓) 아이콘으로 규준/항목 강조(Directorate)",
+    "라운드 사각 번호 배지(단계 1/2/3)",
+    "표: 좌 카테고리열 살구/코랄 틴트(#FFDCCE) + 헤더 라이트그레이(#EBEBEB) '컬러 좌열' 방식",
+    "직각 기반 도형 언어(표·룰선·블록 90°), 라운드는 색블록 모서리에만 최소 적용",
+    "밝은 자연광 풀컬러 인물/회의실 사진(듀오톤 아님), 표지·디바이더에만 사용",
+    "[아이콘 스코프] 본문에 라인/필 아이콘이 거의 없다는 판정은 문서화된 2개 덱(AI Issue Brief·Directorate)에 한정하며 '현행 PwC 전반'으로 일반화하지 말 것. 반례: [거버넌스 포커스 2026.5 Vol.35](pwc_kr_gov_focus_2026, 현행 오렌지+산스 덱)은 본문 p006에서 오렌지 라인 픽토그램 6개 행을 실제 사용 — 현행 PwC 덱도 라인 아이콘을 능동적으로 쓰는 사례가 존재함"
+  ],
+  "chart_rules": {
+    "gridlines": "옅은 회색(#EBEBEB/#E8E9EA) 최소. 가로 그리드라인 OFF가 기본, 하단 축선만 가는 회색 1선. 덤벨/도트플롯은 짝수 세로 그리드만 옅게.",
+    "data_labels": "ON — 핵심 값을 차트 안/막대 상단/항목 아래에 직접 표기. 주시리즈는 액센트색 볼드, 비교시리즈는 차콜/그레이 볼드. 거대 콜아웃 수치('96%','36%')는 액센트 볼드.",
+    "legend": "하단 중앙(또는 우측 세로) 컬러 정사각 칩 + 라벨. Y축 눈금/제목 생략(라벨로 대체), X축 카테고리 라벨만.",
+    "axes": "최소주의 — 차트 외곽선/박스/배경 제거(흰 캔버스), 불필요한 테두리 없음. y축은 카테고리 라벨로 대체.",
+    "frame": "Directorate형은 각 차트를 가는 회색/레드 테두리 사각(라운드) 프레임에 두고 좌상단 안쪽에 '[그림 N] 제목' 볼드. AI Brief형은 프레임 없이 차트 위 풀폭 가로 룰선 + '[도표N] 제목'.",
+    "emphasis": "주시리즈는 오렌지/레드 단색, 비교/2차 시리즈는 흰채움+오렌지테두리 마커(덤벨) 또는 라이트코랄(#FFAA71)/블루(#57ACFF)/차콜(#626366). 강조는 항상 액센트색 하나로 통일, 나머지는 무채색 유지.",
+    "chart_types": "막대(세로 클러스터·가로), 정규분포 산점도, 도트플롯/덤벨(채운점↔빈점을 오렌지 선으로 연결), 파이/도넛(강조 세그먼트 액센트 + 나머지 그레이, 중앙 큰 % 라벨 액센트 볼드), 컨셉추얼 다이어그램.",
+    "source_caption": "차트/표 위 '[도표N]/[그림N] 제목 (단위:…)', 차트/표 아래 좌측 '자료:'/'출처:' 그레이 소형."
+  },
+  "pptx_recipes": [
+    "[전역] 모든 슬라이드 배경 WHITE 고정. 색 토큰: ORANGE=#FC5107(주액센트), RED=#EF4B3D(레드변주), ORANGE_LT=#FD7B39, CORAL=#FFAA71, CORAL_TINT=#FFDCCE(표 좌열), PEACH=#FCD8CA(패널/라벨띠), INK=#051924, INK2=#403F41, GREY=#666666, GREY_MED=#898B8E, CHARCOAL=#626366, GRID=#EBEBEB, GRID2=#E8E9EA, NAVY=#042C60(스크린샷), MAGENTA=#FD51BD(Future), SKY=#57ACFF.",
+    "[표지 A] 슬라이드 폭/높이 100% 사진 picture, 그 위 오렌지 평행사변형을 freeform/parallelogram autoshape 2~3개(x 8%~63%, y 58%~70%, skew -10°, fill ORANGE, no line)로 겹쳐 배치. 타이틀 textbox x8% y30% w82% 세리프 볼드 INK 44~48pt. 키커 textbox 바로 아래 산세리프 볼드 ORANGE 14pt + 그 아래 GREY 날짜. 로고 좌상단 x8% y6%.",
+    "[표지 B] 하단 ~62% picture(스톡), 상단 0~37%H에 RECTANGLE(또는 ROUNDED_RECTANGLE 우하단만) 색블록 — RED 단색 또는 RED→CHARCOAL 세로 그라데이션(MSO_FILL.GRADIENT 2 stops). 타이틀 흰색 좌측정렬(키커 14pt / 메인 40pt Bold, 연도 Light / 서브 20pt). 로고 하단 8%H 밴드.",
+    "[디바이더 A] 좌상단 거대 로마숫자 textbox(세리프 볼드 ORANGE 130pt, x8% y8%), 아래 섹션명(세리프 볼드 INK 30pt), 하단 y55%~95% 풀폭 사진 picture(x8%~92%).",
+    "[디바이더 B / 챕터 오프너] 상단 0~19%H 풀폭 RED ROUNDED_RECTANGLE(우하단 라운드 adjustment), 흰 'N. 제목' 32pt Bold 좌측정렬 left8%W. 밴드 아래 흰 본문.",
+    "[본문 가구] 도표 상단 경계 = 풀폭 가로선 connector(좌마진~우마진, 2.25pt, INK). 그 아래 도표 타이틀 textbox 산세리프 볼드 INK 13pt '[도표N] 제목' + GREY '(단위:…)'. 출처 textbox 하단 좌측 산세리프 9pt GREY '자료:/출처: …'. 푸터 좌하단 회사명 GREY 9pt, 우하단 페이지번호 GREY 9pt. 러닝헤드는 우상단 2줄 우측정렬 GREY_MED 10pt(선택).",
+    "[본문 텍스트] 표준 좌12%/폭 76% 정렬 권장(원본의 잡지형 좌30% 비대칭 인덴트는 세로 리포트 전용이므로 슬라이드 템플릿에서는 표준화).",
+    "[표] 좌 '구분'열 18% + 우 '내용'열 82%. 헤더행 fill GRID(#EBEBEB) 볼드, 좌 카테고리열 셀 fill CORAL_TINT(#FFDCCE) 볼드 INK, 본문셀 fill WHITE 불릿(•) 텍스트, 행구분선 얇은 GREY. (Directorate형은 헤더 fill GRID2=#E8E9EA, 수치강조 RED Bold.)",
+    "[라벨 띠] 풀폭 PEACH(#FCD8CA) 사각 + 좌측 RED 원형 OVAL + 흰 '✓' + Bold 라벨(규준/항목 강조, Directorate).",
+    "[차트] 주시리즈 ORANGE/RED 단색, 비교시리즈는 흰채움+ORANGE테두리 마커(덤벨) 또는 CHARCOAL/GREY_MED. 그리드라인 GRID 0.5pt(가로는 OFF 기본), 데이터라벨 INK/시리즈색 볼드 직접표기, 범례 하단 컬러칩, 차트 외곽선 제거. Directorate형 차트는 가는 GRID2 테두리 ROUNDED_RECTANGLE 프레임 + 좌상단 '[그림 N]'. 도넛: 강조 세그먼트 RED + 나머지 GRID2, 중앙 큰 % 라벨 RED Bold.",
+    "[Future 인포그래픽] AI/혁신 주제 한정 — 다크 네이비(#051924) 배경 위 MAGENTA→코랄→SKY 그라데이션 글로우. 일반 본문에는 사용 금지(액센트 단일 규율 유지).",
+    "[규율] 강조는 항상 액센트색(ORANGE 또는 RED) 하나로 통일, 나머지는 흑/백/회 무채색. 라운드는 색블록 모서리에만, 표·룰선·차트 막대는 직각."
+  ],
+  "vintage_variant": {
+    "label": "Strategy& (PwC) — 2014~2022 빈티지/레거시. 현행 200장 템플릿에는 기본 사용 금지. 'Strategy& vintage' 변형으로만 격리 적용.",
+    "era_note": "2017 'Strategic performance measurement' 화이트페이퍼 기준. strategy& 소문자 세리프 워드마크 + 후행 앰퍼샌드(&), 구형 PwC 다색 픽셀큐브 로고, 딥 버건디 액센트, 전면 세리프 타이포. 현행 PwC는 이를 흡수하고 오렌지+산스+화이트로 전환했으므로 빈티지 언어는 격리.",
+    "colors": {
+      "dark": "#221E1F",
+      "accent_burgundy": "#7E0010",
+      "background": "#FFFFFF",
+      "title_on_dark": "#FFFFFF",
+      "body_text": "#656263",
+      "rule_grey": "#A09E9F",
+      "dotted_rule": "#CFCECE",
+      "box_fill": "#E6E4E2"
+    },
+    "typography": {
+      "family_hint": "전면 세리프(Strategy& 브랜드 세리프 ITC Charter 계열, 폴백 'Georgia'). 타이틀/헤딩=Bold ITALIC 세리프가 브랜드 핵심. 본문=Regular Roman 세리프(소프트 차콜 #656263). 산세리프('Arial')는 보조로만(이그지빗 라벨·SOURCE·푸터/페이지번호).",
+      "scale": { "cover_title": 48, "chapter_title": 26, "cover_subtitle": 22, "body": 8, "exhibit_label": 7, "footer": 5 },
+      "weights": "타이틀=Bold+Italic. 강조 본문(인물명/리드)=Bold Roman. 인용/도서명=Italic. 본문=Regular. 액센트 헤딩(Contacts/도시명/케이스스터디)만 버건디(#7E0010)."
+    },
+    "geometry": { "margin_pct": 7, "margin_detail": { "left": 7, "right": 7, "top": 6, "bottom": 6 }, "exec_band_height_pct": 12, "body_column": "좌 7%~62% 1단 텍스트", "right_vertical_rail_pct": 72, "exhibit_full_width_pct": 86 },
+    "cover_spec": "풀블리드 단색 다크 차콜(#221E1F)이 상단~중단을 덮고 높이 ~52% 지점에서 수평으로 끊겨 하단이 순백으로 전환되는 2-존 플랫 색 블로킹(사진/그라데이션 없음). 좌상단(x7% y6%) 'strategy&' 소문자 세리프 흰색. 타이틀 컬럼 좌28%~95%: 좌측 짧은 세로 hairline + 가로 hairline으로 'ㄱ'자 코너 프레임, 안에 메인타이틀 흰색 볼드 이탤릭 세리프(다크존), 경계 아래로 서브타이틀 검정 레귤러 세리프(화이트존). 다크/화이트 경계 좌측(x9%)에 버건디(#7E0010) 원형 디스크 + 흰 '&' 배지가 두 존을 꿰뚫는 앵커. 좌하단(x7% y6%) PwC 다색 픽셀큐브 + 'pwc' 검정.",
+    "divider_spec": "전용 풀페이지 디바이더 없음 — 챕터 헤딩 페이지가 대체. (A) Executive summary형: 상단 가는 다크 가로 룰 + 다크 차콜 가로 밴드(높이 ~12%) + 흰 이탤릭 세리프 타이틀 + 좌측 작은 버건디 '&' 배지. (B) 일반 챕터: 다크 밴드 없이 최상단 다크 가로 hairline + 좌끝 짧은 세로 마커('ㄱ'자 코너) + 크고 검정 볼드 이탤릭 세리프 타이틀, 본문 상단 28~33%부터. 케이스스터디는 버건디 이탤릭 헤딩 + 본문을 가로 룰로 위아래 가둠.",
+    "motifs": [
+      "앰퍼샌드 '&' 원형 배지 — 버건디 디스크 위 흰 '&'(최강 시그니처, 표지+헤딩 반복)",
+      "'ㄱ'자 코너 룰 — 가로 hairline + 좌측 짧은 세로 마커로 직각 코너가 타이틀 앵커",
+      "우측 세로 hairline 디바이더 — 본문 컬럼을 가르는 긴 수직 룰(폭 ~72% 지점)",
+      "다크 색블록 — 차콜 풀블리드(표지)·다크 헤딩밴드, 직각/하드엣지(배지의 원만 예외)",
+      "점선 룰(dotted rule) — 이그지빗 위아래 옅은 그레이 점선 구분",
+      "사진/아이콘/일러스트 0 — 픽토리얼은 PwC 픽셀큐브 로고뿐. 정보전달은 타이포 위계+색블록+룰선+그레이필 박스로만(editorial restraint)"
+    ],
+    "chart_rules": {
+      "type": "데이터 차트 거의 없음 — 컨셉추얼 다이어그램(2×2 매트릭스) 위주. 라이트그레이(#E6E4E2) 박스 4개 + 정중앙 버건디(#7E0010) 작은 사각('SPM' 흰 볼드 산스) 오버랩 '허브-앤-쿼드런트'. 그리드라인·축·범례 없음(라벨이 콘텐츠).",
+      "emphasis": "중심 버건디 1색만, 나머지 전부 그레이(1-accent 규율).",
+      "caption": "이그지빗 상단 이탤릭 'Exhibit N' 키커 + 볼드 로만 제목, 하단 우측 그레이 산스 'Source: PwC Strategy& experience and analysis', 이그지빗 전체를 위아래 옅은 그레이 점선 룰로 가둠."
+    },
+    "pptx_recipes": [
+      "[표지] 풀블리드 RECTANGLE 0~0.52H를 DARK(#221E1F)로 채움(line none), 0.52H~H 화이트. 좌상단(0.07W,0.06H) 'strategy&' 세리프 흰색 볼드. 타이틀박스 좌0.28W~0.95W: 다크존에 메인타이틀 흰색 볼드 ITALIC, 경계 아래 서브타이틀 검정 레귤러. (0.09W,0.50H) 지름≈0.06W OVAL 버건디 + 흰 '&'. 타이틀 좌측 가로 CONNECTOR hairline + 좌끝 짧은 세로 CONNECTOR로 'ㄱ' 코너. 좌하단 PwC 픽셀큐브 로고 이미지.",
+      "[본문 마스터] 외곽 마진 좌우7%/상하6%. 본문 textbox 좌0.07W~0.62W. 우측 세로 디바이더 = CONNECTOR(0.72W, 0.10H→0.92H, 0.75pt, DARK). 챕터 타이틀: 상단 가로 CONNECTOR(0.05W→0.95W, y≈0.07H) + 좌끝 짧은 세로 CONNECTOR('ㄱ' 코너) + 아래 검정 볼드 ITALIC 세리프. Executive summary형은 0~0.12H DARK 밴드 + 흰 이탤릭 타이틀 + 좌측 OVAL '&' 배지.",
+      "[이그지빗 2×2] RECTANGLE 4개 fill=BOXFILL(#E6E4E2) line none, 중앙 작은 RECTANGLE fill=ACCENT(#7E0010) 흰 볼드 산스 라벨. 위아래 점선 = CONNECTOR dash=DASH 색 DOT(#CFCECE). 상단 'Exhibit N'(italic)+제목(bold), 하단우측 'Source:'(산스 그레이).",
+      "[푸터] 좌·우 textbox에 'Strategy&'/페이지번호를 좌우 미러링(짝/홀 교대), 산스 작게 그레이.",
+      "[폰트] 세리프 'Georgia'(Charter 폴백) 또는 임베드 Strategy& 세리프, 산스 'Arial'. 타이틀은 모두 italic=True 적용이 브랜드 핵심."
+    ]
+  }
+}

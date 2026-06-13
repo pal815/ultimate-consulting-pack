@@ -1,0 +1,10 @@
+{
+  "name": "ultimate-consulting-pack",
+  "version": "0.1.0",
+  "description": "MBB/Big4 partner-grade decks with authentic firm graphic design: 8 pixel-measured firm themes (McKinsey/BCG/Bain/Deloitte/PwC/EY/KPMG/Accenture) that re-skin a 147-component MBB library in one call, firm-signature page furniture, a 200-slide catalog, a distilled MBB/Big4 reference library, and a visual-QA loop.",
+  "author": "pal815",
+  "keywords": ["slides", "presentation", "consulting", "mckinsey", "bcg", "bain", "deloitte", "pwc", "ey", "kpmg", "accenture", "pptx", "strategy", "template", "brand"],
+  "skills": ["./SKILL.md"],
+  "agents": ["./agents/deck-architect.md", "./agents/visual-qa.md"],
+  "commands": ["./commands/ultimate-consulting-pack.md"]
+}

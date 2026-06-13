@@ -1,0 +1,15 @@
+{
+  "name": "pal815-skills",
+  "owner": "pal815",
+  "metadata": {
+    "description": "Personal Claude Code skills by pal815",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "ultimate-consulting-pack",
+      "source": "./",
+      "description": "MBB/Big4 partner-grade deck generator with 8 pixel-measured firm themes, firm-signature page furniture, a 147-component MBB library, a 200-slide catalog, and a visual-QA loop."
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "firm": "EY (Ernst & Young)",
+  "era_note": "분석 덱들이 서로 다른 EY 브랜드 세대 및 표지 처리를 보여준다. 주의 — '현행=트루블랙+스펙트럼' vs '빈티지=회백 헥사곤'의 2분법은 과단정이다. 라이브러리의 ey_fed_trends_2024(2024, 현행 세대) 덱이 이 2분법을 반증한다: fed_trends 표지(p001)는 블랙 캔버스도 헥사곤도 아닌 '라이트 그레이/다크슬레이트(#2D2D38) 배경 + 유리건물 사진 + 좌측 타이틀/우측 인트로'의 16:9 가로 레이아웃이며, 옐로는 #FFD400/#FFE600 빔 로고로만 쓰이고 태그라인은 'Building a better working world'(현행 세대 덱에도 잔존). 즉 '현행=AI덱 black+spectrum'은 thought-leadership PDF 1종(Navigating AI transformation)의 처리일 뿐 현행 EY의 유일 표지 시스템이 아니다. (1) 현행 브랜드(2022+, default) — 트루 블랙 캔버스 + EY Spectrum 풀스펙트럼 그라데이션 블롭(노랑→주황→핑크/마젠타→블루→시안), 'Shape the future with confidence'(2023~), 'ey.ai enabling transformation' 서브브랜드 로크업. 근거 덱 = 'Navigating AI transformation'(2024) thought-leadership PDF. 단 현행 세대 안에도 (1b) '라이트-bg 가로(16:9) 변종'(ey_fed_trends_2024형: 라이트 그레이~다크슬레이트 #2D2D38 배경, 유리건물 사진, 좌 타이틀/우 인트로, 옐로 빔 로고 + 'Building a better working world')이 공존한다 — 블랙+스펙트럼만이 현행이 아님. (2) 빈티지(pre-2022, vintage_variant): 2013~2019 구 브랜드 — 노란 사선 빔 로고 + 'Building a better working world' 태그라인, 회백색 헥사곤 음각 패턴 표지, 옐로+틸(#00A3AE)+그레이 차트 팔레트. 근거 덱 = 'Managing Transformation' Ontario 정부 리포트(2018). 200장 현행 템플릿은 colors/typography/cover_spec의 현행 값(default)을 우선 사용하고, 빈티지 전용 색·로고·표지 처리는 'vintage_variant' 키에 분리 보존하되 로고/태그라인/표지처리는 현행으로 교체할 것. 단 빈티지의 '레이아웃·차트·색운용 원리'(옐로 1차 강조 + 틸 2차 + 그레이 중립, 섹션 칩/모자이크, 아이디어 카드)는 현행 템플릿에서도 차용 가능.",
+  "subbrand_note": "EY-Parthenon은 별도 블루-액센트 서브브랜드다. 검증 폴더 ey_parthenon_mass_2018(EY-Parthenon 서브브랜드) 기준: 주조 액센트가 EY Yellow가 아니라 블루(#5DADE0, 샘플 p006/p008/p009/p013에서 반복 검출)이고, 로고도 'EY-PARTHENON'(블루 파르테논 아이콘)이며, 표지는 사진 위 블루 사이드바 구조다. EY Yellow는 사실상 미출현. 따라서 이 design_tokens(EY 본브랜드 옐로 토큰)는 EY-Parthenon 자료에 적용 금지 — EY-Parthenon은 블루-액센트 서브브랜드로 별도 토큰화할 것.",
+
+  "colors": {
+    "primary": "#FFE600",
+    "accent": "#FFE600",
+    "background": "#000000",
+    "background_content": "#FFFFFF",
+    "ink": "#000000",
+    "ink_inverse": "#FFFFFF",
+    "label_band": "#4B4D42",
+    "label_band_ink": "#FFFFFF",
+    "caption": "#747480",
+    "deep_navy": "#06263B",
+    "spectrum": ["#FFE600", "#FE6D00", "#D76388", "#0099DC", "#006B8B"],
+    "spectrum_order_note": "위 배열은 '브랜드 스펙트럼 구성색' 목록일 뿐, 페이지의 공간 색순서를 단정하지 말 것. 그라데이션 블롭의 색 배치는 페이지별로 가변(표지≠백커버)이다: 표지(p001)는 좌상 노랑→중앙 주황/핑크→우측 블루이고, 백커버(p007)는 핑크/마젠타·오렌지 우세(#D76388, #D06C2E, #E28574 검출, 블루/시안 약함). 코어 HEX 자체는 모두 ±10 통과하므로 색 자체는 신뢰하되 '노랑→…→시안' 단일 순서 서술은 과일반화다.",
+    "chart_series": ["#FFE600", "#4B4D42", "#0099DC", "#FE6D00", "#D76388", "#747480"],
+    "_role_notes": {
+      "#FFE600": "EY Yellow — 1989년부터 유지된 코어 브랜드 시그니처. 주조 액센트 단색. 표지 프레임/3-도트/로고, 사진 위 노란 그리드·웨이브 라인, 카드 좌측 룰선, 차트 1차 시리즈. 강조는 항상 이 단색 옐로로만.",
+      "#000000": "트루 블랙 — 현행 표지·백커버·사진페이지 상단 캔버스 풀블리드 배경. 화이트 캔버스에서는 본문 텍스트색.",
+      "#FFFFFF": "본문 콘텐츠 페이지 배경(오프화이트~화이트, 관찰 변종 #FAFAF8) + 다크/사진 캔버스 위 본문·라벨 텍스트색.",
+      "#FE6D00": "스펙트럼 오렌지 — 표지/백커버 그라데이션 블롭, 카드 룰선 액센트(변종 #FE7900).",
+      "#0099DC": "스펙트럼 블루/시안 — 표지/백커버 블롭(딥 변종 #006B8B).",
+      "#D76388": "스펙트럼 핑크/마젠타 — 백커버 블롭(변종 #E28574).",
+      "#4B4D42": "다크 슬레이트 그레이 — 본문 그레이 라벨 블록/카드 타이틀 밴드 배경(Key takeaways 라벨 등; 변종 #2B352D/#2D2D38).",
+      "#06263B": "보조 다크 네이비/틸 — 사진 톤·딥 백그라운드 음영(변종 #303E41).",
+      "#747480": "중간 그레이 — 캡션·푸터 텍스트·서브 라벨(변종 #9E9EA3)."
+    }
+  },
+
+  "typography": {
+    "family_hint": "EY Interstate (humanist sans, 약간 컨덴스트한 캡, 명료한 a/g). 전 페이지 산세리프 단일 패밀리, 세리프 미사용. 폴백: Arial / Helvetica Neue.",
+    "scale": {
+      "cover_title": 28,
+      "action_title": 32,
+      "page_title": 24,
+      "card_label": 12,
+      "body": 11,
+      "caption": 8,
+      "footnote": 8
+    },
+    "scale_note": "분석은 상대비로 제시(본문=1.0 기준): 표지 타이틀 ≈ 2.6x, 섹션오프너/액션 타이틀 ≈ 2.8x, 페이지 타이틀('Key takeaways:') ≈ 2.2x, 라벨/카드 헤더 ≈ 1.1x(볼드 화이트), 본문 1.0, 푸터/캡션 ≈ 0.55x. pt 값은 본문 11pt 기준 환산 추정치이며 A4 세로(9.84x13.9in) 비율에 맞춰 조정.",
+    "weights": "타이틀·섹션헤더·라벨/카드헤더 = Bold; 본문 = Regular/Light; 푸터·캡션 = Regular(빈티지는 러닝헤드/캡션/출처를 Regular Italic 그레이). 화이트 캔버스=블랙 본문, 블랙/사진 캔버스=화이트 본문.",
+    "alignment": "전부 좌측정렬. 예외: 푸터만 우측정렬(빈티지 Figure 캡션은 중앙 이탤릭)."
+  },
+
+  "geometry": {
+    "page_format": "A4 세로형(portrait). 권장 슬라이드 사이즈 9.84x13.9in 또는 비례 적용; 모든 좌표는 슬라이드 폭W·높이H 대비 비율로 산출.",
+    "margin_pct": 7,
+    "margin_detail": { "left_right": 7.5, "top": 5, "bottom": 5 },
+    "title_band_pct": 0,
+    "title_band_note": "현행 콘텐츠 페이지는 풀폭 타이틀 밴드 없음 — 블랙 볼드 페이지 타이틀을 상단 마진(y 5~8%)에 좌측정렬, 룰선 없음. 라벨 밴드는 콘텐츠 항목 단위의 다크 슬레이트(#4B4D42) 솔리드 직사각 블록으로만 존재. (빈티지 예외: 아이디어 카드 페이지는 풀폭 옐로 타이틀 밴드, 높이 ≈ 페이지의 3%.)",
+    "rail": null,
+    "rail_note": "좌측 컬러 레일 없음. 좌측 구획은 콘텐츠 페이지의 그레이 라벨 블록 컬럼(폭 ≈ 20%)이 대체.",
+    "split_ratios": [0.38, 0.62],
+    "split_ratios_note": "섹션오프너/사진페이지의 수직 텍스트-엑시빗 분할: 상단 텍스트존 30~40% / 하단 풀블리드 사진존 60~70%. 표지·백커버는 그리드 없는 자유 배치.",
+    "columns": {
+      "content_label_zigzag": { "label_col_pct": 20, "body_col_pct": 75, "note": "p003형: 좌 그레이 라벨 블록 + 우 불릿 본문, 라벨 좌/우 지그재그 교차." },
+      "card_grid": { "cols": 2, "rows": 3, "card_w_pct": 46, "gutter_pct": 4, "note": "p005형 2x3 카드 그리드." }
+    },
+    "footer": {
+      "y_pct": 97,
+      "align": "right",
+      "color": "#747480",
+      "size_pt": 8,
+      "content": "문서 풀타이틀(우측정렬) + 페이지번호(우하단). 기밀표기 없음. 헤어라인 룰 없이 여백 분리.",
+      "vintage_note": "빈티지 푸터는 3분할 — 좌 'EY – All Rights Reserved' / 중앙 러닝타이틀 / 우 페이지번호(번호 왼쪽에 폭 2pt 옐로 세로 사각 틱 '| 8'). 우상단 러닝헤드는 이탤릭 9pt 그레이 '<Letter> | <Section>'."
+    }
+  },
+
+  "cover_spec": "현행(default): 트루 블랙(#000000~#040905) 풀블리드 캔버스. 하단 약 45% 영역에 EY Spectrum 그라데이션 블롭(좌상 노랑#FFE600→주황#FE6D00→핑크/마젠타#D76388→블루#0099DC→시안, 가우시안 블러로 경계 없이 융합, 위로 갈수록 블랙에 흡수) — python-pptx 멀티스톱 한계상 미리 렌더한 PNG를 insert_image(폭100%×높이45%, 하단정렬). 타이틀은 좌상~중앙(y 22~48%)에 노란 ㄱ자/오픈 사각 프레임(상변+좌변만, 선두께 ~4px, 프레임 자체에 노랑→마젠타 그라데이션)이 감싸고, 그 안에 화이트 산세 볼드 타이틀 좌측정렬 4행. 타이틀 아래 'ey.ai enabling transformation' 로크업. 좌하단(y ~50%)에 노란 3-도트 사각 모티프 + 화이트 소문자 캡션. 우하단(y ~90%)에 EY 옐로우 빔 로고 + 'Shape the future with confidence' 화이트 태그라인. 색블로킹 = 블랙 캔버스 100% + 하단 그라데이션 블롭 + 노란 프레임만.",
+  "cover_spec_note": "빈티지 표지 처리는 vintage_variant.cover_spec 참조(현행 템플릿에는 사용하지 말 것).",
+
+  "divider_spec": "현행 섹션 디바이더/챕터 오프너(p004형): 상단 ~38% 화이트/밝은 영역에 블랙 볼드 산세 대형 타이틀 좌측정렬 2행 + 그 아래 그레이 인트로 문단. 하단 ~62% 풀블리드 컬러 사진. 사진 위에 EY 시그니처 노란색(#FFE600) 자유곡선 웨이브/등고선(데이터·흐름 은유)을 오버레이. 텍스트존과 사진존은 룰선 없이 자연 분할. 백커버(p007)는 블랙 + 우측 그라데이션 블롭 + 화이트 법무 텍스트로 클로징 디바이더.",
+
+  "motifs": [
+    "EY Spectrum Gradient 블롭 — 노랑→주황→핑크/마젠타→블루→시안 풀스펙트럼을 블랙 위에 소프트 가우시안 블러로 번지게 한 표지·백커버 핵심 모티프(현행).",
+    "노란 ㄱ자/오픈 사각 프레임 — 표지 타이틀을 감싸는 상변+좌변만의 열린 직각 프레임(자체 노랑→마젠타 그라데이션).",
+    "노란 자유곡선 웨이브/등고선 — 사진 위 여러 가닥 노란 라인(#FFE600), 데이터/흐름 은유.",
+    "노란 3-도트 사각 모티프 — 표지·본문에 반복되는 작은 정사각 3개.",
+    "직각 도형 언어 — 100% 샤프 엣지(라벨 블록·카드·프레임 모두 라운드 코너 없음).",
+    "사진 처리 — 풀컬러 실사(다양성 인물·오피스·유리건물), 듀오톤 아님, 다크/블루 톤 공간을 골라 노란 그래픽 대비를 살림. EY 노란 그래픽을 사진 위에 합성하는 게 일관 규칙.",
+    "(vintage) 헥사곤 음각 메시 — 표지 배경 저채도 회백 엠보싱 육각 패턴.",
+    "(vintage) 디졸브 픽셀 모자이크 — 섹션 오프너·데코 컬럼의 무채 정사각형 다수 + 옐로·틸 점점이 박힌 페이드 그래픽.",
+    "(vintage) 라운드 사각 섹션 칩 — 섹션 레터 A/B/C 담는 모서리 둥근 배지(칩만 라운드).",
+    "(vintage) 옐로 셰브런(>) — 카드의 '현황→제언' 전환 부등호 화살표."
+  ],
+
+  "chart_rules": {
+    "gridlines": "현행: 미니멀 — 옅은 그레이 가로 그리드라인만 또는 제거, 세로 그리드 없음. (vintage: 가로 그리드라인 옅게(연그레이 #DDD), 세로 그리드 없음, 좌측 Y축만 얇게.)",
+    "data_labels": "현행 7페이지엔 정량 차트 부재 → 간접 추론. 시리즈 내부 라벨 없이 막대 위(outside-end) 총합값을 그레이 숫자로. (vintage 누적막대: 세그먼트 내부 라벨 off, 막대 위 총합만; 도넛: 외부 리더라인 % 라벨 + 중앙 총액 굵게.)",
+    "legend": "차트 하단, 시리즈명 + 증감주석(Growth/CAGR/% increase)을 작은 컬러 사각 마커와 함께 컬럼식. 출처는 페이지 하단 각주 룰선 아래 번호각주로 분리.",
+    "emphasis": "강조색은 항상 EY Yellow #FFE600 1차 데이터. 시리즈 필요 시 스펙트럼 순(주황#FE6D00→핑크#D76388→블루#0099DC→시안#006B8B) 또는 vintage 원리(틸#00A3AE 2차, 그레이#595959 중립). 베이스는 다크 그레이, 그리드라인은 옅은 그레이 또는 제거.",
+    "caption_source": "캡션은 차트 하단(vintage는 중앙 이탤릭 'Figure N <제목> (Real 2018 $)'), 출처는 페이지 최하단 작은 그레이 텍스트(문서명+페이지번호) 또는 번호각주."
+  },
+
+  "pptx_recipes": [
+    "[전역] 슬라이드 = A4 세로(9.84x13.9in); 모든 좌표는 W/H 대비 비율. 모든 도형 corner radius=0(직각). 노랑은 강조 단색으로만. 본문 좌측정렬. 폰트 EY Interstate 없으면 Arial/Helvetica Neue.",
+    "[색 토큰] EY_YELLOW=#FFE600, BLACK=#000000, WHITE=#FFFFFF, GREY_LABEL=#4B4D42, GREY_TEXT=#747480, NAVY=#06263B, SPECTRUM=[#FFE600,#FE6D00,#D76388,#0099DC,#006B8B]. (vintage 추가) TEAL=#00A3AE, MIDGRAY=#595959, LTGRAY_BAND=#EFEFEF, GRAY_BAND=#808080.",
+    "[표지] 전체 RECTANGLE fill=BLACK; 하단 그라데이션 블롭은 미리 렌더한 PNG(스펙트럼 가우시안, 폭100%×높이45%, 하단정렬)를 insert_image; 그 위 노란 오픈프레임 = 두 직선(상변 x0.06W~0.55W @y0.22H, 좌변 x0.06W @y0.22H~0.48H) 또는 테두리만 직사각(line=EY_YELLOW, fill=none); 타이틀 textbox(x0.10W,y0.28H, Bold White 28pt 좌측정렬); 우하단 EY 로고 PNG + 'Shape the future with confidence' 14pt White.",
+    "[섹션오프너] 상단 38% 화이트 영역에 블랙 Bold 타이틀 textbox(x0.07W,y0.06H, 32pt) + 그레이 인트로(14pt); 하단 62% 사진 insert_image 풀폭; 사진 위 노란 웨이브는 freeform/곡선 PNG 오버레이.",
+    "[콘텐츠 p003형] 배경 WHITE; 페이지타이틀 블랙 Bold 24pt; 각 항목 = GREY_LABEL 직사각형(라운드0, 폭0.20W) + 화이트 Bold 텍스트, 좌/우 교차(지그재그) 배치 + 우측 불릿 textbox.",
+    "[카드 p005형] 2×3 그리드(카드 폭 0.46W, 거터 0.04W), 카드=화이트 직사각+얇은 그레이 보더, 상단 헤더밴드는 다크슬레이트 #2D2D38(블루기 도는 차콜, 변종 #2B352D) — GREY_LABEL #4B4D42 아님; 카드 좌변 룰은 매우 얇은 '미세 액센트(저채도)'로만(실측 p005 비중립색은 #FFF596 옅은옐로 2%뿐, 빨강/주황/노랑·스펙트럼 5색이 또렷이 구분되지 않음) → 좌변 룰을 'SPECTRUM 풀컬러 5색'으로 단정하지 말 것.",
+    "[푸터] 전 페이지 y0.97H에 GREY_TEXT 8pt 우측정렬 문서명+페이지번호.",
+    "[차트] STACKED 막대 series fill 순서 EY_YELLOW→GREY_LABEL→SPECTRUM, 가로 major gridline만 옅은 회색, 세그먼트 라벨 off + 총합은 막대 위 별도 textbox, 범례 하단. DOUGHNUT hole~60%, 슬라이스 EY_YELLOW/GREY/SPECTRUM, 중앙 총액 textbox.",
+    "[vintage 차용] 섹션 칩 = MSO_SHAPE.ROUNDED_RECTANGLE 0.4x0.4in adj[0]=0.25 fill=TEAL/MIDGRAY + 흰 볼드 레터; 모자이크 = 반복 루프 small RECTANGLE(10~14px) 우측/상단에 난수 배치 90% LTGRAY 랜덤 + 10% YELLOW/TEAL(회전0); 아이디어 카드 = 풀폭 YELLOW 헤더밴드 + 좌/우 GRAY_BAND 서브헤더('What we know'/'What you could do') + ▸ 트라이앵글 불릿 + 중앙 MSO_SHAPE.CHEVRON(또는 굵은 '>') fill=YELLOW + 풀폭 LTGRAY 서브밴드(Illustrative Example/Jurisdictional Comparator) 스택. 단락 번호는 옐로/틸 컬러 run으로 위계 구분."
+  ],
+
+  "vintage_variant": {
+    "era": "pre-2022 (2013~2019 구 브랜드). 'Building a better working world' 태그라인 + 노란 사선 빔 로고. 현행 템플릿에는 로고/태그라인/표지처리를 쓰지 말고 레이아웃·차트·색운용 원리만 차용.",
+    "colors": {
+      "background": "#FFFFFF",
+      "accent": "#FFE600",
+      "teal": "#00A3AE",
+      "midgray": "#595959",
+      "ink": "#000000",
+      "gray_band": "#808080",
+      "ltgray_band": "#EFEFEF",
+      "hex_shade": "#C9CCD1",
+      "oneoff_lilac": "#E39AE3",
+      "chart_series": ["#FFE600", "#595959", "#00A3AE"],
+      "_role_notes": {
+        "#FFFFFF": "본문 기본 배경(순백, 79~91% 점유) — 압도적 화이트 스페이스.",
+        "#FFE600": "주조 액센트 — 차트 1차 시리즈(Transfer payments), 카드 타이틀 밴드, 셰브런, 푸터 페이지번호 옐로 틱.",
+        "#00A3AE": "보조 차트 시리즈 틸/청록 — 누적막대 Interest on Debt, 모자이크 컬러 픽셀.",
+        "#595959": "차트 3차 시리즈/중간 그레이 — OPS expenditure 세그먼트.",
+        "#808080": "카드 서브밴드 배경, 캡션·각주·범례 텍스트.",
+        "#EFEFEF": "옅은 그레이 서브헤더 밴드, 모자이크 무채 픽셀.",
+        "#C9CCD1": "표지 헥사곤 패턴 음영 회청색(가장 진한 톤).",
+        "#E39AE3": "일회성 파이슬라이스 라일락 — 특정 도표 한정, 코어 토큰 아님."
+      }
+    },
+    "cover_spec": "세로 portrait. 회백색(#F1F2F4~#FFFFFF) 위 대형 헥사곤 음각 메시(우상→좌하 흐름, 상단 2/3 채우고 하단 페이드). 순수 타이포 표지 — 좌하단 정렬: 'Managing Transformation'(블랙 볼드 최대) + 'A Modernization Action Plan for Ontario'(블랙 레귤러 ~55% 크기) + 얇은 룰/간격 후 회색 서브라인 + 날짜. 우하단 모서리 EY 노란 빔 로고 + 'Building a better working world'. 옐로는 오직 로고에만. 좌우 대칭 마진 ~12%.",
+    "divider_spec": "전용 풀페이지 컬러 디바이더 없음. 대체 = 섹션 오프너 헤더(라운드 사각 칩 안 흰색 섹션 레터 A/B/C + 우측 2단 타이틀(메인 + 이탤릭 서브 'Summary of Findings')) + 페이지 상단~우측 디졸브 픽셀 모자이크 띠. 본문 적은 페이지는 모자이크가 우측 세로 컬럼 전체로 확장돼 데코 패널.",
+    "scale_note": "표지 타이틀=100 기준: 메인 100 / 서브 ~55 / 'Contents' 헤더 ~90 / 본문 패러그래프 ~22 / 러닝헤드·캡션·각주·푸터 ~14~16 / 차트 축라벨·범례 ~13.",
+    "chart_rules": "누적세로막대 3시리즈 색 고정(Transfer payments=YELLOW 맨아래·최대, OPS expenditure=MIDGRAY 중단, Interest on Debt=TEAL 상단); 막대 위 총합값 그레이 라벨; 가로 그리드라인 옅게, 세로 없음, Y축만 얇게; 범례 하단 컬럼식(시리즈명+Growth/CAGR/% increase); Y축 통화눈금 이탤릭 축타이틀; 도넛 hole 큼, 슬라이스 YELLOW/MIDGRAY/TEAL, 중앙 총액 굵게 + 외부 리더라인 % 라벨, 다중 도넛 가로 병치.",
+    "photo_icon": "사진·픽토그램·일러스트 미사용('타이포+추상기하' 미니멀). 그래픽 부호는 옐로 셰브런(>), ▸ 트라이앵글/사각 불릿, 라운드 사각 섹션 레터 배지, 픽셀 모자이크 정사각형뿐. 데이터 비주얼이 유일한 컬러 그래픽."
+  }
+}

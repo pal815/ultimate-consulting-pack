@@ -1,0 +1,162 @@
+{
+  "firm": "BCG (Boston Consulting Group) — current marketing/thought-leadership brand co-signed with BCG X (dual 'BCG ╳ BCG' lockup); slide-native 2025 system",
+  "era_note": "CURRENT (2022+) = bcg_ai_radar_2025 + bcg_apac_genai_2025: slide-native, black/green identity, Henderson Sans, half-split panels. These drive ALL default tokens. VINTAGE (pre-2022) = bcg_usps_2010 + bcg_philly_2012: client decks on a full-bleed dark teal-green ground with amber/orange titles, faint BCG watermark, 'The Boston Consulting Group' wordmark footer, 4:3. Vintage isolated under vintage_variant and must NOT be mixed with current defaults.",
+  "colors": {
+    "primary": "#007C53",
+    "accent": "#21C463",
+    "background": "#F8F8F9",
+    "ink": "#000000",
+    "chart_series": ["#21C463", "#007C53", "#0E5C33", "#AAAAAA", "#D3D3D3"],
+    "panel_green": "#007C53",
+    "ground_black": "#000000",
+    "highlight_green": "#21C463",
+    "bright_green": "#4FDB70",
+    "lime_green": "#7DF473",
+    "deep_green": "#0E5C33",
+    "neutral_grey": "#AAAAAA",
+    "light_grey": "#D3D3D3",
+    "paper": "#F8F8F9",
+    "pure_white": "#FFFFFF",
+    "_color_roles": {
+      "#000000": "Cover ground + dark chart-panel ground; primary body ink on light paper. Evidence: p001 cover is ~39-52% pure black; p009/p013 dark chart panels.",
+      "#F8F8F9": "Default off-white slide/content background ('paper'). Dominant 49-72% on all body pages. Evidence: ai_radar p002/p004/p005/p008/p017; apac p002-p012.",
+      "#007C53": "Primary BCG green — solid color-block panels (40/60 split panel), section-opener rails, KPI panels, donut deep slice. Evidence: ai_radar p006 (71% green panel), p017 (30% green rail panel).",
+      "#21C463": "Accent / 'leader-positive' highlight green — 2-4 word headline highlights, icon fills, donut mid slices, KPI emphasis. Sampler #20BE60/#21C464/#21C664 cluster. Evidence: apac p012 #20BE60 5%, ai_radar p008/p013.",
+      "#4FDB70": "Bright on-dark green — large numerals/numbers on green or black panels (e.g. '75%' figure). Evidence: ai_radar p005/p006/p009/p017.",
+      "#7DF473": "Lime green — bar-chart 'leader' bars and bright accents on light ground in apac deck. Evidence: apac aggregate top non-neutral 0.36; p003 leader bars CH/IND.",
+      "#0E5C33": "Deep forest green — third chart series / darker donut slice / particle-burst orb shading on cover. Sampler #105A35/#07552D/#0D5B33 family. Evidence: ai_radar p003/p007/p021 cover-orb pages.",
+      "#AAAAAA": "Neutral mid-grey — non-leader / 'deploy' chart series, de-emphasized bars. Evidence: ai_radar p001 #AAAAAA 4%; p009 donut 'Deploy 18%' grey slice.",
+      "#D3D3D3": "Light grey — non-leader bars, table fills, dividers. Evidence: apac p003 grey bars ANZ/NEA/SEA; aggregate #D3D3D3 0.30.",
+      "#FFFFFF": "White text on dark/green panels; white connector lines/ticks around donut. Evidence: ai_radar p006/p009 white labels."
+    },
+    "_role_notes": "Green family is the semantic spine: bright/lime greens (#4FDB70/#7DF473/#21C463) = leader/positive/emphasis; solid #007C53 = brand panel; greys (#AAAAAA/#D3D3D3) = neutral/non-leader; black = contrast ground + ink. There is NO blue/red in the current palette — monochrome-green + neutral grey + black/white only."
+  },
+  "typography": {
+    "family_hint": "Brand: 'Henderson Sans' (BCG proprietary humanist/geometric sans; not embeddable). System fallback stack: 'Henderson Sans', 'Arial', 'Helvetica Neue', 'Noto Sans', 'Noto Sans KR', sans-serif. Numerals are set in a heavy weight of the same sans (no separate display face). Korean text: Noto Sans KR / Pretendard at matching weight.",
+    "scale": {
+      "cover_title": 30,
+      "action_title": 24,
+      "section_title": 22,
+      "kpi_numeral": 80,
+      "kpi_caption": 18,
+      "body": 14,
+      "list_item": 13,
+      "caption": 12,
+      "footnote": 8,
+      "label_axis": 11,
+      "data_label": 16
+    },
+    "weights": "Bold (700) for cover title, action titles, section titles, KPI numerals, list-group headers and green highlight words. Regular (400) for body, list items, axis labels. Source/footnotes set in small bold-label + regular pattern ('Source:' bold, rest regular).",
+    "alignment": "Left-aligned throughout (cover title, action titles, body, KPIs). No centered text except occasional full-bleed divider question. Titles sit at top-left of the content panel; KPI numerals are left-aligned within their panel."
+  },
+  "geometry": {
+    "margin_pct": 4.5,
+    "title_band_pct": 16,
+    "rail": {
+      "present": true,
+      "type": "full-height color panel (not a thin rail) — left vertical color block used as section/label panel",
+      "width_pct": 33,
+      "styles": "Solid #007C53 green panel OR solid #000000 black panel occupying left ~33% (one-third split) carrying the 'so-what' headline in white/green; remaining ~67% is the #F8F8F9 exhibit area. Also seen as a thin neutral vertical seam separating two panels."
+    },
+    "split_ratios": [
+      "33/67 (left color/black label panel + right exhibit) — primary archetype, e.g. ai_radar p017 (left green panel 35/65). NOTE: apac p003 is NOT this archetype — its measured split is ~74/26 with the narrow black 'Regional leadership drivers' label panel on the RIGHT (~26%) and the CH/IND/ANZ/NEA/SEA bar chart exhibit filling the LEFT (~74%), i.e. the geometric inverse of left-panel+right-exhibit. ai_radar p009 (34/66) is a light text panel + right black donut exhibit, covered under the 50/50 entry below.",
+      "73/27 (large green KPI panel + narrow light secondary-stat panel) — e.g. ai_radar p006 '75% ... but only 25%'",
+      "50/50 (light text panel + black chart panel) — e.g. ai_radar p009 donut"
+    ],
+    "footer": {
+      "source_line": "Bottom-left, ~12px from bottom edge, format 'Source: <text>' with 'Source:' in bold and remainder regular, footnote size (~8pt). On dark/green panels rendered in white at reduced opacity; on light panels rendered in dark grey.",
+      "page_number": "Not prominent in current marketing decks (no visible page number on sampled pages); leave optional.",
+      "logo": "No per-page logo in current body pages; brand lockup appears only on cover."
+    },
+    "canvas": "16:9 native (current decks are slide-native widescreen). No portrait/4:3 porting needed for current tokens. Vintage decks are 4:3 — see vintage_variant.canvas."
+  },
+  "cover_spec": "Full-bleed #000000 black ground. Signature graphic: a luminous green sphere/orb on the RIGHT third, exploding outward into a radial particle/light-ray burst (thin green filament rays #0E5C33→#4FDB70 streaking right). Top-left: dual brand lockup 'BCG ╳ BCG' (BCG wordmark + multiply glyph + BCG, white). A small green eyebrow/kicker label in caps ('BCG AI RADAR') sits above the title at ~38% height. Title block: left-aligned, white, bold, 2 lines, ~30pt, occupying left-center (e.g. 'From Potential to Profit: Closing the AI Impact Gap'). Bottom-left: date in caps, small ('JANUARY 2025'). No color blocking on cover — the orb-burst on black IS the device. Title never overlaps the orb (kept in the dark left field).",
+  "divider_spec": "Section opener = the 33% color-panel archetype taken full-strength: left one-third is a solid #007C53 green (or #000000 black) panel carrying the section question/statement in bold; right two-thirds is either #F8F8F9 paper with the supporting exhibit/icons (ai_radar p017 'What is an agent?') or continues the panel. Headline on the green panel uses a two-tone treatment: first phrase in #4FDB70/#7DF473 highlight green, continuation in white (e.g. green 'What is an agent?' over white 'Simply put, it's an AI that has learned to use tools'). No full-bleed gradient divider observed in the current sampled set; the solid color panel is the working divider.",
+  "motifs": [
+    "Green particle-burst orb on black (cover hero) — luminous sphere shedding radial light filaments",
+    "33% solid color label-panel (#007C53 green or #000000 black) + 67% exhibit half-split",
+    "Two-tone headline: 2-4 word phrase in bright/lime green highlight, remainder white/black",
+    "Giant KPI numerals (~80pt) in bright green (#4FDB70) on a solid green or black panel, with a regular-weight caption beneath",
+    "Monochrome-green donut/bar charts: leader = bright/lime green, mid = brand green, non-leader = grey, on black or paper",
+    "Line-art icon system: black/green outline glyphs with a green (#21C463) filled focal shape (chip, eye, gears) in a 3-up row under a bold mini-header",
+    "Dual 'BCG ╳ BCG' (BCG X) co-brand lockup",
+    "White connector arcs/ticks framing the donut (open-ring annotation)"
+  ],
+  "chart_rules": {
+    "gridlines": "Minimal to none. Bar charts run gridless on paper with the value label printed at bar end (bold). Donut has no gridlines; uses an outer white open-arc to bracket a grouped segment with a '+80%' callout.",
+    "data_labels": "Always direct-labeled. Bar values as bold % at the end of each bar; donut slice values as large bold % inside/beside slices. No reliance on a value axis where direct labels suffice.",
+    "legend": "Right-side stacked legend with a small color chip + bold category name + regular descriptor line (e.g. Deploy/Reshape/Invent). On bar charts categories are row-labeled at left (CH, IND, ANZ…) so no separate legend.",
+    "emphasis": "Color carries the message: leader/positive categories in bright green (#7DF473/#4FDB70/#21C463), everything de-emphasized in grey (#AAAAAA/#D3D3D3). A bracket + bold callout ('Laggard', '+80%') annotates the key group. Charts live on the dark (#000000) panel for hero stats or directly on paper for comparisons."
+  },
+  "pptx_recipes": [
+    "Slide size: set prs.slide_width=Inches(13.333), slide_height=Inches(7.5) (16:9).",
+    "COVER: full-slide black rectangle (RGBColor(0,0,0)). Place orb-burst as a pre-rendered PNG asset anchored right (left≈Inches(8.0), full height) — python-pptx cannot draw radial particles, so embed an image. Top-left textbox 'BCG ╳ BCG' white bold ~16pt at left=Inches(0.5), top=Inches(0.35). Eyebrow textbox caps green RGBColor(33,196,99) ~11pt at top≈Inches(2.7). Title textbox white bold 30pt, left=Inches(0.5), width=Inches(6.5), top≈Inches(3.1). Date caps white ~9pt bottom-left.",
+    "HALF-SPLIT LABEL PANEL: add a rectangle left=0, top=0, width=Inches(4.4) (~33%), height=full, fill RGBColor(0,124,83) green OR RGBColor(0,0,0) black, line=none. Headline textbox inside it, white bold ~24pt, left=Inches(0.4); for two-tone, split into two runs and set the first run's font.color to RGBColor(79,219,112). Right 67% on RGBColor(248,248,249) paper holds the exhibit.",
+    "KPI PANEL: green rectangle RGBColor(0,124,83) full bleed; numeral textbox bold ~80pt RGBColor(79,219,112) ('75%'); caption textbox white bold ~18pt beneath. For the dual-stat layout add a narrow right paper panel (~27%) with a second numeral in green RGBColor(33,196,99) on white and black caption.",
+    "ACTION TITLE: top-left textbox, black bold 24pt on paper, width≈Inches(7.5); highlight 2-4 key words by setting those runs' color to RGBColor(33,196,99). Keep to 2 lines max.",
+    "MONO-GREEN DONUT: build a doughnut chart; set series point fills explicitly — leader=RGBColor(79,219,112), reshape=RGBColor(0,124,83), deploy=RGBColor(170,170,170); place on a black rectangle panel; disable chart gridlines/axes; enable data labels (value, bold white); add legend right with category+descriptor as separate textboxes if richer than chart legend allows.",
+    "BAR CHART (comparison): horizontal bars on paper; per-point fill = RGBColor(125,244,115) for leaders, RGBColor(211,211,211) for the rest; no gridlines; data label at bar end bold ~16pt; category labels at left; optional bracket line + 'Laggard' callout via a textbox + thin connector line.",
+    "ICON ROW: 3 columns; each = an outline glyph (PNG/EMF) with a green RGBColor(33,196,99) filled focal shape, a bold green mini-header (~16pt) and a regular black 2-line descriptor (~13pt). Two such rows stack under bold black section mini-headers ('What an agent is' / 'does').",
+    "SOURCE LINE: bottom-left textbox ~8pt; run1 'Source:' bold, run2 rest regular; color white on dark panels, RGBColor(70,70,70) on paper.",
+    "PALETTE GUARD: use ONLY greens + grey + black/white. Do not introduce blue/red. Default content background RGBColor(248,248,249), not pure white."
+  ],
+  "vintage_variant": {
+    "era": "pre-2022 BCG client decks (bcg_usps_2010, bcg_philly_2012). 4:3. 'The Boston Consulting Group' full wordmark era (pre-rebrand).",
+    "canvas": "4:3 (portrait of the slide is landscape 4:3). PORTING TO 16:9: keep the dark-green ground edge-to-edge, widen the content/chart area horizontally, hold the action title at top-left and the wordmark footer centered at the very bottom; do not stretch the BCG watermark — re-place it as a large faint glyph behind the chart.",
+    "colors": {
+      "ground": "#005F48",
+      "ground_dark": "#005B46",
+      "title_amber": "#FFA632",
+      "title_amber_alt": "#EDA532",
+      "ink_white": "#FFFFFF",
+      "subtitle_grey_green": "#8EB8AE",
+      "watermark_green": "#005B46",
+      "accent_red": "#AB333D",
+      "chart_blue": "#3D6D80",
+      "chart_grey_blue": "#ACC5D0",
+      "chart_green_light": "#5AAC81",
+      "chart_green_pale": "#8DC5A0",
+      "_roles": "Ground = solid dark teal-green #005F48 (73% of cover, ~50-58% of body). Title/headline = amber/orange #FFA632 (sampler #FFA632/#EDA532), bold. Subtitles/axis text = pale grey-green #8EB8AE or white. Faint 'BCG' watermark = #005B46 (one shade darker than ground). Chart series use a muted multi-hue set (blue #3D6D80, slate #ACC5D0, greens #5AAC81/#8DC5A0, red #AB333D, plus orange/yellow markers) — NOT the monochrome-green discipline of the current brand."
+    },
+    "typography": {
+      "family_hint": "Body/titles in Arial/Helvetica bold (no Henderson Sans yet). Wordmark 'THE BOSTON CONSULTING GROUP' in a serif/Trajan-style caps. Fallback: title 'Arial', 'Helvetica Neue', sans-serif; wordmark 'Georgia', 'Times New Roman', serif.",
+      "scale": { "cover_title": 40, "action_title": 30, "subtitle": 16, "body": 14, "axis_label": 14, "footnote": 9, "page_number": 10 },
+      "weights": "Cover/action titles BOLD amber; subtitles regular. Wordmark caps.",
+      "alignment": "Cover title centered-right block; body action titles top-left, 1-2 lines."
+    },
+    "geometry": {
+      "margin_pct": 3,
+      "title_band_pct": 20,
+      "rail": null,
+      "split_ratios": ["full-bleed single ground (no panel split) — title band on top, chart centered, wordmark footer"],
+      "footer": {
+        "wordmark": "'THE BOSTON CONSULTING GROUP' centered at bottom in white serif caps",
+        "page_number": "bottom-right small white number (e.g. '16')",
+        "source_line": "bottom-left, 'Note:'/'Source:' small white ~9pt"
+      }
+    },
+    "cover_spec": "Full-bleed #005F48 dark green. Huge faint tone-on-tone 'BCG' watermark top-left (#005B46, ~one shade darker). Client logo (e.g. USPS) top-right in a white box. Centered-right title block: bold amber #FFA632 main title (~40pt) + lighter amber subtitle line ('Final Report – Detail'). Date in pale grey-green centered. 'THE BOSTON CONSULTING GROUP' white serif wordmark centered at bottom.",
+    "divider_spec": "Same dark-green ground; large amber section title; minimal furniture. No separate gradient divider style observed.",
+    "motifs": [
+      "Full-bleed dark teal-green ground on every page",
+      "Amber/orange bold titles (#FFA632) as the single accent against green",
+      "Giant faint tone-on-tone 'BCG' watermark behind the body",
+      "White serif 'THE BOSTON CONSULTING GROUP' wordmark footer + page number",
+      "Muted multi-hue chart markers (blue/slate/green/red/orange) with right-side legend",
+      "White trend line + 'R² =' annotation on scatter plots"
+    ],
+    "chart_rules": {
+      "gridlines": "Light/absent; axes in pale grey-green with numeric ticks. Scatter uses a single white regression line + 'R² = 0.57' label.",
+      "data_labels": "Country/series direct legend on the right with marker shape+color; axis-based positioning (not direct value labels).",
+      "legend": "Right-side vertical legend, marker glyph + label per row.",
+      "emphasis": "Amber title states the takeaway; chart markers differentiated by shape AND muted color; trend line carries the analytical point."
+    },
+    "pptx_recipes": [
+      "Set 4:3 (or 16:9 with green bled to edges per porting note). Full-slide rectangle RGBColor(0,95,72).",
+      "Action title top-left, bold amber RGBColor(255,166,50), ~30pt, 1-2 lines.",
+      "Watermark: very large 'BCG' textbox, fill RGBColor(0,91,70) (slightly darker than ground), behind content, low contrast.",
+      "Chart: muted series RGBColor(61,109,128) blue / RGBColor(90,172,129) green / RGBColor(171,51,61) red / orange-yellow markers; pale grey-green axis text RGBColor(142,184,174); white regression line + 'R²=' textbox.",
+      "Footer: centered white serif 'THE BOSTON CONSULTING GROUP' (Georgia bold caps) + bottom-right page number; do NOT reuse for current-brand decks."
+    ]
+  }
+}

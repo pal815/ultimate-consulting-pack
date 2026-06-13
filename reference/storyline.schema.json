@@ -1,0 +1,92 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "consulting-deck/storyline.schema.json",
+  "title": "Consulting-Deck Storyline Contract",
+  "description": "Machine-readable output of step 1 (deck-architect). It is the SINGLE source of truth for the deck's logic and feeds step 3 (build) deterministically. The architect emits this ALONGSIDE the human-readable markdown. The builder reads it to lay out slides; visuals are chosen per slide from data_shape. Editing this file and re-running the build re-renders the deck without re-architecting.",
+  "type": "object",
+  "required": ["governing_thought", "scqa", "slides", "ghost_deck_test"],
+  "additionalProperties": false,
+  "properties": {
+    "title": { "type": "string", "description": "Deck title / engagement name." },
+    "audience": { "type": "string", "description": "Who reads this (board, CEO, steering committee). Sets tone/altitude." },
+    "governing_thought": {
+      "type": "string",
+      "description": "The ONE overarching answer the whole deck proves (Minto apex). One sentence, a falsifiable so-what."
+    },
+    "scqa": {
+      "type": "object",
+      "required": ["s", "c", "q", "a"],
+      "additionalProperties": false,
+      "properties": {
+        "s": { "type": "string", "description": "Situation — stable context the audience already agrees with." },
+        "c": { "type": "string", "description": "Complication — what changed / the tension that demands action." },
+        "q": { "type": "string", "description": "Question — the implicit 'so what do we do?'." },
+        "a": { "type": "string", "description": "Answer — equals governing_thought; the rest of the deck proves it." }
+      }
+    },
+    "slides": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Ordered slides. Reading title-only top-to-bottom MUST pass the Ghost Deck Test.",
+      "items": {
+        "type": "object",
+        "required": ["n", "action_title", "evidence", "data_shape"],
+        "additionalProperties": false,
+        "properties": {
+          "n": { "type": "integer", "minimum": 1, "description": "1-based slide order." },
+          "action_title": {
+            "type": "string",
+            "description": "Complete sentence stating the takeaway. No topic labels. No 'and'/'그리고' (split into two slides)."
+          },
+          "evidence": {
+            "type": "string",
+            "description": "The fact/data that proves this title (the vertical-logic proof body must deliver)."
+          },
+          "data_shape": {
+            "type": "string",
+            "description": "Shape of the proof so step 2 can pick ONE hero visual.",
+            "enum": [
+              "exec-summary-scqa",
+              "part-to-whole-unequal-segments",
+              "part-to-whole-equal",
+              "start-to-end-bridge",
+              "time-series-trend",
+              "options-x-criteria-scoring",
+              "two-axis-positioning",
+              "process-or-roadmap",
+              "issue-or-driver-tree",
+              "comparison-table",
+              "kpi-dashboard",
+              "single-stat-hero",
+              "org-hierarchy",
+              "geographic-or-flow",
+              "text-argument"
+            ]
+          },
+          "component_hint": {
+            "type": "string",
+            "description": "Optional: explicit components/ function the builder should use (e.g. 'marimekko', 'waterfall', 'scorecard'). If omitted, the builder picks from data_shape via reference/CATALOG.md."
+          },
+          "highlight": {
+            "type": "string",
+            "description": "Optional: which series/segment/option carries the so-what and gets ACCENT emphasis."
+          }
+        }
+      }
+    },
+    "ghost_deck_test": {
+      "type": "object",
+      "required": ["titles_in_order", "passes"],
+      "additionalProperties": false,
+      "properties": {
+        "titles_in_order": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "action_title values in slide order — the standalone argument an executive reads."
+        },
+        "passes": { "type": "boolean", "description": "True only if titles-only tells the complete story AND no title is a topic label or contains 'and'/'그리고'." },
+        "changes_made": { "type": "string", "description": "What was reordered/rewritten to make it pass." }
+      }
+    }
+  }
+}

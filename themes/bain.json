@@ -1,0 +1,138 @@
+{
+  "firm": "Bain & Company (Bain-brand thought-leadership + BoardWhite client template)",
+  "era_note": "FOUR source decks observed. The most-recent Bain-BRAND artifact is the digital_2017 thought-leadership report ('Orchestrating a Successful Digital Transformation', 2017) — it is the DEFAULT for these tokens because it carries the official Bain & Company wordmark + red circle-arrow roundel and the current Bain red identity, even though it predates 2022 (no 2022+ Bain deck was available; Bain's brand red and roundel are unchanged through the current era, so 2017 is treated as the current-brand proxy). The other three are pre-2022 CLIENT deliverables on the classic 'BoardWhite' deck template: syracuse_2014 (April 2014), berkeley_2010 (2010), unc_2009 (BoardWhite reference, July 2009). These client decks share a white-ground, black action-title, red rule/roundel BoardWhite grammar and are isolated under 'vintage_variant'. NOTE ON FORMAT: digital_2017 is a PORTRAIT magazine/report layout (single-column article body + boxed figures), NOT a 16:9 slide deck; its pt ladder and geometry below include 16:9 porting guidance. The BoardWhite client decks (syracuse/unc/berkeley) are 4:3 landscape slides. The default Bain-brand color system (white + red #CF2A1E + neutral greys, red roundel) applies to both lineages — only the page architecture differs. Bain identity is deliberately RESTRAINED: white ground, a single red accent, greyscale charts, near-zero decoration.",
+  "colors": {
+    "primary": "#CF2A1E",
+    "primary_alt_bright": "#EE3023",
+    "accent": "#CF2A1E",
+    "background": "#FFFFFF",
+    "ink": "#21110C",
+    "ink_pure_black": "#000000",
+    "panel_grey": "#E6E7E8",
+    "panel_grey_light": "#F5F5F5",
+    "rule_grey": "#D7D7D7",
+    "neutral_grey_mid": "#88898B",
+    "neutral_grey_dark": "#554D4B",
+    "subtitle_grey": "#706C6C",
+    "meta_grey": "#747171",
+    "chart_series": ["#CF2A1E", "#88898B", "#B3B2B2", "#554D4B", "#D7D7D7", "#21110C"],
+    "_color_roles": {
+      "#CF2A1E": "PRIMARY Bain red — cover title banner block, body running-header firm-name + page title, the red triangle/'play' figure markers before each exhibit number, the red circle-arrow roundel. Evidence: digital_2017 p001 (cover banner 6% share is exactly this red), p003/p005 running header + red figure-number triangle.",
+      "#EE3023": "Brighter red variant sampled on exhibit-emphasis pages (digital_2017 p005 1% share) — a hair lighter/more saturated than the cover banner red; treat as the same brand red, use #CF2A1E as the canonical token.",
+      "#FFFFFF": "BACKGROUND — dominant ground on every page (62-98% share). Bain pages are white-first.",
+      "#E6E7E8": "PANEL / FIGURE-BOX grey — the light grey fill of boxed exhibits and figure containers in the report body (digital_2017 p003/p004/p005 carry 11-14% of this). Largest non-neutral aggregate (0.37). This is the signature 'grey figure box' device.",
+      "#F5F5F5": "PANEL light — secondary near-white panel/zebra fill.",
+      "#D7D7D7": "RULE grey — thin horizontal divider rules under header and at figure-box edges; also a chart baseline.",
+      "#88898B": "CHART/TEXT neutral grey — mid grey used for secondary chart bars and de-emphasized text.",
+      "#21110C": "INK — near-black brownish text color sampled on cover (the dark suit/text region); body running text reads as near-black.",
+      "#706C6C / #747171 / #554D4B": "META / SUBTITLE greys — byline, source line, caption text in the report; de-emphasized labels."
+    },
+    "_role_notes": "All HEX taken directly from sample_colors.py AGGREGATE + per-page output on digital_2017. Red role confirmed by vision (cover red banner + red roundel + red figure triangles). #E6E7E8 confirmed as the boxed-figure panel grey (vision: grey exhibit boxes on p003/p005). Greyscale charts confirmed on vintage syracuse p016 (grey #B1B2B1 bars)."
+  },
+  "typography": {
+    "family_hint": "Bain brand text is a clean humanist/transitional pairing. EN running body in the 2017 report reads as a serif-influenced book face for prose with a sans for figure labels; brand wordmark 'BAIN & COMPANY' is a heavy geometric sans set in CAPS. For a no-embedding template: HEADLINE/ACTION TITLE = Arial / Helvetica Bold (BoardWhite client decks set action titles in plain bold sans — see syracuse/unc); BODY PROSE (report lineage) = Georgia / 'Times New Roman' as the serif option OR Arial for slide bodies; LABELS/CAPTIONS = Arial. KR = Noto Sans KR / Malgun Gothic for sans, Noto Serif KR for serif prose. Wordmark fallback = Arial Bold CAPS with wide tracking.",
+    "scale": {
+      "cover_title": 30,
+      "report_headline": 28,
+      "action_title": 28,
+      "section_title": 20,
+      "figure_title": 16,
+      "body": 12,
+      "byline": 11,
+      "caption": 9,
+      "footnote": 8
+    },
+    "scale_note": "Relative ratios: cover_title ~2.5x body; action_title (BoardWhite client slide) ~2.3x body; figure/exhibit title ~1.3x; body 1.0x; byline ~0.9x; source/caption ~0.75x. PORTRAIT CAVEAT: digital_2017 is a PORTRAIT report (tall single-column page), so its on-page type is sized for an A4-ish reading column, not a 16:9 stage. When porting to 16:9: keep action_title ~28pt, body ~14-16pt (slides need larger body than a print column's ~10-11pt), figure title ~16-18pt. The BoardWhite client decks (syracuse/unc) ARE 4:3 slides and their action titles render very large (~32-40pt on a 1280x960 canvas) — scale down to ~28pt for 16:9.",
+    "weights": "Action/cover titles = Bold black (or white on the red cover banner). Body prose = Regular. Figure titles = Bold. Source/caption/byline = Regular grey. Inline emphasis = Bold (and occasionally Bold+underline in the client decks, e.g. underlined survey-question lead-ins). Brand red is used very sparingly for text — mainly the running header firm-name and figure markers, not for emphasizing body keywords.",
+    "alignment": "Left-aligned default for titles, body prose, and figure labels. Chart value labels centered above bars. Cover title left-aligned inside the red banner. Source line left-aligned at exhibit bottom."
+  },
+  "geometry": {
+    "margin_pct": 6,
+    "margin_pct_note": "digital_2017 report margins ~6-8% L/R for the reading column, ~5% top/bottom. BoardWhite client slides use ~4% L/R, ~4% top (title) / ~3% bottom (footer+page number). Use 6% as template default; tighten to 4% for slide bodies.",
+    "title_band_pct": 9,
+    "title_band_note": "TWO distinct title treatments. (A) CURRENT report (digital_2017): NO color band on body pages — a thin grey rule (#D7D7D7) sits under a small RED running header ('BAIN & COMPANY' + red roundel top-right; the italic page-title is right-aligned below the grey rule; the left side is empty). The COVER, however, carries a solid RED banner block (#CF2A1E) ~18% page height holding the white cover title. (B) BoardWhite client slide (syracuse/unc): black action title occupies top ~12-15%, and on the syracuse lineage a THICK RED HORIZONTAL RULE (#CC0000, ~3-4pt, full-width) sits directly under the title band as the signature separator. UNC 2009 omits the red rule (plainer BoardWhite). Use the red-rule-under-title as the signature BoardWhite divider.",
+    "rail": {
+      "present": false,
+      "width_pct": null,
+      "styles": [
+        "No persistent left navigation rail in any Bain deck observed. The report (digital_2017) is single-column prose with inset grey figure boxes — no rail. BoardWhite client slides are full-width content under an action title — no rail. Bain's structure cue is the action TITLE + red rule, not a side rail."
+      ]
+    },
+    "split_ratios": [
+      [1.0],
+      [0.5, 0.5],
+      [0.33, 0.33, 0.33]
+    ],
+    "split_note": "Report body = single full-width column (1.0). Figure exhibits frequently split into TWO symmetric grey panels side-by-side (digital_2017 p003 'Conventional vs Digital transformation' = two equal grey boxes; syracuse p016 = two paired bar charts) — a 50/50 two-up with a center gutter. Three-up rows used for 3-step process figures (digital_2017 p005 alignment-icons row). No fixed sidebar split.",
+    "footer": {
+      "page_number": "Report: bottom-center small page number. BoardWhite client slide: bottom-RIGHT bold page number immediately LEFT of the small red circle-arrow roundel (syracuse p016 shows '16' + red roundel bottom-right). ~9-10pt.",
+      "source": "Exhibit source line bottom-LEFT in small grey (#747171/#706C6C), e.g. 'Source: Bain ... survey, ... N=1,221'. Sits above a thin grey footer rule.",
+      "rules": "Report body pages: thin grey rule (#D7D7D7) under the running header AND a thin grey rule above the footer. Client slides: thin grey rule above the source/footer zone."
+    }
+  },
+  "cover_spec": "CURRENT (digital_2017, PORTRAIT report): white ground. Upper ~45% is a full-bleed PHOTOGRAPH (here: a businessperson touching a glowing lightbulb, with white mono-line 'tangled-to-straight arrows' graphic overlaid — the digital-transformation metaphor). Across the photo's lower third sits a solid RED BANNER block (#CF2A1E, full-width, ~14-18% page height) holding the white left-aligned cover TITLE in ~30pt regular/light sans ('Orchestrating a Successful Digital Transformation', wrapping to 2 lines). Below the banner on white: a 1-2 line grey/black deck (the abstract sentence) then the BYLINE authors in bold ~11pt. Bottom-right: 'BAIN & COMPANY' wordmark in red CAPS + the red circle-arrow roundel. So: photo header -> red title banner -> white text body -> bottom-right red wordmark. BoardWhite client cover (syracuse): pure white, top-left red 'BAIN & COMPANY' wordmark + roundel, top-right client crest/logo, then a left-aligned black bold 2-line title + grey date lower-left; bottom thin grey disclaimer line. UNC cover: white, client logo top-RIGHT, large black BOLD SANS title block center-left + grey subtitle + date, tiny grey disclaimer footer.",
+  "divider_spec": "Bain does not use heavy full-bleed photo dividers. CURRENT report has no chaptered section openers — it is continuous prose with bold inline sub-heads. SECTION/EXHIBIT marker device: a small solid RED right-pointing TRIANGLE ('play' marker) placed immediately left of each figure number/title ('[red triangle] Figure 1: Digital transformation efforts are...'). For a slide TEMPLATE divider, synthesize the BoardWhite grammar: white ground, large black bold section title top-left, a THICK RED full-width rule (#CF2A1E ~4pt) beneath it (borrowed from syracuse), optional large faint grey section number — no photo, no color field. Restraint is the brand signal.",
+  "motifs": [
+    "Bain red circle-arrow ROUNDEL — a red ring with a small inward arrow/play wedge, sitting beside the 'BAIN & COMPANY' wordmark and recurring bottom-right of slides next to the page number. The single most recognizable Bain mark.",
+    "RED FIGURE TRIANGLE — a small solid red right-pointing triangle placed before every exhibit's figure number/title in the report (digital_2017 p003/p005).",
+    "RED COVER BANNER — solid Bain-red horizontal block carrying the white cover title across the lower third of the cover photo (report lineage).",
+    "GREY FIGURE BOX — light grey (#E6E7E8) rounded/square inset panel containing each exhibit; multiple boxes tiled side-by-side for comparison (Conventional vs Digital).",
+    "THICK RED TITLE RULE — full-width ~3-4pt red horizontal line directly under the action title (BoardWhite/syracuse signature separator).",
+    "TANGLED-TO-STRAIGHT ARROWS — white mono-line illustration on the cover photo: chaotic knotted lines resolving into clean parallel arrows (transformation metaphor).",
+    "GREYSCALE BAR CHARTS — plain grey (#B1B2B1 / #88898B) bars with black value labels and a clean black axis; red reserved for the single emphasized series only.",
+    "RESTRAINED WHITE GROUND — near-total absence of color blocking; one red accent on an otherwise black-on-white page is the house style."
+  ],
+  "chart_rules": {
+    "gridlines": "Minimal-to-none. Bar charts (syracuse p016) draw a single black L-shaped axis (vertical Y + horizontal baseline) with axis tick labels (0/20/40/60/80/100%) and NO interior horizontal gridlines. Report figures often use no axis at all — just a labeled grey box with the key numbers in large type. Tables use thin grey horizontal row rules only.",
+    "data_labels": "Value labels printed in black DIRECTLY ABOVE each bar (e.g. '80', '69'), no decimals where whole-number. Big-number callouts in the report figures use very large bold figures (e.g. '12%', '5%', '20%', '68%') with a short bold lead-in phrase beside them. Units ('%') shown on the first/top label. Survey question stated as an italic underlined lead-in above the chart.",
+    "legend": "Inline / categorical x-axis labels instead of a separate legend box (bars labeled directly: 'Faculty' / 'Staff'). Paired charts get a centered group caption above each pair ('Conventional transformation' / 'Digital transformation'). Source/N line at exhibit bottom-left in small grey.",
+    "emphasis": "Greyscale-first: default series grey (#88898B / #B1B2B1). Bain RED (#CF2A1E) is the SINGLE emphasis color — used only to highlight the one bar/number/figure that carries the message; everything else stays grey. Never a rainbow palette. The red figure-triangle and the red running-header are the only other red marks on a content page."
+  },
+  "pptx_recipes": [
+    "COVER (report lineage): white slide. Top ~45% = full-width PICTURE placeholder (photo). Lay a RECTANGLE fill RED #CF2A1E (full slide width, height ~1.3in / ~18%) across the photo's lower third; inside it a left-aligned TEXTBOX cover title WHITE 30pt Regular, vertically centered, L inset ~0.5in. Below banner on white: 1-line abstract TEXTBOX (grey/black 12pt) then BYLINE textbox Bold 11pt. Bottom-right: 'BAIN & COMPANY' textbox RED #CF2A1E Bold CAPS + a red roundel PNG/OVAL to its right.",
+    "COVER (BoardWhite client lineage): pure white slide. Top-left 'BAIN & COMPANY' RED #CF2A1E Bold CAPS + red roundel; top-right client-logo PICTURE. Center-left title TEXTBOX black Bold 28-30pt (2 lines) + grey #706C6C date 16pt below. Bottom thin grey disclaimer TEXTBOX 8pt + thin grey rule.",
+    "BODY MASTER (report lineage): white slide. Top running header: small RED #CF2A1E 'BAIN & COMPANY' + roundel at TOP-RIGHT, with a thin grey #D7D7D7 horizontal rule beneath (full width); the italic page-title is right-aligned BELOW the grey rule; the left side is empty. Single-column body prose 12pt black, left-aligned, ~6-8% L/R margins. Footer: thin grey rule + centered page number 9pt grey.",
+    "BODY MASTER (BoardWhite client slide): white slide. Action TITLE TEXTBOX black Bold 28pt top-left (x~0.4in/y~0.3in, up to 2 lines). Directly beneath, a RECTANGLE rule fill RED #CF2A1E full-width, height ~0.05in (~3-4pt) as the signature separator. Content below. Footer: source line bottom-left grey 9pt + thin grey rule; bottom-right bold page number + red roundel PNG/OVAL.",
+    "FIGURE / EXHIBIT BOX: a RECTANGLE fill PANEL_GREY #E6E7E8 (right-angle corners) as the exhibit container; figure title above it prefixed by a small RED #CF2A1E right-pointing TRIANGLE auto_shape (MSO_SHAPE.ISOCELES_TRIANGLE rotated 90deg) + Bold 16pt title text. Source line in small grey under the box.",
+    "TWO-UP COMPARISON: two equal RECTANGLE PANEL_GREY #E6E7E8 boxes side-by-side, 50/50 with a ~0.3in center gutter, each with a centered Bold group caption above ('Conventional transformation' / 'Digital transformation'); big-number callouts inside (large Bold figure + short bold lead-in line).",
+    "BAR CHART (greyscale): native chart or RECTANGLE bars filled NEUTRAL_GREY #88898B (or #B1B2B1); black L-axis (vertical + baseline lines), Y tick labels 0-100% with '%' on top label, NO interior gridlines; black value label centered above each bar; category labels on x-axis; the single message bar filled RED #CF2A1E for emphasis.",
+    "RED ROUNDEL MARK: place a brand PNG of the Bain circle-arrow roundel; if unavailable, build it as an OVAL line=RED #CF2A1E fill=none + a small RED ISOCELES_TRIANGLE wedge pointing inward at its right edge. Recurs bottom-right next to the page number and beside the wordmark.",
+    "WORDMARK: TEXTBOX 'BAIN & COMPANY' RED #CF2A1E Bold, ALL CAPS, wide letter-spacing (tracking), + roundel mark to its right.",
+    "RUNNING HEADER (report): TOP-RIGHT RED #CF2A1E small caps firm name + roundel, a thin grey #D7D7D7 rule beneath, then the italic grey/red page-title right-aligned BELOW the grey rule; left side empty — reproduce as two textboxes + a 0.5pt LINE shape.",
+    "RESTRAINT RULE: keep every content page white-ground, black text, grey charts, and use RED #CF2A1E for AT MOST one element per page (the message bar/number, the figure triangle, or the header) — do not introduce a second accent color."
+  ],
+  "vintage_variant": {
+    "applies_to": "Bain 'BoardWhite' CLIENT deliverables, pre-2022: syracuse_2014 (Syracuse University Diagnostic, April 2014), berkeley_2010 (2010), unc_2009 (UNC Chapel Hill Cost Diagnostic, BoardWhite reference, July 2009). 4:3 landscape slides. Use to reproduce the classic Bain client-deck look; the Bain-brand red + roundel carry over to current templates, only the page architecture is 'vintage'.",
+    "slide_size": "4:3 (1280x960 render observed; 10in x 7.5in)",
+    "colors": {
+      "brand_red": "#CC0000",
+      "brand_red_alt": "#CF2A1E",
+      "bar_grey": "#B1B2B1",
+      "table_grey": "#DDDDDD",
+      "neutral_grey_mid": "#777777",
+      "ink_black": "#000000",
+      "secondary_blue": "#006292",
+      "secondary_yellow": "#FBD54D",
+      "highlight_red_tint": "#F4C9C9",
+      "background": "#FFFFFF",
+      "_roles": "brand_red #CC0000 = the BoardWhite red used for the thick title rule, the roundel, and emphasis (syracuse aggregate 0.22). bar_grey #B1B2B1 = default chart bar fill (aggregate 0.32). table_grey #DDDDDD = table/zebra fill. secondary_blue #006292 + secondary_yellow #FBD54D appear ONLY when a chart genuinely needs >1 non-red series (syracuse p007/p008) — used sparingly. UNC 2009 client accent is its own blue crest color, not Bain red. Note: vintage red samples slightly purer/cooler (#CC0000) than the 2017 brand red (#CF2A1E); use #CF2A1E as the canonical brand token and #CC0000 only to match a vintage render exactly."
+    },
+    "typography": {
+      "family_hint": "System sans render (Arial / Helvetica) for action titles and labels — Bain brand font not embedded. UNC cover uses a bold sans (Helvetica/Arial-like) title for the client-name headline.KR fallback Noto Sans KR / Malgun Gothic.",
+      "scale_pt": { "action_title": 32, "figure_title": 18, "axis_label": 16, "value_label": 18, "body": 16, "source_caption": 9 },
+      "ratio": "action_title : body : caption ~= 2.0 : 1.0 : 0.55 (on a 4:3 1280x960 canvas; scale action_title down to ~28pt for 16:9)."
+    },
+    "cover_spec": "Pure white. Top-left RED #CC0000 'BAIN & COMPANY' Bold CAPS + red circle-arrow roundel. Top-right client crest/logo (Syracuse laurel seal; UNC blue rotunda mark). Center-left black Bold 2-line title ('Syracuse University Diagnostic report') + grey #777777 date below ('April 2014'). Bottom thin grey disclaimer line (UNC: 'All observations ... for discussion purposes only').",
+    "divider_spec": "BoardWhite has no photo dividers; section breaks are agenda/contents slides or simply a new action-title slide. Signature separator = the thick RED #CC0000 full-width rule under the action title.",
+    "page_furniture": "Action TITLE black Bold top-left (top ~3-12%). Under it, a THICK RED #CC0000 full-width horizontal RULE (~3-4pt) — the BoardWhite signature (present on syracuse; absent on the plainer UNC 2009). Body content full-width below. Footer: bottom-left grey SOURCE line ('Source: Bain ... Survey, ..., N=1,221') above a thin grey rule; bottom-RIGHT bold page number + small RED roundel.",
+    "chart_rules": "Greyscale bar charts: grey #B1B2B1 bars, black L-axis (vertical + baseline), Y ticks 0-100% with '%' on the top label, NO interior gridlines, black value labels centered above bars, x-axis category labels ('Faculty'/'Staff'/'Schools & Colleges'/'Administrative Departments'). Survey question shown as an italic underlined lead-in above the chart. Paired charts shown 50/50 side-by-side with a shared 'Respondents indicating agree or strongly agree' sub-caption. Red reserved for the single emphasized series; secondary blue #006292 / yellow #FBD54D only when a multi-series chart is unavoidable. Tables: grey #DDDDDD header/zebra fill, thin grey row rules.",
+    "pptx_recipes": [
+      "COVER: white slide; top-left 'BAIN & COMPANY' RED #CC0000 Bold CAPS + roundel; top-right client-logo PICTURE; center-left black Bold 32pt title (2 lines) + grey #777777 16pt date; bottom thin grey 8pt disclaimer.",
+      "BODY: action TITLE black Bold 28-32pt top-left x=0.4in/y=0.3in; directly beneath a RECTANGLE rule fill RED #CC0000 full width h~0.05in; content below; footer source line grey 9pt bottom-left + thin grey LINE; bottom-right page-number Bold + roundel PNG/OVAL.",
+      "BAR CHART: bars RECTANGLE/native fill GREY #B1B2B1, black axis lines (vertical + baseline), Y labels 0-100% '%' on top, value labels black centered above bars, x category labels; emphasized bar fill RED #CC0000.",
+      "PAIRED CHARTS: two charts 50/50 side-by-side, ~0.3in gutter, shared italic underlined survey-question caption centered above the pair, each with its own sub-caption.",
+      "TABLE: header row fill GREY #DDDDDD, thin grey horizontal row rules, black text, right-angle corners, no heavy borders.",
+      "ROUNDEL + PAGE NUMBER: bottom-right Bold page number TEXTBOX + red circle-arrow roundel PNG (or OVAL line=RED #CC0000 + inward red triangle wedge)."
+    ]
+  }
+}

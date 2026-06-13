@@ -1,0 +1,180 @@
+{
+  "firm": "Deloitte",
+  "era_note": "FOUR source decks observed (source folders), spanning two-plus brand expressions. CURRENT brand (2022+) is the default for the 200-slide template, derived from two current-era decks: (1) Deloitte Korea Generative-AI Insights report (July 2025) using a teal/petrol-green core palette (#004B54 family), and (2) Scottish Fiscal Commission audit deck (Issued 9 Oct 2023) using the Deloitte Green family (#046A38 / #86BE41 / #25880D) plus teal-blue keyword highlights. Both share the signature 'Deloitte.' wordmark with a green full-stop dot, full-bleed dark cover, and white-ground flat body. VINTAGE brand (pre-2022) comes from the Georgia DCH oral proposal (May 2019): full-black cover, green line-art motif, system sans (Verdana/Tahoma), teal #0097A9 rail. Vintage values are isolated under 'vintage_variant' and must NOT be used for current-brand templates except where explicitly modernized (its teal/green can be lifted onto a white grid). The FOURTH source folder (del_state_of_genai/) is a separate, most-recent (2026) Deloitte expression captured under 'enterprise_2026_variant' below — its design language differs sharply from the three decks above (light/white cover, rainbow-gradient swoosh logo, violet/lavender full-bleed dividers, coral/magenta + slate-blue + bright-cyan accents) and NONE of its colors appear in the main 'colors' palette. The current-brand template defaults apply to the THREE decks only; treat enterprise_2026_variant as a distinct, not-yet-integrated lineage. Brand split note: the 2025 KR report leans teal/petrol (#004B54), while the 2023 audit deck leans Deloitte Green (#046A38) — both are valid current Deloitte; template should expose green as PRIMARY brand accent and teal as a SECONDARY/highlight accent so either lineage can be matched.",
+  "colors": {
+    "primary": "#046A38",
+    "primary_alt_teal": "#004B54",
+    "accent": "#86BE41",
+    "accent_lime_alt": "#85BB24",
+    "accent_mid_green": "#25880D",
+    "accent_teal": "#0D8390",
+    "accent_teal2": "#00575B",
+    "accent_cyan": "#009DB0",
+    "accent_teal_blue": "#007BAF",
+    "background": "#FFFFFF",
+    "cover_ground": "#000000",
+    "cover_ground_alt_navy": "#000541",
+    "cover_ground_alt_charcoal": "#2B2829",
+    "ink": "#2B2829",
+    "ink_pure_black": "#000000",
+    "subtitle_grey": "#7A7A7A",
+    "meta_grey": "#7F7D7E",
+    "rule_grey_fill": "#D0D0CE",
+    "running_header_block_grey": "#D7D9D8",
+    "chart_series": ["#046A38", "#0D8390", "#009DB0", "#0D7CB1", "#65B4E4", "#25880D", "#86BE41", "#7A7A7A"],
+    "diagram_blue": "#0D7CB1",
+    "diagram_blue_light": "#65B4E4",
+    "icon_accent_green_light": "#C8E09C",
+    "link_blue_light": "#1BA1DB",
+    "navy_rule": "#1F3864",
+    "deep_blue_frame": "#012169",
+    "rag_green": "#008000",
+    "rag_amber": "#FFC000",
+    "rag_red": "#FF0000"
+  },
+  "typography": {
+    "family_hint": "Sans-serif single family, no serif / no condensed. EN = Deloitte brand sans (geometric/neo-grotesque); when unavailable fall back to Open Sans / Verdana / Arial / Helvetica (system humanist sans render observed in actual decks). KR = Noto Sans KR / Malgun Gothic (humanist sans). Set KR body for the 2025 report lineage.",
+    "scale": {
+      "cover_title": 34,
+      "chapter_title": 26,
+      "action_title": 28,
+      "section_title": 20,
+      "subtitle": 18,
+      "pill_label": 13,
+      "body": 12,
+      "caption": 9,
+      "footnote": 9
+    },
+    "scale_note": "Relative ratios from analysis: cover_title 3.0-3.5x body; chapter_title 2.2-2.6x; section/action title 1.6-2.6x; subtitle ~1.5x; pill/sub-label 1.1-1.2x; body 1.0x; caption/running-header/page-number 0.75-0.8x. ASPECT-RATIO CAVEAT: the SFC render pages (p001/p007/p017/p025) are all 1280x960 = 4:3 (1.333) and fill the canvas with no letterbox bars (same 4:3 as the GA vintage deck), so the earlier '16:9' assumption for SFC is not supported by render evidence (original PPTX unconfirmed). The pt ladder below was derived on a 16:9 assumption and should be re-checked against a 4:3 canvas; rely on the relative ratios above rather than the absolute pt values until confirmed.",
+    "weights": "Titles & lead-in labels = Bold; headline (action title) = Regular/Semibold black; subtitle/sub-head = Regular grey (#7A7A7A or #7F7D7E); body = Regular charcoal (#2B2829); running header = Regular grey. Inline keyword emphasis = Bold + teal/green (#0D8390 / #046A38 / #25880D). Cover & divider titles = white (lime-green #86BE41 may be used for the cover main title in the audit-deck lineage).",
+    "alignment": "Left-aligned default; card/badge labels centered; table header cells left/center."
+  },
+  "geometry": {
+    "margin_pct": 5,
+    "margin_pct_note": "Current-brand body margins: L/R ~4-5%, top ~6%, bottom ~4% (page-number zone). KR report lineage uses ~8% L/R inset. Use 5% as template default; widen to 8% for text-dense KR portrait-derived layouts.",
+    "title_band_pct": 7,
+    "title_band_note": "No color band/rule on body pages — title is a 2-line text block at top ~6-8%. Line1 = section number + title (black/charcoal, ~28pt), Line2 = subtitle (grey #7A7A7A, ~18pt). Section number (e.g. '2.3.1', '1.3') acts as the eyebrow/kicker.",
+    "rail": {
+      "present": true,
+      "width_pct": 22,
+      "right_content_pct": 73,
+      "styles": [
+        "Left vertical chapter-nav stack of rounded-corner chips with green->teal gradient; active section = #046A38 fill + white text, inactive = pale green/grey (NOTE: this chapter-nav-chip motif is a template construct, NOT evidenced by p017/p025 — those pages are vertical process flows, see next entry).",
+        "Vertical process flow (audit deck p017/p025): a column of uniform DARK-GREEN (#097E0D / #046A38) decision/process boxes connected by green DOWN-CHEVRON arrows (p017: '재무역량 충분? -> 예산프로세스 건전? -> 통제 효과적? -> Financial Management'; p025: same pattern). This is NOT a green->teal gradient and NOT a navigation rail.",
+        "Left teal/green sidebar key-message column (audit deck p003/p004).",
+        "Agenda full-height teal rail #0097A9 at 22% width with white 'Agenda' title (vintage Georgia p002)."
+      ]
+    },
+    "split_ratios": [
+      [0.22, 0.73],
+      [0.25, 0.70],
+      [0.50, 0.50],
+      [0.33, 0.67],
+      [0.30, 0.70]
+    ],
+    "split_note": "Signature ratio = left rail/message 22% : right content 73%. Two-up symmetric 50/50 with ~4% gutter (Four Guardrails, 1115-vs-1332). Diagram pages = top 1/3 text : bottom 2/3 exhibit (KR value-creation wheel). Phase rail 10% + 90% list (vintage).",
+    "footer": {
+      "page_number": "bottom-right small grey number (current audit) OR bottom-center grey number (KR report). ~9pt.",
+      "copyright": "vintage only: bottom-left small grey 'Copyright (c) YEAR Deloitte Development LLC. All rights reserved.' + bottom-right client name. Current decks use a clean foot (page number only).",
+      "rules": "no footer rule line; clean foot on current brand."
+    }
+  },
+  "cover_spec": "CURRENT default: full-bleed dark ground (BLACK #000000 for audit-deck lineage, NAVY #000541 / CHARCOAL #2B2829 for KR tech-visual lineage). Top-left white 'Deloitte.' wordmark with the final full-stop dot in lime green #86BE41 (the GREEN_DOT brand asset), L/top margin ~4%. Optional top-right co-brand client logo (3-line text + client mark). Center: either a circular icon-ecosystem cluster (white mono-line icons + partial cyan/lime/yellow fills, surrounded by a dashed orbit ring — audit deck) OR a dark navy-teal AI tech photo/data-visual with cyan-teal glow (KR report). Bottom-left title block: main title in lime green #86BE41 (audit) or teal #004B54 (KR) large bold sans, left-aligned, baseline ~60% slide height; 3-line white bold subtitle below. Double-branding (KR): top = 'Deloitte Insights' masthead, bottom-left = 'Deloitte.' + green dot. Minimal: single dark field, text+icon only, no color-split blocks.",
+  "divider_spec": "CURRENT default: full-bleed full-color photograph (audit deck: natural landscape — glacier/polar lake p006, desert salt-lake p033; KR report: dark navy-teal AI data-visual / abstract globe with cyan-teal glow), white bold sans section title overlaid top-left (~L3%/top6%), NO semi-transparent panel, no rule/number on the audit lineage. KR lineage adds a small teal kicker '1장' (#009DB0) above the chapter title and a standalone green-dot round logo mark top-left. VINTAGE divider pattern (recommended for template even though from vintage deck): left ~40% dark-teal solid panel #007680 bleeding over a right ~60% stock photo as duotone, with all-caps white bold kicker + circular teal badge (OVAL fill) holding a white line icon.",
+  "motifs": [
+    "Deloitte green full-stop — 'Deloitte.' with a lime-green dot (#86BE41); also appears as a round green-dot logo mark (brand core).",
+    "Deloitte green color-blocking — dark green (#046A38) table header band with a thin lime-green (#85BB24) top rule above it.",
+    "Left vertical chapter-nav chip stack with green->teal gradient, active section highlighted.",
+    "Green chevron process language — arrow stages, colored-outline boxes, and bold green/dark-green chevron bands.",
+    "Teal pill callout — fully-rounded capsule with white bold label (KR '잠재적 이점', fill #00575B).",
+    "Grey block kicker — short running-header color block (#D7D9D8) standing in for a rule line (KR report).",
+    "Radial value-creation wheel — central node + spoked color nodes (teal/blue/grey) (KR p006).",
+    "Circular icon-ecosystem cluster with dashed orbit ring (audit cover).",
+    "RAG signal-light icons — green/amber/red solid-fill status pictograms encoding values (audit p007/p009).",
+    "Navy frame + interrupt title — deep-blue (#012169) rectangle outline with a label laid over the top edge to break the line (vintage 'The Four Guardrails').",
+    "Dark tech duotone photo visual — navy-teal gradient AI/data imagery on cover & openers (KR report).",
+    "Line icons in pale circular badges — single-color teal/grey stroke pictograms (KR card pages)."
+  ],
+  "chart_rules": {
+    "gridlines": "Minimal. Concept diagrams have none. Tables: horizontal row-separator grey rules only (~0.5pt), vertical grid minimal, no zebra. Gantt: faint vertical month-boundary lines + light horizontal row dividers only. Quantitative charts (if added): thin grey baseline, no heavy gridlines.",
+    "data_labels": "Inline / adjacent to node or bar (center label = 'Value Creation' / '가치 창출'). Bar text callouts on Gantt ('Phase 2 Complete'). RAG dashboards: icon IS the value, no numeric label. Tables: cell text left/center.",
+    "legend": "Integrated/inline — node labeling instead of a separate legend box for diagrams; Gantt legend is top-left inline marker+text; RAG legend is a key block at page bottom.",
+    "emphasis": "Limited series palette: green #046A38 / teal #0D8390 / cyan #009DB0 / blue #0D7CB1 / light-blue #65B4E4 / grey; only the highlight node uses deep green or deep teal. Gantt color-coding: Deloitte Green #86BE41 milestones, teal progress bars, navy key deliverables. RAG red reserved strictly for highest risk. SOURCE/caption = small grey (#7A7A7A / #7F7D7E) at exhibit bottom; often absorbed into footnotes."
+  },
+  "pptx_recipes": [
+    "COVER (current): full-slide RECTANGLE fill BLACK (#000000) [or NAVY #000541 / CHARCOAL #2B2829 for KR tech lineage]. Top-left textbox 'Deloitte' WHITE Bold + a separate run '.' colored GREEN_LIME #86BE41, at x~0.4in/y~0.45in. Optional top-right co-brand textbox (3 lines white) + client mark placeholder. Center OVAL (line-only, dashed line_dash_style, fill=none, ~4.5in dia) with an icon-PNG group inside (audit) OR a dark navy-teal AI photo (KR). Bottom-left title textbox top~6.0in: main title GREEN_LIME #86BE41 (or TEAL #004B54 for KR) 32-34pt Bold + 3-line white 12pt subtitle.",
+    "BODY MASTER (current): no color band. Title block top-left x~0.4-0.6in/y~0.35in = two textboxes — Line1 black/charcoal 28pt (section number + title, e.g. '2.3.1 Significant risks'), Line2 grey #7A7A7A 18pt subtitle. No rule line. Page number textbox bottom-right grey 9pt. KR variant: add a GREY_BLOCK rectangle (#D7D9D8, w~4% slide, h~0.18in) top-left + META #7F7D7E running-title text to its right; page number bottom-center.",
+    "CHAPTER-NAV RAIL (left 1/4): rounded-rectangle stack from x~0.5in across ~22% width; active section ROUNDED_RECTANGLE fill GREEN_DARK #046A38 + white text, inactive pale green/grey; right content area starts ~25% / ~73% width.",
+    "TABLE: add_table; header row fill GREEN_DARK #046A38 + white Bold header text, with a thin GREEN_LIME #85BB24 rectangle (h~0.02in) laid directly above the header band; body rows white background + bottom grey 0.5pt border per row; no zebra; right-angle cell corners.",
+    "TEAL PILL CALLOUT (KR): MSO_SHAPE.ROUNDED_RECTANGLE fill TEAL2 #00575B, adjustments set to fully-rounded ends, white Bold label text (e.g. '잠재적 이점').",
+    "BULLET (KR): small TEAL dot + a Bold colored lead-in run (TEAL #004B54, e.g. '비용 절감:') followed by CHARCOAL #2B2829 body run.",
+    "SECTION TITLE UNDERLINE (KR): TEAL #004B54 Bold sans heading + a thin TEAL rectangle rule (h~2pt) beneath it.",
+    "VALUE-CREATION WHEEL (KR): central OVAL ('가치 창출' / value-creation) + radial OVAL nodes. Per direct sampling of KR p006 the wheel is BLUE/GREEN-led — cycle fills BLUE #0D7CB1 / BLUE_LT #65B4E4 + GREEN nodes, and the central '가치 창출' node is GREEN (NOT teal). TEAL #004B54 is NOT detected anywhere in this wheel. Line icons sit in pale-grey OVAL badges.",
+    "GREEN CHEVRON PROCESS: CHEVRON auto_shape horizontal row, fills GREEN_MID #25880D -> GREEN_DARK #046A38 (current) [vintage uses DK_GREEN #046A38 / GREEN #86BC25], white Bold step text; colored-outline description box above.",
+    "RAG DASHBOARD: OVAL / isosceles-triangle auto_shapes filled RAG green #008000 / amber #FFC000 / red #FF0000 with a white glyph; legend key block at page bottom; red reserved for highest risk only.",
+    "DIVIDER MASTER (current): full-bleed photo picture (landscape for audit lineage; dark navy-teal AI data-visual for KR lineage) + top-left white Bold 28pt section title (no panel). KR lineage adds a small CYAN #009DB0 kicker '1장' + a standalone green-dot round logo mark top-left.",
+    "INLINE EMPHASIS: per-run TEAL/GREEN bold (#0D8390 / #046A38 / #25880D) for keywords inside body text.",
+    "CORNER CONVENTION: right-angle corners for tables and content boxes; rounded corners for nav chips, pills, and badge ovals — apply consistently."
+  ],
+  "vintage_variant": {
+    "applies_to": "Deloitte Georgia DCH 1115/1332 Waiver oral proposal (May 29, 2019), pre-2022 brand. Use ONLY to reproduce a vintage look; modernize by lifting its green/teal onto a white grid for current templates.",
+    "colors": {
+      "cover_ground": "#000000",
+      "signature_green": "#86BC25",
+      "dark_green": "#046A38",
+      "dark_green_alt": "#016835",
+      "teal_primary": "#0097A9",
+      "dark_teal": "#007680",
+      "light_blue": "#62B5E5",
+      "deep_blue": "#012169",
+      "title_line2_grey": "#6F6F6F",
+      "neutral_grey_fill": "#D0D0CE",
+      "background": "#FFFFFF"
+    },
+    "slide_size": "4:3 (10in x 7.5in)",
+    "typography": {
+      "family_hint": "System humanist sans (Verdana/Tahoma or Malgun Gothic render; Deloitte brand font NOT embedded). Round a/g, wide letter-width.",
+      "scale_pt": { "cover_divider_title": 36, "title_line1_headline": 29, "title_line2_deck": 25, "body_list": 26, "card_label": 19, "footer_caption": 9 },
+      "ratio": "title:body:caption ~= 1.0 : 0.85 : 0.32"
+    },
+    "cover_spec": "Full-bleed solid BLACK #000000 (95%). Top-left 'Deloitte.' white bold sans + green #86BC25 final dot (L margin ~4%, top ~6%, width ~18%). Dead-center green line-art motif: thin green circle outline (dia ~60% slide height) enclosing a stroke-only Georgia state outline (~1.5pt green stroke, no fill). Bottom-left 3-line white bold title + small white regular date ('May 29, 2019'). No image/gradient.",
+    "divider_spec": "Full-bleed: right ~60% medical stock photo, left ~40% dark-teal #007680 solid panel bleeding as duotone gradient over the photo; white bold all-caps kicker ('PROPOSED APPROACH', wide tracking) + circular teal badge (OVAL fill) with white line target icon. Third visual language vs black cover / white body.",
+    "page_furniture": "Minimal. 2-line title only top-left (L~4%, top~5%): Line1 black #000000 bold headline, Line2 grey #6F6F6F regular sub-head; no underline/border. Footer bottom ~3%: left small grey 'Copyright (c) 2019 Deloitte Development LLC. All rights reserved.', right client name 'Georgia Department of Community Health' + page number. Agenda (p002): left ~22% full-height teal #0097A9 rail with white 'Agenda' title; right 01-04 numbers (teal bold) + section names + dotted leaders + circular line icons.",
+    "motifs": [
+      "Green dot/line-art — wordmark '.', stroke-only state outline, green circle.",
+      "Chevron/arrow process language — bold green chevron band, light-blue entry arrows, vertical light-blue down-arrow rail.",
+      "Solid color cards — rounded teal #0097A9 fill cards with white bold labels; light-blue outline empty cards.",
+      "Navy frame + interrupt title — deep-blue #012169 rectangle outline with a label breaking the top edge.",
+      "Emphasis conclusion box — full-width thin-black-border box with one-line conclusion."
+    ],
+    "chart_rules": "Single Gantt is representative: top month-axis header band (light grey), left ~30% task-row labels in grey cells, horizontal bars (teal/grey fill), GREEN #86BC25 diamond/dot milestones, top-left inline marker+text legend, faint vertical month gridlines only, no numeric Y-axis. Mostly process/box diagrams (chevrons, cards, trees) rather than quantitative charts. No SOURCE line — standard footer copyright substitutes.",
+    "pptx_recipes": [
+      "COVER: full RECTANGLE fill BLACK; top-left textbox 'Deloitte' WHITE Bold + run '.' GREEN #86BC25 at x=0.4in/y=0.45in; center OVAL line-only line=GREEN 1.5pt fill=none ~4.5in dia + Georgia freeform/PNG line=GREEN fill=none over it; bottom-left 3-line title textbox WHITE Bold x=0.4in/y=6.0in + small date run.",
+      "AGENDA: left RECTANGLE x=0,w=2.2in,h=full fill=TEAL #0097A9 -> white 'Agenda' 36pt; right 01-04 = number textbox TEAL Bold + section name TEAL Bold + dotted LEADER (line dash) + right-end circular line icon.",
+      "DIVIDER: photo PNG full-bleed + left RECTANGLE w=4in fill=DK_TEAL #007680 ~15% transparency gradient; all-caps WHITE Bold kicker + OVAL badge fill=DK_TEAL + white line icon.",
+      "BODY: title = 2 textboxes (Line1 BLACK 28pt, Line2 GREY #6F6F6F 24pt) x=0.4in/y=0.35in; footer = left copyright 9pt grey + right client name + slide-number field at y=7.1in.",
+      "PROCESS: CHEVRON fill DK_GREEN #046A38 / GREEN #86BC25 white bold text; RIGHT_ARROW fill LT_BLUE #62B5E5 entry arrow; DOWN_ARROW fill LT_BLUE vertical rail with vertical white label.",
+      "CARD: ROUNDED_RECTANGLE small-radius fill TEAL #0097A9 + white bold centered text, OR fill WHITE line LT_BLUE #62B5E5; 2-col 50/50 gutter 0.4in.",
+      "FRAME + INTERRUPT TITLE: RECTANGLE line NAVY #012169 fill none, white-bg label textbox laid over the top edge to break the line.",
+      "GANTT: table or RECTANGLE-bar grid, month header GREY_FILL #D0D0CE cells, progress bars TEAL, GREEN #86BC25 diamond milestones, top-left inline legend."
+    ]
+  },
+  "enterprise_2026_variant": {
+    "applies_to": "Deloitte — 'State of AI in the Enterprise: The untapped edge' (January 2026), 16:9 1280x720. FOURTH source folder (del_state_of_genai/), NOT integrated into the main current-brand template above. This is the most-recent (2026) observed Deloitte expression and its design language differs sharply from the three 2019/2023/2025 decks (light/white cover vs dark cover, rainbow-gradient swoosh logo vs green-dot wordmark, violet/lavender dividers vs green/teal). NONE of these colors appear in the main 'colors' palette. Recorded here as a distinct variant so the most-current Deloitte look is not lost; do NOT mix with current-brand template values without a deliberate decision.",
+    "slide_size": "16:9 (1280x720)",
+    "cover_spec": "LIGHT / WHITE cover ground (vs the dark full-bleed covers of the three other decks) + a rainbow-gradient swoosh/swash logo mark.",
+    "colors": {
+      "divider_violet_deep": "#46008F",
+      "divider_lavender": "#E5D0F6",
+      "accent_coral": "#D22E1F",
+      "accent_coral_light": "#FF7652",
+      "accent_orange_red": "#FF4D24",
+      "accent_magenta": "#92115D",
+      "accent_slate_blue": "#445E90",
+      "accent_cyan_bright": "#00A5B8",
+      "accent_cyan_light": "#6CC5D0"
+    },
+    "divider_spec": "Full-bleed violet/lavender dividers — deep violet #46008F ground with lavender #E5D0F6, distinct from the photo dividers of the current-brand decks.",
+    "accent_note": "Accent system is coral/magenta-led (#D22E1F / #FF7652 / #FF4D24 / #92115D) with slate-blue #445E90 and bright cyan #00A5B8 / #6CC5D0 — no Deloitte Green / petrol-teal core seen in this deck."
+  }
+}

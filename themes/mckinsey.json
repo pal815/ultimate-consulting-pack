@@ -1,0 +1,155 @@
+{
+  "firm": "McKinsey & Company (incl. QuantumBlack, AI by McKinsey sub-brand on research reports)",
+  "era_note": "Default tokens favor CURRENT decks: mck_state_of_ai_2025 (2025 report/thought-leadership brand, PORTRAIT) and mck_la_2017 (King County/Seattle client deliverable, 4:3) which together define the live page-furniture standard. The 2025 report brand is editorial (serif display title, generative-art ground, pale tinted quote bands); the 2017 client deck is the deep-navy + cobalt + cyan + orange-highlight business palette. Pre-2022 decks (mta_2020, usps_2012, dq_2015, ohi_2011) are isolated under vintage_variant — they are denser, greyscale/grid-table heavy, carry DRAFT/CONFIDENTIAL stamps, and predate the current cleaner page furniture.",
+  "colors": {
+    "primary": "#0064BC",
+    "accent": "#F17E00",
+    "background": "#FFFFFF",
+    "ink": "#221F1F",
+    "deep_navy": "#00295F",
+    "cobalt": "#0064BC",
+    "cyan": "#00ACEE",
+    "cyan_bright": "#00B7F1",
+    "report_serif_ink": "#1A1A1A",
+    "report_quote_blue": "#1E57A7",
+    "report_band_pale_blue": "#C7E0F5",
+    "report_band_cyan_tint": "#A2DEF6",
+    "report_gold": "#F8CC61",
+    "report_pink": "#D69AC0",
+    "section_subband_grey": "#F1F2F1",
+    "gridline_grey": "#C5C5C5",
+    "rule_grey": "#D9D9D9",
+    "chart_series": ["#00295F", "#0064BC", "#00ACEE", "#84B4DF", "#BEE0FF", "#F17E00"],
+    "chart_series_report": ["#173E7B", "#1E57A7", "#4071B5", "#5E89C6", "#00B7F1"],
+    "_color_roles": {
+      "#0064BC": "primary cobalt — exhibit sub-band heading text + primary chart series (la page_3/19/24 AGGREGATE 0.46); the grey-band heading 'Comparison of housing demand...' samples #0064BC (1605px). NOT action titles — those are deep navy #00295F (page_19 title glyphs dominant #00295F 3806px, no #0064BC present; same on page_5/13/17/21/22)",
+      "#00295F": "deep navy — cover ground, darkest chart series 'High service needs', emphasis labels (la page_17/19 AGGREGATE 0.23)",
+      "#00ACEE": "cyan — secondary chart series, divider accent, callout highlight (la page_13/16/22 AGGREGATE 0.53, top non-neutral)",
+      "#F17E00": "orange — single emphasis/highlight color: gap arrows, key bar, attention callouts; used sparingly (la page_21/24 AGGREGATE 0.20)",
+      "#C5C5C5": "chart gridlines / table rules (la page_5 AGGREGATE 0.18)",
+      "#F1F2F1": "section sub-band fill behind exhibit sub-title (la page_3/15/18/23 recurring ~6-8%)",
+      "#221F1F": "near-black ink for serif report title and body text (soai _crop_p005_title #221F1F/#110E0E)",
+      "#1E57A7": "report chart accent line / quote blue in state_of_ai_2025 (soai p005/p015 #1E57A7, #173E7B)",
+      "#C7E0F5": "pale-blue commentary/quote band fill in state_of_ai report (soai p008 #C7E0F5 21%, p027 #C6DFF4 25%)",
+      "#A2DEF6": "cyan-tint section/intro full-bleed band in state_of_ai report (soai p002/p003 #A2DEF6 ~48%)",
+      "#F8CC61": "report gold — generative-art / chart accent warm note (soai p003 #FCDF6A, p004 #F8CC61)",
+      "#D69AC0": "report pink — generative-art ground filament accent on cover (soai p001 #D69AC0 5%)"
+    },
+    "_role_notes": "Two palette systems coexist. CLIENT DECK (default for business slides): white ground, cobalt #0064BC titles, navy->cobalt->cyan chart ramp, ONE orange #F17E00 highlight, grey #C5C5C5 gridlines. REPORT BRAND (state_of_ai): white ground, near-black serif title, blue accent line #1E57A7, pale-blue #C7E0F5 quote bands, generative-art cover with cyan/pink/gold filaments. Never mix orange into report-brand pages; never put generative art on client business slides."
+  },
+  "typography": {
+    "family_hint": "Display/report titles: 'Bower' (McKinsey custom serif) -> fallback Georgia, 'Times New Roman'. Body & client-deck titles: 'McKinsey Sans' -> fallback Arial, 'Helvetica Neue'. Korean fallback: 'Noto Sans KR' for sans, 'Noto Serif KR' for the serif display role. No font embedding assumed.",
+    "scale": {
+      "cover_title": 40,
+      "cover_title_report_serif": 44,
+      "action_title": 22,
+      "section_title": 26,
+      "exhibit_subtitle": 13,
+      "body": 11,
+      "quote_pullquote": 24,
+      "caption": 10,
+      "footnote": 8,
+      "page_number": 9
+    },
+    "weights": "Client deck: action titles Regular/Medium deep navy #00295F (NOT bold-heavy), labels Regular, emphasis via color not weight. Report brand: serif title Regular (large size carries weight), section labels Medium, body Light/Regular. Avoid heavy bold; McKinsey relies on size+color contrast.",
+    "alignment": "All left-aligned, flush-left titles. Action titles top-left, wrap to 2 lines max. Footnotes/SOURCE flush-left at bottom. Page number bottom-right. Report pull-quotes left-aligned, hung in upper third over art."
+  },
+  "geometry": {
+    "margin_pct": 5,
+    "title_band_pct": 16,
+    "rail": {
+      "present": false,
+      "width_pct": null,
+      "styles": "No vertical sidebar rail. Page furniture is horizontal: a thin confidential/date line at very top (client deck), an action title band, an optional grey section sub-band (#F1F2F1) ~3-4% tall holding the exhibit sub-title, then content, then a footnote/SOURCE block + page number."
+    },
+    "split_ratios": [[0.5, 0.5], [0.62, 0.38], [1.0]],
+    "footer": {
+      "client_deck": "Top edge: 'Dec 15, 2017. CONFIDENTIAL AND PROPRIETARY: ...' single grey line (~8pt). Bottom-left: footnote keys (1, 2, 3...) then 'NOTE:' then 'SOURCE: ...'. Bottom-left brand 'McKinsey & Company' OR bottom; page number bottom-right (~9pt).",
+      "report_brand": "Bottom-left thin running footer: page-number + 'The state of AI in 2025. Agents, innovation, and transformation' in ~7pt grey. No top confidential line.",
+      "margins_px_equiv": "Outer margin ~5% of width all sides; title baseline ~10-12% from top."
+    },
+    "orientation_note": "state_of_ai_2025 source is PORTRAIT (US-letter-ish, ~3:4) report pages; LA 2017 is 4:3 (1024x768-class). NEITHER is 16:9 native. PORTING TO 16:9: keep all type left-aligned and the same point sizes; give the action title the full top 16% band; place charts in the left 60-65% and reserve the right 35-40% for callouts/legend (matches la page_19 layout). For the report cover, move the generative-art ground to the RIGHT 45% and the title block to the LEFT 55% when going landscape (portrait stacks them top art / title overlaid)."
+  },
+  "cover_spec": "TWO cover archetypes. (A) REPORT BRAND (state_of_ai_2025, default for thought-leadership): white-to-pale-blue ground; top-left lockup 'QuantumBlack / AI by McKinsey' with hex-outline mark; large serif display title in near-black (#221F1F) flush-left in upper-left, 2 lines (e.g. 'The state of / AI in 2025'); sans subtitle below in mid-grey ('Agents, innovation, and transformation'); date line ('November 2025') small below; generative network/filament artwork (blue->pink->gold neural-mesh) blooming from lower-right corner, bleeding off the right and bottom edges, with white luminous node dots. No color blocking — art IS the visual. (B) CLIENT DECK (la_2017, default for engagements): solid deep-navy (#00295F->#04305D) full-bleed ground with faint blueprint/isometric line texture; 'McKinsey & Company' wordmark white top-left; engagement title in CYAN (#84B4DF/#BEE0FF) flush-left, vertically centered-upper, 2 lines; thin white horizontal rule under title; small grey-blue sub-line ('Final report | December 15, 2017') below the rule; tiny confidential/legal disclaimer in pale grey at very bottom. No logo on right.",
+  "divider_spec": "Report brand section opener / pull-quote page (soai p008, p027): white page, top ~30% is a pale-blue band (#C7E0F5) carrying a 'McKinsey commentary' kicker + named expert (italic label, bold name, role) and a paragraph; the lower ~55% is a large blue (#1E57A7) serif/sans pull-quote ('Twenty-three percent of respondents report...') hung left over a faint generative-art quarter-circle bleeding from the lower-left, with the running footer beneath. Client deck has no full divider page; instead each content slide is segmented by the grey #F1F2F1 sub-band that names the exhibit. For 16:9 client dividers, use a navy full-bleed panel echoing the cover with a single cyan section title left-aligned.",
+  "motifs": [
+    "Full-sentence action titles with the number embedded (e.g. '...however the gap of ~10-14K housing options to meet today's demand may constrain a continued growth in exits')",
+    "'Exhibit N' (report) / numbered exhibits with a grey #F1F2F1 sub-band naming the chart (client)",
+    "Single-accent emphasis: exactly one orange (#F17E00) gap-arrow or highlighted bar per business chart; everything else navy/cobalt/cyan",
+    "Lozenge/pill callouts (rounded navy ellipse '~10-14K', '~Gap') pointing with a thin arrow to the data",
+    "Leader-line labels: category labels sit outside the plot with a dotted/solid connector to the bar/point",
+    "QuantumBlack hex-outline mark + 'AI by McKinsey' lockup on report covers",
+    "Generative neural-mesh / filament artwork (blue-pink-gold) as the only decorative device on report brand",
+    "Blueprint / faint isometric line texture on navy client covers",
+    "Confidential/proprietary single-line stamp across the very top of every client slide",
+    "Disciplined footnote stack: superscript keys -> 'NOTE:' -> 'SOURCE:' flush-left bottom, page number bottom-right"
+  ],
+  "chart_rules": {
+    "gridlines": "Minimal. Client deck: a single baseline axis in grey #C5C5C5, often no horizontal gridlines (values labeled directly). Report deck: light grey gridlines only where a trend line needs a scale; axis years labeled on x. Never heavy/dark grid.",
+    "data_labels": "Direct labeling on/above every bar or at line-end (no reliance on axis read-off). Bars carry their value inside or atop. Ranges shown as 'X-Y' with a footnote superscript. Percentages and absolute numbers both shown when relevant.",
+    "legend": "Top-right inline legend with small color swatches (e.g. 'High service needs' navy square + 'Low service needs' cobalt square). Report charts often skip a legend and label series inline ('Use of AI', 'Use of gen AI') at the line.",
+    "emphasis": "Color does the work: the to-emphasize series/bar/segment is the single saturated color (orange gap, or bright cyan growth line); supporting data is navy/cobalt/light tints. Arrows + lozenge callouts mark the one number the title is about. No 3D, no drop shadows, no gradients inside chart geometry."
+  },
+  "pptx_recipes": [
+    "Slide size: build at 13.333in x 7.5in (16:9). Set master background RGBColor(0xFF,0xFF,0xFF).",
+    "CLIENT action title: add a left-aligned textbox at left=0.5in, top=0.35in, width=12.3in, height=1.0in; font 'Arial' (McKinsey Sans fallback) 22pt, color RGBColor(0x00,0x29,0x5F) deep navy, regular weight; allow 2-line wrap; embed the key number in the sentence.",
+    "Top confidential line (client): textbox left=0.5in top=0.12in width=12.3in height=0.2in, 'Arial' 8pt RGBColor(0x70,0x6E,0x6E): 'CONFIDENTIAL AND PROPRIETARY: ...'.",
+    "Exhibit sub-band (client): add a rectangle shape left=0in width=13.333in at the title baseline, height=0.4in, fill RGBColor(0xF1,0xF2,0xF1), no line; overlay a textbox left=0.5in, 'Arial' 13pt RGBColor(0x00,0x64,0xBC) bold for the exhibit name.",
+    "Chart series colors (client): set series fills in order navy RGBColor(0x00,0x29,0x5F), cobalt RGBColor(0x00,0x64,0xBC), cyan RGBColor(0x00,0xAC,0xEE), light RGBColor(0x84,0xB4,0xDF), palest RGBColor(0xBE,0xE0,0xFF); reserve orange RGBColor(0xF1,0x7E,0x00) for the ONE emphasized element only.",
+    "Direct data labels: enable data labels on every bar/point, font 'Arial' 11pt; for emphasized bar set label white if on dark fill; place range labels '15-17' centered in segment.",
+    "Orange gap arrow + lozenge: draw a thick down-arrow connector RGBColor(0xF1,0x7E,0x00) on the right of the last bar; add an oval autoshape filled navy RGBColor(0x00,0x29,0x5F) with white text '~10-14K' as the callout pill, thin leader line to the bar.",
+    "Footnote stack: textbox left=0.5in, top=6.7in, width=10in, 'Arial' 8pt RGBColor(0x66,0x64,0x64); lines: superscript keys, then 'NOTE: ...', then 'SOURCE: King County; 2016 HUD Inventory Count; Team Analysis'. Page number textbox right-aligned at left=12.3in top=7.0in 'Arial' 9pt.",
+    "REPORT cover: white background; place QuantumBlack/'AI by McKinsey' lockup PNG top-left at 0.6in,0.5in; serif title textbox 'Georgia' (Bower fallback) 44pt RGBColor(0x22,0x1F,0x1F) left=0.6in top=1.4in, 2 lines; sans subtitle 'Arial' 16pt RGBColor(0x6A,0x6A,0x6A); date 'Arial' 10pt; insert generative-art PNG anchored to lower-right, bleeding off right/bottom edges (no border).",
+    "REPORT pull-quote/divider: top band rectangle full width height=2.3in fill RGBColor(0xC7,0xE0,0xF5); inside it 'McKinsey commentary' italic kicker + bold name 'Arial' + role + paragraph 11pt; below band a large pull-quote textbox 'Arial' 24pt RGBColor(0x1E,0x57,0xA7) left-aligned; place faint generative-art PNG bottom-left at ~30% opacity.",
+    "REPORT chart accent line: line series color RGBColor(0x1E,0x57,0xA7) or bright cyan RGBColor(0x00,0xB7,0xF1) for the highlighted trajectory; label series at line-end inline; x-axis years 'Arial' 9pt grey, light gridlines RGBColor(0xC9,0xC9,0xC9).",
+    "CLIENT cover (engagement): full-bleed navy rectangle RGBColor(0x00,0x29,0x5F) (or gradient to 0x04,0x30,0x5D); white 'McKinsey & Company' wordmark top-left 0.6in,0.4in 'Arial' 14pt; title 'Arial' 28pt RGBColor(0xBE,0xE0,0xFF) cyan left=0.6in top=2.8in; thin white 0.75pt horizontal line under title; sub-line 'Final report | <date>' 'Arial' 11pt RGBColor(0xA4,0xB3,0xC6); legal disclaimer 'Arial' 7pt pale grey bottom."
+  ],
+  "vintage_variant": {
+    "era": "pre-2022 client engagement decks: mck_mta_2020 (2020), mck_usps_2012 (2012), mck_dq_2015 (2015), mck_ohi_2011 (2011). Denser, grid/table-heavy, near-monochrome on the oldest, DRAFT/CONFIDENTIAL stamps.",
+    "colors": {
+      "note": "USPS 2012 sampled essentially greyscale (AGGREGATE all neutrals #9C9C9C/#363636/#6A6A6A) — these older decks are near-monochrome with sparse blue. The navy+cyan+orange system was already present by 2017 but earlier decks lean grey + a single accent blue.",
+      "ink": "#2C2C2C",
+      "title_blue": "#0064BC",
+      "grey_dark": "#363636",
+      "grey_mid": "#6A6A6A",
+      "grey_light": "#C6C6C6",
+      "rule_grey": "#BABABA",
+      "accent_blue": "#0064BC"
+    },
+    "typography": {
+      "family_hint": "Arial throughout (no serif display); titles Arial blue, body Arial grey/black.",
+      "action_title": 20,
+      "body": 10,
+      "footnote": 7,
+      "weights": "Heavier reliance on bold for emphasis (pre-color-discipline era); titles bold blue.",
+      "alignment": "Left-aligned; very dense multi-row category tables."
+    },
+    "geometry": {
+      "margin_pct": 4,
+      "title_band_pct": 18,
+      "rail": {"present": false},
+      "footer": "'McKinsey & Company' bottom-left + page number bottom-right; 'DRAFT' watermark top-right corner (usps_2012); confidential line top.",
+      "orientation_note": "All 4:3. Same 16:9 porting guidance as current — but expect to thin out content (these slides over-pack)."
+    },
+    "cover_spec": "Plainer: white or pale ground, blue Arial title, 'McKinsey & Company' wordmark top; minimal or no artwork; DRAFT stamp possible. No generative art, no navy full-bleed luxury cover.",
+    "divider_spec": "Minimal — a titled slide acting as a section break; no dedicated tinted-band divider page.",
+    "motifs": [
+      "Dense category x metric tables with a 2-column header band (usps_2012 'Meet customer needs / Ensure cost efficiency...')",
+      "DRAFT / 'CONFIDENTIAL AND PROPRIETARY' stamps",
+      "Bold-blue running titles with a bold one-line takeaway sentence under the title",
+      "Heavier gridlines and full table borders vs the current borderless look",
+      "Bullet-dense right columns (pre-2017 'wall of bullets' tolerated more than current)"
+    ],
+    "chart_rules": {
+      "gridlines": "Visible table borders and axis gridlines (grey), denser than current.",
+      "data_labels": "Direct labels but in tables more than charts; many slides are tables not charts.",
+      "legend": "Inline; fewer color swatches (often single accent blue).",
+      "emphasis": "Bold text + single accent blue; orange highlight appears by 2017 but is rarer earlier."
+    },
+    "pptx_recipes": [
+      "Vintage table slide: build a python-pptx table with thin grey borders RGBColor(0xBA,0xBA,0xBA), header row fill RGBColor(0x36,0x36,0x36) white text or cobalt RGBColor(0x00,0x64,0xBC); body 'Arial' 10pt RGBColor(0x2C,0x2C,0x2C); left category column bold.",
+      "Vintage title: 'Arial' 20pt bold RGBColor(0x00,0x64,0xBC) action title + a non-bold one-line takeaway sentence 12pt below in dark grey.",
+      "Add 'DRAFT' textbox top-right 'Arial' 10pt grey rotated/plain; confidential line top as in current client deck."
+    ]
+  }
+}

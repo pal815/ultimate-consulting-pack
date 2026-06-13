@@ -1,0 +1,137 @@
+{
+  "firm": "KPMG (incl. 삼정KPMG / Samjong KPMG Korea sub-brand). Two coexisting visual systems: (1) slide-native 'electric' brand — dark navy ground + electric purple/cobalt/cyan luminous motif (Pulse 2025, Digital Core 2022, KR Issue Monitor cover); (2) corporate PowerPoint-native brand — white ground + KPMG signature blue #00338D (Decoding 2025 body, KR infographic interiors).",
+  "era_note": "All four reference decks are 2022-2025; KPMG's current identity (the 'electric'/condensed-extrabold system introduced with the 2022+ rebrand) is consistent across the whole set, so default tokens favor CURRENT. kpmg_pulse_2025 + kpmg_decoding_2025 are 16:9 landscape; kpmg_kr_ai_agent_2025 is A4 PORTRAIT (report). kpmg_digital_core_2022 (16:9) is the earliest and is isolated under vintage_variant, but it already uses the same dark-navy + purple/cyan fiber-burst cover language, so the vintage delta is small (mainly subtitle in cyan vs white, slightly cooler purple).",
+  "colors": {
+    "primary": "#00338D",
+    "accent": "#510DBB",
+    "background": "#FFFFFF",
+    "ink": "#0C223B",
+    "dark_ground": "#0C223B",
+    "cover_ground_electric": "#1538AE",
+    "kpmg_blue": "#00338D",
+    "kpmg_blue_dark": "#010E21",
+    "electric_purple": "#510DBB",
+    "electric_purple_alt": "#470567",
+    "cobalt": "#1E48E1",
+    "cobalt_bright": "#3359E3",
+    "indigo": "#2714AE",
+    "cyan": "#00BAF5",
+    "cyan_light": "#C9F1FF",
+    "lilac_fill": "#D9CAFF",
+    "card_fill_lightblue": "#DBE8F8",
+    "card_fill_paleblue": "#AFCDFF",
+    "panel_grey": "#F1F2F1",
+    "gridline_grey": "#E5E5E5",
+    "text_grey": "#787878",
+    "white": "#FFFFFF",
+    "chart_series": ["#00338D", "#1E48E1", "#00BAF5", "#510DBB", "#3359E3", "#C9F1FF"],
+    "_color_roles": {
+      "#00338D": "KPMG signature 'Pacific' blue — primary brand color, corporate-mode section titles, header pills/tabs, chart series anchor. Evidence: decoding p002/p007 titles & nav, kr p002 full-bleed divider ground, kr p004 header chips.",
+      "#510DBB": "Electric purple — dominant accent / secondary divider ground on white interior slides; large 23-26% fills on decoding p002/p005/p008. Evidence: pulse aggregate #510DBB 0.72, decoding interior panels.",
+      "#470567": "Deep magenta-purple — cover glow core of the luminous torus motif. Evidence: pulse p001.",
+      "#1538AE": "Cobalt cover ground — solid electric-blue background of the Decoding cover & KR-cover purple-blue gradient base. Evidence: decoding p001 (12% x several near-identical clusters #1538AE/#1539B0).",
+      "#0C223B": "Dark navy — the signature dark slide ground for section/data pages and footers. Evidence: pulse p006/p007 (43-62% ground), decoding p003/p015 ink.",
+      "#010E21": "Near-black navy — deepest vignette of dark grounds. Evidence: decoding p001 corner.",
+      "#1E48E1": "Cobalt / royal blue — primary chart line, emphasis stroke, donut-gauge fill. Evidence: decoding p005/p018 chart lines, pulse p004 ground, kr p004.",
+      "#3359E3": "Bright cobalt — large flat color-block ground (full-slide data callouts). Evidence: pulse p004 (22%).",
+      "#2714AE": "Indigo — mid-tone of the cover gradient/torus. Evidence: pulse p001.",
+      "#00BAF5": "Electric cyan — secondary chart series, gauge accent, highlight on dark grounds. Evidence: pulse p006/p007 donut + decoding p005/p015, kr p005.",
+      "#C9F1FF": "Pale cyan — soft fill / light card on dark ground, cyan-tinted panels. Evidence: pulse p006/p007 (6-14%).",
+      "#D9CAFF": "Lilac — large pale-purple fill block on white divider slides. Evidence: pulse p005/p008 (15-21%), decoding interior.",
+      "#DBE8F8": "Light-blue card fill — rounded info cards on white corporate slides. Evidence: decoding p006 (16%), kr p017/p033.",
+      "#AFCDFF": "Pale blue — alternate card / chart band fill on white slides. Evidence: kr p004 (24%).",
+      "#F1F2F1": "Warm light-grey — chart plot-area background, panel zebra. Evidence: decoding p007/p018, kr p005.",
+      "#E5E5E5": "Gridline / hairline grey. Evidence: pulse p008, decoding p004/p008.",
+      "#787878": "Body/caption grey on white. Evidence: pulse p002, kr Source lines.",
+      "#FFFFFF": "White — primary body ground (corporate mode) and all title text on dark grounds."
+    },
+    "_role_notes": "TWO MODES. Mode A (dark/electric): ground #0C223B or gradient cover #470567->#2714AE->#1538AE; title text #FFFFFF; accents cyan #00BAF5 + cobalt #1E48E1 + purple #510DBB. Mode B (corporate/white): ground #FFFFFF; titles & rules #00338D; cards #DBE8F8/#AFCDFF; charts cyan+navy on #F1F2F1 plot. Pick ONE mode per slide; do not mix grounds."
+  },
+  "typography": {
+    "family_hint": "Brand face is 'KPMG' (condensed display) — a heavy condensed grotesque for titles. python-pptx cannot embed it; substitute a condensed extrabold: title = 'Arial Narrow' Bold or 'Oswald'/'Archivo Narrow' ExtraBold (fallback Arial Black); body = 'Arial' (Latin) / 'Noto Sans KR' or 'Malgun Gothic' (Korean). KPMG brand body font is 'Univers/Arial'; serif not used.",
+    "scale": {
+      "cover_title": 54,
+      "cover_title_portrait": 80,
+      "action_title": 32,
+      "section_title": 20,
+      "kicker_pill": 11,
+      "body": 11,
+      "caption": 9,
+      "footnote": 7,
+      "stat_big": 40,
+      "gauge_value": 28
+    },
+    "weights": "Titles: condensed EXTRABOLD/Black, very tight tracking, often all-letters-touching (set kerning tight / tracking -1 to -2%). Sub-heads: condensed Bold. Body: Regular. Stat numbers: Bold. Korean titles also condensed-extrabold (Issue/Monitor stacked).",
+    "alignment": "Left-aligned dominant. Cover title left-stacked over 2-4 lines. Action titles left, single line, hugging top-left. Card body text center-aligned inside cards (pulse p006) but left-aligned in dense corporate panels. Footer left (legal) + right (page no.)."
+  },
+  "geometry": {
+    "margin_pct": 6,
+    "title_band_pct": 16,
+    "rail": {
+      "present": "optional",
+      "note": "No fixed left dark rail in the sampled landscape pages (KPMG body slides are full-width white or full-bleed dark). The 22% dark-rail archetype appears as a DIVIDER/cover treatment, not on every page. Korean report uses a thin (~1px/0.4%) vertical white/navy RULE at left margin beside section titles (kr p002 Contacts) — that is the recurring 'rail' device, not a wide block.",
+      "width_pct": null,
+      "styles": ["thin_vertical_rule_left_margin", "full_bleed_dark_divider"]
+    },
+    "split_ratios": [[0.5, 0.5], [0.55, 0.45], [0.2, 0.8]],
+    "footer": {
+      "legal_left": "8pt+ multiline KPMG LLP boilerplate at bottom-left, grey on white / faded white on dark",
+      "page_no_right": "bottom-right, small",
+      "logo": "KPMG wordmark — top-left on covers/dark pages (white), bottom-left mono on footers; Korean decks add '삼정 KPMG' lockup",
+      "classification": "'Document Classification: KPMG Public' centered-right in corporate template footer (decoding p007)"
+    },
+    "card_grid": {
+      "columns": "3-5 equal columns",
+      "corner_radius_pt": 6,
+      "gutter_pct": 1.5,
+      "note": "pulse p006: 5 rounded-rect columns, alternating fills [paleCyan #C9F1FF, navy #00338D, paleCyan, cyan #00BAF5, navy], each ~12% slide width, top 18% to bottom 88%, ~1.5% gutters."
+    },
+    "nav_tabbar": {
+      "present_in_corporate_mode": true,
+      "note": "decoding p007: full-width segmented tab bar at very top (7 equal grey segments, active = dark navy #0C223B fill white text). Optional breadcrumb '3. Cost of capital' under active tab."
+    }
+  },
+  "cover_spec": "TWO cover archetypes. (A) ELECTRIC DARK COVER (pulse_2025 / digital_core_2022, 16:9): full-bleed dark-navy-to-purple radial gradient ground (#470567 core -> #2714AE -> #1538AE), a luminous 3D MOTIF on the right ~40% (glowing concentric torus/ring of light for pulse; radial fiber-optic 'eye' burst for digital_core) with bright cyan/magenta highlights; KPMG wordmark top-left (white squares + 'KPMG'); condensed EXTRABOLD white title stacked 2-4 lines on the left ~50%, with a thin horizontal accent line under/through the title; date/issue line small white at lower-left. (B) CORPORATE COBALT COVER (decoding_2025, 16:9): solid cobalt ground #1538AE, condensed extrabold white title left, square fiber-burst image panel right, 'KPMG. Make the Difference.' tagline bottom-left + url/date bottom-right. PORTRAIT REPORT COVER (kr, A4): purple gradient ground, '삼정 KPMG' lockup top-left, giant condensed-extrabold white title stacked ('Issue Monitor'), colored subtitle, AI/circuit image lower half, '삼정KPMG 경제연구원' + url bottom-left.",
+  "divider_spec": "Section dividers are solid full-bleed color grounds. Corporate mode: solid KPMG blue #00338D ground, white condensed-extrabold section title with a thin vertical white RULE at left margin (kr p002). Electric mode: dark navy #0C223B or purple #510DBB / lilac #D9CAFF flood with large white condensed title; the luminous ring motif may bleed in from an edge. Interior 'mini-divider' on white slides = condensed navy #00338D heading + a thin full-width navy underline rule (kr p003/p004 'Infographic Summary' / section titles).",
+  "motifs": [
+    "Luminous concentric torus / ring-of-light (the Pulse signature 3D glowing donut, cyan+magenta on navy)",
+    "Radial fiber-optic burst / 'data eye' (digital_core + decoding cover image)",
+    "KPMG wordmark: four overlapping squares + 'KPMG' in condensed bold (the '|||' brackets device)",
+    "Donut / ring gauges showing a single % big number centered (pulse p006 — open ring, ~75% track grey, value arc in brand color)",
+    "Rounded-rect card columns with alternating brand-color fills",
+    "Condensed extrabold all-caps-feel titles with letters nearly touching",
+    "Thin single-weight rules: vertical at left margin beside titles, horizontal under section headers",
+    "Top segmented tab-bar navigation (corporate template)"
+  ],
+  "chart_rules": {
+    "gridlines": "Minimal. Plot area gets a light warm-grey fill #F1F2F1 (not a white plot); axis lines thin navy; horizontal gridlines usually omitted or very faint grey #E5E5E5. Dark-mode charts: no gridlines, glowing series on navy.",
+    "data_labels": "Direct labeling preferred over legends — series names placed at the end of the line (e.g. 'WACC', 'Cost of equity'); big % numbers sit inside donut gauges. Callout annotations ('Value creation' / 'Value destruction') with curved arrows pointing to the curve.",
+    "legend": "Small swatch+name legend top-of-chart when needed (solid line = ROIC cyan, dashed = WACC navy); otherwise inline end-labels.",
+    "emphasis": "Filled area under the hero curve in tinted cyan #C9F1FF / pale-blue; the 'bad' region filled darker navy. One bright accent (cyan #00BAF5 or cobalt #1E48E1) carries the key series; supporting series in navy #00338D / black. Optimal-point marker = open circle on the crossover."
+  },
+  "pptx_recipes": [
+    "DARK ELECTRIC COVER: slide bg = solid RGBColor(0x0C,0x22,0x3B) (or layer a radial gradient #470567->#2714AE->#1538AE via a full-slide freeform with gradient fill). Add KPMG wordmark top-left at x=0.4in,y=0.3in (white). Title textbox left half, x=0.5in y=2.0in w=6in, font 'Arial Narrow' bold 54pt white, 2-3 lines, line_spacing 0.95, char tracking tight. Place luminous ring PNG on right (x=7.0in). Date 14pt white bottom-left.",
+    "CORPORATE WHITE BODY: bg white. Top tab bar = row of N rounded rects (h=0.35in) across full width; active = fill #0C223B white 11pt, others fill #E9EDFC / #F1F2F1 navy text. Action title textbox x=0.45in y=0.55in, 'Arial Narrow' Bold 32pt color #00338D. Two side-by-side bordered panels: rounded-rect, line color #00338D 0.75pt, no fill; panel header = condensed bold 20pt #00338D with a short tab-rule above.",
+    "DONUT GAUGE CARD: card = rounded rect (radius 0.08in) fill alternating from [#C9F1FF,#00338D,#00BAF5]. Inside, build a doughnut chart (XL_CHART_TYPE.DOUGHNUT) with two points [value, 100-value]; value slice = brand color, remainder = #E5E5E5 (or white on colored card); hole size ~70%; overlay a textbox centered with the % at 28-40pt Bold (#00338D on light cards, white on dark cards). Caption text below, 11pt, centered.",
+    "SECTION DIVIDER (corporate): full-bleed rect fill #00338D. Thin white vertical rule (w=0.03in, h=2in) at x=margin. Section title 'Arial Narrow' bold 44pt white to the right of the rule. Optional small white KPMG wordmark top-left.",
+    "INTERIOR SECTION HEADER (white slide): condensed bold 20pt #00338D heading at top-left; immediately beneath, a full-width or short line (connector) 1pt #00338D as the underline rule; then content.",
+    "STAT BLOCK / FULL-COLOR CALLOUT: full-slide fill #3359E3 (bright cobalt) or #1E48E1; giant stat 'Arial Narrow' Bold 96pt white left-aligned; supporting label 18pt white #E9EDFC.",
+    "LINE CHART: plot area fill #F1F2F1; hero series cyan #00BAF5 solid 2.5pt with area fill #C9F1FF at 40% alpha; comparison series navy #00338D dashed; end-of-line direct labels (no legend); curved-arrow callouts in #0C223B. Axes thin #00338D, no horizontal gridlines.",
+    "FOOTER: legal boilerplate 7pt grey #787878 (or 60% white on dark) bottom-left within margin; page number 9pt bottom-right; on corporate template add 'Document Classification: KPMG Public' 8pt centered-right.",
+    "KOREAN PORTRAIT PORTING: source kr deck is A4 portrait — for 16:9 reuse, keep the giant condensed white title + purple/navy ground but rotate layout to title-left/image-right; use 'Malgun Gothic'/'Noto Sans KR' Bold for Korean title runs and keep Latin '삼정 KPMG' lockup in the condensed face. Scale portrait cover_title 80pt down to ~54pt for 16:9."
+  ],
+  "vintage_variant": {
+    "applies_to": "kpmg_digital_core_2022 (2022 U.S. Technology Survey Report cover, 16:9)",
+    "era_note": "Earliest deck in set; already on the current dark-navy + purple/cyan fiber-burst cover language, so this is a mild variant not a separate generation. Differences are subtle.",
+    "colors": {
+      "ground_gradient": ["#19297E", "#410E97", "#0B1995"],
+      "fiber_burst_highlights": ["#830CEF", "#5228EB", "#0044E7", "#00B9F7", "#83E9FF"],
+      "subtitle_cyan": "#00B8F5",
+      "title_white": "#FFFFFF",
+      "_note": "More saturated/cooler indigo-violet ground (#410E97 deep purple) vs the current cobalt #1538AE; subtitle set in CYAN (#00B8F5) rather than white; a teal #00C1AE appears on an interior page (p027)."
+    },
+    "cover_spec": "Dark indigo-violet ground; radial fiber-optic 'eye' burst occupying the right ~55%, bright magenta+cyan light streaks; condensed extrabold white title 'Digital to / the core' stacked lower-left; cyan subtitle beneath; KPMG wordmark top-left; small report-line bottom-left.",
+    "typography_note": "Same condensed extrabold display face and tight letterfit as current; subtitle in cyan, lighter weight.",
+    "porting_guidance": "Treat as identical to the current ELECTRIC DARK COVER recipe; only swap ground to the cooler indigo gradient and color the subtitle cyan to match the 2022 look."
+  }
+}

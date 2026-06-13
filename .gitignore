@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Generated build artifacts (regenerable via build/build_200.py)
+build/render_200/
+build/_assets/
+build/*.pptx
+build/*.pdf
+*.pptx
+*.pdf
+
+# OS
+.DS_Store
+Thumbs.db

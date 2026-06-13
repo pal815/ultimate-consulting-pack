@@ -1,0 +1,8 @@
+# ultimate-consulting-pack — python dependencies
+python-pptx>=1.0      # build editable .pptx components + firm furniture
+Pillow>=10            # PIL gradient hero motifs (EY spectrum, BCG orb, KPMG ring, Accenture liquid-glass)
+PyMuPDF>=1.24         # scripts/render_lo.py: rasterize LibreOffice PDF -> per-slide PNG (no poppler needed)
+
+# Render path: LibreOffice (soffice) must be installed once for scripts/render_lo.py.
+#   Windows:  winget install TheDocumentFoundation.LibreOffice
+# PowerPoint COM is intentionally NOT used — it fails in non-interactive agent shells.
