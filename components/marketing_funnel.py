@@ -138,7 +138,7 @@ def add_marketing_funnel(slide, left, top, width, height, stages, highlight=None
 
 def demo(slide):
     add_action_title(slide, "인지에서 고려로 넘어가는 구간의 이탈이 가장 커 퍼널 상단이 병목이다",
-                     kicker="마케팅 퍼널", source="출처: 예시 데이터 · Marketing Funnel")
+                     kicker="마케팅 퍼널", source="출처: 예시 데이터 · Marketing Funnel · 우측 %=직전 단계 대비 전환율")
     # 5단계 + 수치 (Awareness→Consideration→Conversion→Loyalty→Advocacy)
     stages = [
         {"name": "인지", "en": "Awareness",     "value": 100000},

@@ -31,14 +31,15 @@ def _block(slide, left, top, width, height, title, body, highlight=False):
     add_text(slide, left + int(Inches(0.08)), top, width - int(Inches(0.16)), head_h,
              title, size=10.5, bold=True, color=Palette.WHITE,
              align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.MIDDLE)
-    # one-line body — vertically centered so it fills the block instead of
-    # hugging the header (the tall UVP hero block especially)
+    # one-line body — TOP-anchored so every tile (including the tall UVP hero
+    # block) shares the same baseline directly under its header bar, instead of
+    # the highlight column floating mid-cell and breaking the alignment grid
     if body:
         add_text(slide, left + int(Inches(0.08)), top + head_h + int(Inches(0.04)),
                  width - int(Inches(0.16)), height - head_h - int(Inches(0.08)),
                  body, size=9.5,
                  color=(Palette.GREY_900 if highlight else Palette.GREY_600),
-                 align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.MIDDLE)
+                 align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.TOP)
 
 
 def add_lean_canvas(slide, left, top, width, height, blocks=None, colors=None):

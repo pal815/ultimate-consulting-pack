@@ -118,13 +118,17 @@ def add_scenario_matrix(slide, left, top, width, height, scenarios, highlight=No
     # poles align to the outer ends of their rows (high pole top, low pole bottom).
     cap_bw = row_h - int(Inches(0.04))
     cap_bh = int(pad_yt * 0.78)
-    cap_cx = left + pad_l + int(pad_yt * 0.66)   # pole strip, shifted right of the y-title
+    # Push the pole strip further right of the rotated y-title (was 0.66) so the two
+    # rotated columns don't crowd each other, and darken the captions one step
+    # (GREY_600 → GREY_900) so they clear presentation-distance contrast instead of
+    # reading as faint tone-on-tone.
+    cap_cx = left + pad_l + int(pad_yt * 0.80)   # pole strip, shifted right of the y-title
     for row, cap in enumerate(y_labels[:2]):
         al = PP_ALIGN.LEFT if row == 0 else PP_ALIGN.RIGHT   # → outer end after rotate
         cap_cy = pt + row * row_h + row_h // 2
         yc = add_text(slide, cap_cx - cap_bw // 2, cap_cy - cap_bh // 2,
                       cap_bw, cap_bh, cap, size=10, bold=False,
-                      color=Palette.GREY_600, align=al, anchor=MSO_ANCHOR.MIDDLE)
+                      color=Palette.GREY_900, align=al, anchor=MSO_ANCHOR.MIDDLE)
         yc.text_frame.word_wrap = False
         yc.rotation = 270
 

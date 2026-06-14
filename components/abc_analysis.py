@@ -15,9 +15,49 @@ from .theme import (Palette, add_text, add_rect, add_action_title, add_callout,
                     add_legend, MARGIN, FONT)
 
 
-# Zone colors: the vital few "A" is the single teal highlight; B navy, C muted grey.
-_ZONE_FILL = {"A": Palette.ACCENT, "B": Palette.NAVY, "C": Palette.GREY_400}
-_LINE_COLOR = Palette.NAVY
+# ── Single source of truth for every colour in this component ──────────────
+# The bars, the zone captions AND the legend all read these so a swatch can never
+# drift from the bar it labels. Resolved AT CALL TIME (not frozen at import) so the
+# theme engine's in-place re-skin of Palette.ACCENT/NAVY/ACCENT2 is honoured — and
+# the legend automatically tracks whatever the bars end up using.
+#
+# Zone fills: the vital few "A" is the accent highlight (teal in neutral), B the
+# structural navy, C a muted grey. The cumulative line is deliberately a DIFFERENT
+# tone (the secondary accent — warm orange in neutral) from all three grade colours
+# so the curve never reads as "another grade". Previously the line shared Palette.NAVY
+# with the B band, so the legend swatches for "B등급" and "누적 비율" were indistinguishable
+# and the line blended into the B bars.
+def _zone_fill():
+    """{'A','B','C'} -> fill colour, read live from Palette (theme-safe)."""
+    return {"A": Palette.ACCENT, "B": Palette.NAVY, "C": Palette.GREY_400}
+
+
+def _line_color():
+    """Cumulative-line / marker colour. Use the secondary accent so it is clearly
+    distinct from A (accent), B (navy) and C (grey). If the active theme has collapsed
+    ACCENT2 onto the A or B colour, fall back to a neutral mid-grey-blue so the curve is
+    still separable from every grade."""
+    line = Palette.ACCENT2
+    zf = _zone_fill()
+    if _too_close(line, zf["A"]) or _too_close(line, zf["B"]):
+        return Palette.GREY_600
+    return line
+
+
+def _too_close(a, b, tol=60):
+    """Manhattan RGB distance test — True when two fills would be hard to tell apart."""
+    return (abs(a[0] - b[0]) + abs(a[1] - b[1]) + abs(a[2] - b[2])) < tol
+
+
+def legend_spec():
+    """Canonical (names, colors) for an ABC legend, derived from the SAME palette the
+    bars and cumulative line use (resolved live). Callers should pass these straight to
+    ``add_legend`` instead of hand-typing colours, guaranteeing the legend, the bars and
+    the curve stay a single source of truth under any theme."""
+    zf = _zone_fill()
+    names = ["A 등급", "B 등급", "C 등급", "누적 비율"]
+    colors = [zf["A"], zf["B"], zf["C"], _line_color()]
+    return names, colors
 
 
 def add_abc_analysis(slide, left, top, width, height, items,
@@ -32,6 +72,11 @@ def add_abc_analysis(slide, left, top, width, height, items,
         value_label: y-axis caption naming the ranked metric (e.g. "매출", "건수").
     """
     left, top, width, height = int(left), int(top), int(width), int(height)
+
+    # resolve colours ONCE here so the bars, the cumulative line and the legend
+    # (via legend_spec) all read the same live palette — single source of truth.
+    zone_fill = _zone_fill()
+    line_color = _line_color()
 
     # ── sort descending + cumulative share + A/B/C assignment ─────────────────
     data = sorted(items, key=lambda kv: kv[1], reverse=True)
@@ -95,7 +140,7 @@ def add_abc_analysis(slide, left, top, width, height, items,
         add_text(slide, x0, top, x1 - x0, cap_h,
                  f"{z}  ·  가치 {share:.0f}% / 품목 {cnt_pct:.0f}%",
                  size=10, bold=True,
-                 color=_ZONE_FILL[z] if z != "C" else Palette.GREY_600,
+                 color=zone_fill[z] if z != "C" else Palette.GREY_600,
                  align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
 
     # thin boundary rules between zones
@@ -108,7 +153,7 @@ def add_abc_analysis(slide, left, top, width, height, items,
         bh = bar_h_of(values[i])
         bx = int(centers[i] - bar_w / 2.0)
         by = base_y - bh
-        add_rect(slide, bx, by, bar_w, bh, fill=_ZONE_FILL[zones[i]])
+        add_rect(slide, bx, by, bar_w, bh, fill=zone_fill[zones[i]])
         # value label above each bar
         add_text(slide, int(centers[i] - slot / 2.0), by - int(Inches(0.22)),
                  int(slot), Inches(0.20), f"{values[i]:,.0f}",
@@ -130,13 +175,13 @@ def add_abc_analysis(slide, left, top, width, height, items,
     seg_t = Pt(1.8)
     for i in range(n - 1):
         _connector(slide, centers[i], y_of(cum[i]),
-                   centers[i + 1], y_of(cum[i + 1]), seg_t, _LINE_COLOR)
+                   centers[i + 1], y_of(cum[i + 1]), seg_t, line_color)
 
     mk = int(Inches(0.075))
     for i, c in enumerate(cum):
         cx, cy = int(centers[i]), y_of(c)
         add_rect(slide, cx - mk // 2, cy - mk // 2, mk, mk,
-                 fill=Palette.WHITE, line=_LINE_COLOR, line_w=Pt(1.6),
+                 fill=Palette.WHITE, line=line_color, line_w=Pt(1.6),
                  shape=MSO_SHAPE.OVAL)
     # label only the cumulative value at each zone boundary (and the last point) to
     # avoid clutter — these are the numbers a partner actually reads off the curve.
@@ -157,7 +202,7 @@ def add_abc_analysis(slide, left, top, width, height, items,
         # never let a high marker drag the label up into the caption strip
         ly = max(ly, py + int(Inches(0.02)))
         add_text(slide, lx, ly, lab_w, lab_h, f"{cum[i]*100:.0f}%",
-                 size=9.5, bold=True, color=_LINE_COLOR, align=align)
+                 size=9.5, bold=True, color=line_color, align=align)
 
     return data
 
@@ -195,9 +240,10 @@ def demo(slide):
     ]
     add_abc_analysis(slide, MARGIN, Inches(2.0), Inches(8.0), Inches(4.3),
                      items, cuts=(0.80, 0.95), value_label="매출(억)")
-    add_legend(slide, MARGIN, Inches(6.62),
-               ["A 등급", "B 등급", "C 등급", "누적 비율"],
-               [Palette.ACCENT, Palette.NAVY, Palette.GREY_400, Palette.NAVY])
+    # Pull legend names+colours from the component itself so the swatches can never
+    # drift from the bars / cumulative line (single source of truth).
+    _names, _colors = legend_spec()
+    add_legend(slide, MARGIN, Inches(6.62), _names, _colors)
     add_callout(slide, Inches(9.0), Inches(2.0), Inches(3.6), Inches(3.4),
                 "상위 2개 SKU(A등급)가 매출의 80%를 차지한다. 안전재고·진열·영업 리소스를 "
                 "A에 집중하고, 긴 꼬리의 C등급은 SKU 합리화를 검토하라.")

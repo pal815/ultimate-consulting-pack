@@ -16,9 +16,9 @@ from .theme import (Palette, SERIES, FONT, add_text, add_rect, add_action_title,
 
 
 def _legend(slide, left, top, keys, swatch=Pt(10), gap=Inches(0.2), size=10):
-    """Inline legend that supports a per-key glyph SHAPE, so a milestone key can
-    render as a navy DIAMOND (matching the on-axis marker) rather than a square —
-    otherwise two navy keys read as one. Layout matches theme.add_legend exactly.
+    """Inline legend that supports a per-key glyph SHAPE, so a marker key can render
+    as the DIAMOND (milestone) or OVAL (today) it actually is on the axis — rather than
+    a square that collapses two dark keys into one. Layout matches theme.add_legend.
 
     keys: list of (label, color) or (label, color, shape) tuples.
     """
@@ -26,12 +26,13 @@ def _legend(slide, left, top, keys, swatch=Pt(10), gap=Inches(0.2), size=10):
     for key in keys:
         name, color = key[0], key[1]
         shape = key[2] if len(key) > 2 else MSO_SHAPE.RECTANGLE
-        diamond = shape == MSO_SHAPE.DIAMOND
-        # diamonds carry the same white hairline as the on-axis milestone so the
-        # two read as the same object; squares stay a plain filled swatch.
+        # any non-rectangle glyph (diamond milestone, oval today) carries the same white
+        # hairline as its on-axis marker, so the legend key and the axis object read as
+        # the same thing; plain phase squares stay a flat filled swatch.
+        glyph = shape != MSO_SHAPE.RECTANGLE
         add_rect(slide, x, int(top) + int(Pt(2)), int(swatch), int(swatch), fill=color,
-                 line=Palette.WHITE if diamond else None,
-                 line_w=Pt(1.0) if diamond else Pt(0.75), shape=shape)
+                 line=Palette.WHITE if glyph else None,
+                 line_w=Pt(1.0) if glyph else Pt(0.75), shape=shape)
         x += int(swatch) + int(Inches(0.08))
         w = int(Inches(0.12) + Inches(0.17) * len(name))   # wide enough for Hangul glyphs
         tb = add_text(slide, x, top, w, Inches(0.3), name, size=size,
@@ -41,6 +42,12 @@ def _legend(slide, left, top, keys, swatch=Pt(10), gap=Inches(0.2), size=10):
 
 _MONTHS_KO = ["1월", "2월", "3월", "4월", "5월", "6월",
               "7월", "8월", "9월", "10월", "11월", "12월"]
+
+# Single source of truth for the "today" marker tone. A mid-grey reads as a neutral
+# reference rule (not a data series) and stays luminance-distinct from the near-black
+# NAVY "후속 단계" swatch, so the two never collapse into one in the legend. Both the
+# on-axis marker and the legend swatch bind to THIS token, so they can never drift apart.
+TODAY_COLOR = Palette.GREY_600
 
 
 def _bullets(slide, left, top, width, height, items, color=Palette.GREY_900,
@@ -82,7 +89,8 @@ def add_roadmap(slide, left, top, width, height, phases, months=18,
     months: total length of the time axis (defaults to 18). If it does not match the sum of
         spans, spans are rescaled to fill the axis so the cards always tile the full width.
     month_labels: optional list[str] for the axis ticks (defaults to 1월..N월, wrapping).
-    today: optional float month index → an ACCENT2 "오늘" marker dropped through the axis.
+    today: optional float month index → a labeled "오늘" marker (neutral-grey riser +
+        round cap + label) dropped through the axis, matching the legend's 오늘 key.
     highlight: index of the phase drawn in ACCENT (the message); the rest muted navy/grey.
     """
     left, top, width, height = int(left), int(top), int(width), int(height)
@@ -204,20 +212,37 @@ def add_roadmap(slide, left, top, width, height, phases, months=18,
             mxp = mx(edges[i + 1])
             d = int(Inches(0.17))
             mcy = int(axis_rule_y - d / 2)
+            # bind to the theme ACCENT (not ACCENT2): ACCENT2 maps to magenta under the
+            # EY/KPMG gold/olive recolors and clashes; ACCENT always tracks the firm tone.
+            # the legend milestone key uses NAVY, so keep non-highlight diamonds NAVY too.
             add_rect(slide, int(mxp - d / 2), mcy, d, d,
-                     fill=Palette.ACCENT2 if accent else Palette.NAVY,
+                     fill=Palette.ACCENT if accent else Palette.NAVY,
                      line=Palette.WHITE, line_w=Pt(1.25), shape=MSO_SHAPE.DIAMOND)
             # milestone label sits just above the diamond, on the axis band
             add_text(slide, int(mxp - Inches(0.95)), int(axis_y + Inches(0.0)),
                      int(Inches(1.9)), int(Inches(0.24)), ms, size=8.5, bold=True,
-                     color=Palette.ACCENT2 if accent else Palette.GREY_600,
+                     color=Palette.ACCENT if accent else Palette.GREY_600,
                      align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.BOTTOM)
 
-    # ── today marker over the axis (theme-neutral dark so it never clashes per firm) ──
+    # ── today marker: a labeled "오늘" rule so it MATCHES the legend key ──────────
+    # the legend lists an "오늘" swatch; a bare riser line gave the reader nothing to
+    # match it to. Draw the riser + a small round cap + the "오늘" label, all in the
+    # shared TODAY_COLOR (single source of truth with the legend swatch) so the on-axis
+    # marker and the legend key are unmistakably the same object.
     if today is not None:
         tx = mx(today)
-        add_rect(slide, int(tx - Pt(1.0)), int(axis_y + Inches(0.24)), int(Pt(2.0)),
-                 cards_top - int(axis_y + Inches(0.24)), fill=Palette.GREY_900)
+        riser_top = int(axis_y + Inches(0.24))
+        add_rect(slide, int(tx - Pt(1.0)), riser_top, int(Pt(2.0)),
+                 cards_top - riser_top, fill=TODAY_COLOR)
+        # round cap pinned to the axis baseline so the marker reads as an object, not a stray rule
+        cap = int(Inches(0.12))
+        add_rect(slide, int(tx - cap / 2), int(axis_rule_y - cap / 2), cap, cap,
+                 fill=TODAY_COLOR, line=Palette.WHITE, line_w=Pt(1.0),
+                 shape=MSO_SHAPE.OVAL)
+        # "오늘" label tucked just below the cap, in the gap band above the cards
+        add_text(slide, int(tx - Inches(0.45)), int(axis_rule_y + Inches(0.04)),
+                 int(Inches(0.9)), int(Inches(0.2)), "오늘", size=8.5, bold=True,
+                 color=TODAY_COLOR, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.TOP)
 
     return left, top, width, height
 
@@ -242,7 +267,9 @@ def demo(slide):
             [("핵심 단계", Palette.ACCENT),
              ("후속 단계", Palette.NAVY),
              ("마일스톤", Palette.NAVY, MSO_SHAPE.DIAMOND),
-             ("오늘", Palette.GREY_900)])
+             # bind to the SAME token the on-axis today marker uses, and render it as a
+             # round dot so it can never be mistaken for the near-black NAVY square swatch.
+             ("오늘", TODAY_COLOR, MSO_SHAPE.OVAL)])
     add_callout(slide, Inches(9.05), Inches(2.05), Inches(3.7), Inches(3.2),
                 "기반 구축(Phase 1)이 6개월 차 DW 오픈으로 마무리돼야 "
                 "이후 역량 확보·전사 확장이 지연 없이 이어진다.")

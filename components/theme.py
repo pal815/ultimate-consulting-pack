@@ -111,8 +111,13 @@ def add_action_title(slide, title, kicker=None, source=None):
     if kicker:
         add_text(slide, MARGIN, Inches(0.36), CONTENT_W, Inches(0.26),
                  kicker.upper(), size=10.5, bold=True, color=Palette.ACCENT)
-    add_text(slide, MARGIN, Inches(0.62), CONTENT_W, Inches(0.85),
-             title, size=22, bold=True, color=Palette.INK, anchor=MSO_ANCHOR.TOP)
+    # adaptive size so a long action title wraps cleanly to 2 lines instead of orphaning
+    # a single trailing syllable on a third line (CONTENT_W ≈ 12.2in fits ~40 Korean
+    # glyphs at 22pt). Drop a step for longer takeaways.
+    tlen = len(title)
+    tsize = 22 if tlen <= 36 else 20 if tlen <= 50 else 18
+    add_text(slide, MARGIN, Inches(0.60), CONTENT_W, Inches(0.88),
+             title, size=tsize, bold=True, color=Palette.INK, anchor=MSO_ANCHOR.TOP)
     # thin full-width hairline …
     rule_y = Inches(1.5)
     add_rect(slide, MARGIN, rule_y, CONTENT_W, Pt(0.75), fill=Palette.GREY_200)
@@ -139,8 +144,8 @@ def add_callout(slide, left, top, width, height, text, label="시사점"):
     add_text(slide, left + Inches(0.14), top, width - Inches(0.14), Inches(0.26),
              label, size=10, bold=True, color=Palette.ACCENT)
     add_text(slide, left + Inches(0.14), top + Inches(0.3),
-             width - Inches(0.14), height - Inches(0.3),
-             text, size=12.5, color=Palette.GREY_900)
+             width - Inches(0.1), height - Inches(0.3),
+             text, size=12, color=Palette.GREY_900)
 
 
 def add_legend(slide, left, top, names, colors, swatch=Pt(10), gap=Inches(0.2), size=10):

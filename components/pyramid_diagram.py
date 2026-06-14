@@ -12,7 +12,7 @@ from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
 from pptx.enum.shapes import MSO_SHAPE
 from pptx.util import Inches, Pt
 from .theme import (Palette, SERIES, FONT, add_text, add_rect,
-                    add_action_title, add_callout, MARGIN)
+                    add_action_title, add_callout, MARGIN, ink_on, lum)
 
 
 def _tier_text(sp, title, sub=None, title_size=13, color=None, sub_color=None):
@@ -109,12 +109,15 @@ def add_pyramid(slide, left, top, width, height, tiers, colors=None,
         is_msg = (i == highlight)
         fill = Palette.ACCENT if is_msg else mut[i % len(mut)]
 
-        # pick a sub-line colour that actually contrasts with THIS tier's fill: on the
-        # dark tiers (navy / dark-grey / accent) a light grey reads as crisp white-on-dark,
-        # but on a light tier (e.g. GREY_400) that same light grey washes out — there it
-        # must flip to a mid/dark navy-grey so its contrast matches the other tiers.
-        lum = 0.299 * fill[0] + 0.587 * fill[1] + 0.114 * fill[2]
-        sub_c = Palette.GREY_900 if lum > 150 else Palette.GREY_200
+        # pick text colours that actually contrast with THIS tier's fill (single source of
+        # truth = theme.ink_on / theme.lum, so re-skinning the palette can never strand a
+        # tier with washed-out text). On dark tiers (navy / dark-grey / accent / black) the
+        # bold title is white and the sub-line a light grey; on a LIGHT tier (e.g. GREY_400)
+        # white washes out, so both flip to charcoal — the title to ink_on's dark ink, the
+        # sub-line a touch lighter so the two-line hierarchy still reads.
+        is_light = lum(fill) >= 0.52          # same threshold ink_on() uses internally
+        title_c = ink_on(fill)                # WHITE on dark fills, GREY_900 on light fills
+        sub_c = Palette.GREY_600 if is_light else Palette.GREY_200
 
         if i == n - 1:
             # base: a plain rectangle (the foundation)
@@ -134,9 +137,10 @@ def add_pyramid(slide, left, top, width, height, tiers, colors=None,
         sp.fill.solid(); sp.fill.fore_color.rgb = fill
         sp.line.color.rgb = Palette.WHITE; sp.line.width = Pt(1.25)
 
-        # label centered inside the shape (the trapezoid's bottom width gives room)
+        # label centered inside the shape (the trapezoid's bottom width gives room).
+        # title colour is luminance-driven (title_c) so it stays legible on light tiers too.
         ts = 13 if is_msg else 12
-        _tier_text(sp, title, sub, title_size=ts, color=Palette.WHITE,
+        _tier_text(sp, title, sub, title_size=ts, color=title_c,
                    sub_color=sub_c)
 
         # ── right-gutter note + leader rule from the tier's right edge ─────────

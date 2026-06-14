@@ -10,7 +10,7 @@ labels and a shared 0 / 50 / 100 reference make the absolute scores legible (dat
 from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
 from pptx.util import Inches, Pt
 from .theme import (Palette, add_text, add_rect, add_legend,
-                    add_action_title, add_callout, MARGIN)
+                    add_action_title, add_callout, MARGIN, FONT)
 
 # Canonical six dimensions (label + short code), in Hofstede's conventional order.
 DIMENSIONS = [
@@ -21,6 +21,37 @@ DIMENSIONS = [
     ("장기지향", "LTO"),
     ("쾌락추구", "IVR"),
 ]
+
+
+def _add_dim_label(slide, left, top, width, height, label, code):
+    """Right-aligned dimension label: bold Korean name + a regular-weight code in
+    parens, e.g. "동기(성취지향)  (MAS)".
+
+    The code run is deliberately NON-bold. PowerPoint's PNG rasterizer mis-spaces
+    some bold-Arial Latin clusters at this size, splitting a short code like "MAS"
+    into "MA S" (and even "UAI" into "UA I"); rendering the code in regular weight
+    is artifact-free for every code and reads cleanly as a secondary token. The two
+    runs share one right-aligned, no-wrap textbox so the code never wraps off-line.
+    """
+    box = slide.shapes.add_textbox(int(left), int(top), int(width), int(height))
+    tf = box.text_frame
+    tf.word_wrap = False
+    tf.vertical_anchor = MSO_ANCHOR.MIDDLE
+    tf.margin_left = 0
+    tf.margin_right = 0
+    tf.margin_top = 0
+    tf.margin_bottom = 0
+    p = tf.paragraphs[0]
+    p.alignment = PP_ALIGN.RIGHT
+    name_run = p.add_run()
+    name_run.text = "{}  ".format(label)
+    f = name_run.font
+    f.size = Pt(11); f.bold = True; f.name = FONT; f.color.rgb = Palette.GREY_900
+    code_run = p.add_run()
+    code_run.text = "({})".format(code)
+    cf = code_run.font
+    cf.size = Pt(11); cf.bold = False; cf.name = FONT; cf.color.rgb = Palette.GREY_600
+    return box
 
 
 def add_hofstede(slide, left, top, width, height, scores, dims=None,
@@ -96,10 +127,8 @@ def add_hofstede(slide, left, top, width, height, scores, dims=None,
                      align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.MIDDLE)
 
         # dimension name + code in the left gutter
-        add_text(slide, left, y, label_w - int(Inches(0.14)), row_h,
-                 "{}  ({})".format(label, code), size=11, bold=True,
-                 color=Palette.GREY_900, align=PP_ALIGN.RIGHT,
-                 anchor=MSO_ANCHOR.MIDDLE)
+        _add_dim_label(slide, left, y, label_w - int(Inches(0.14)), row_h,
+                       label, code)
 
     if legend and has_b:
         add_legend(slide, track_x, top - int(Inches(0.34)),

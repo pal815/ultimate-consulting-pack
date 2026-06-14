@@ -66,7 +66,7 @@ def _connector(slide, x1, y1, x2, y2, thick, color):
 def add_situational_leadership(slide, left, top, width, height, styles=None,
                                highlight=0, samples=80,
                                x_title="지시적 행동 (Directive Behavior)",
-                               y_title="지지적 행동 (Supportive Behavior)",
+                               y_title="지원적 행동 (Supportive Behavior)",
                                x_labels=("낮음", "높음"),
                                y_labels=("높음", "낮음")):
     """Draw the Hersey-Blanchard situational-leadership grid inside (left, top, width, height).
@@ -237,7 +237,7 @@ def demo(slide):
          ("S4", "위임형", "Delegating", "R4 · 역량·의지 모두 충분")],
         highlight=0,
         x_title="지시적 행동 (Directive Behavior)  →",
-        y_title="지지적 행동 (Supportive Behavior)  →",
+        y_title="지원적 행동 (Supportive Behavior)  →",
         x_labels=("낮음", "높음"),
         y_labels=("높음", "낮음"))
     add_callout(slide, Inches(9.05), Inches(2.0), Inches(3.6), Inches(3.6),

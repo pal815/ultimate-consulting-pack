@@ -145,9 +145,11 @@ C.add_takeaways(s, C.MARGIN, Inches(1.9), Inches(11.8), Inches(5.0), [
 for fm in firms:
     F.brand_board(S(), TE.apply_theme(fm)); n += 1
 
-# ── Part 2: cover gallery ───────────────────────────────────────────────────
+# ── Part 2: cover gallery (short brand label keeps the title on one clean line) ──
+SHORT = {"mckinsey": "McKinsey", "bcg": "BCG", "bain": "Bain", "deloitte": "Deloitte",
+         "pwc": "PwC", "ey": "EY", "kpmg": "KPMG", "accenture": "Accenture"}
 for fm in firms:
-    F.cover(S(), TE.apply_theme(fm), f"{TE.FIRM_LABELS[fm]} 스타일 표지",
+    F.cover(S(), TE.apply_theme(fm), f"{SHORT[fm]} 스타일 표지",
             subtitle="AI 시대의 전략 실행 — 진단부터 모니터링까지", meta="CONFIDENTIAL · 2026"); n += 1
 
 # ── Part 3: divider gallery ─────────────────────────────────────────────────

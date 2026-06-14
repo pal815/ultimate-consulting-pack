@@ -31,11 +31,13 @@ def _autoshape(slide, shape, x, y, w, h, fill, adj=None):
     return sp
 
 
-def _label(slide, x, y, w, h, title, sub, color, sub_color, size, rotation=0):
-    """A centered two-line label (bold title + muted sub) overlaid on a shape body."""
+def _label(slide, x, y, w, h, title, sub, color, sub_color, size, rotation=0, wrap=True):
+    """A centered two-line label (bold title + muted sub) overlaid on a shape body.
+    Pass wrap=False for rotated labels so a short CJK title (e.g. '마진') stays on one
+    line instead of shattering into stacked syllables after the 270° spin."""
     box = slide.shapes.add_textbox(int(x), int(y), int(w), int(h))
     tf = box.text_frame
-    tf.word_wrap = True
+    tf.word_wrap = wrap
     tf.vertical_anchor = MSO_ANCHOR.MIDDLE
     tf.margin_left = 0; tf.margin_right = 0
     tf.margin_top = 0; tf.margin_bottom = 0
@@ -133,11 +135,12 @@ def add_value_chain(slide, left, top, width, height, primary, support,
         x += seg_w - overlap
 
     # ── Margin wedge: a right-pointing pentagon spanning the full height ──────
-    # Navy (not orange) so teal stays the only accent on the slide; margin is an
+    # Charcoal GREY_900 (not navy) so it reads distinct from the navy "기타 본원적 활동"
+    # activities in the legend, while keeping teal the slide's only accent; margin is an
     # outcome of the activities, not a second highlighted message.
     wx = left + block_w + wedge_gap
     w_adj = 0.5
-    _autoshape(slide, MSO_SHAPE.PENTAGON, wx, top, wedge_w, height, Palette.NAVY,
+    _autoshape(slide, MSO_SHAPE.PENTAGON, wx, top, wedge_w, height, Palette.GREY_900,
                adj=w_adj)
     # caption reads up the wedge body (rotated 270°). A rotated textbox spins about its
     # own center, so center a tall box over the straight body (left of the arrowhead).
@@ -148,7 +151,7 @@ def add_value_chain(slide, left, top, width, height, primary, support,
     box_w, box_h = height, body_w     # pre-rotation footprint (swapped by the 270° spin)
     _label(slide, int(bcx - box_w / 2), int(bcy - box_h / 2), box_w, box_h,
            margin_label, margin_sub, Palette.WHITE, Palette.WHITE, 13,
-           rotation=270)
+           rotation=270, wrap=False)
 
     return left, top, width, height
 
@@ -172,7 +175,7 @@ def demo(slide):
                     primary, support, highlight=1)
     add_legend(slide, MARGIN, Inches(6.5),
                ["핵심 활동", "기타 본원적 활동", "지원 활동", "마진"],
-               [Palette.ACCENT, Palette.NAVY, Palette.GREY_600, Palette.NAVY])
+               [Palette.ACCENT, Palette.NAVY, Palette.GREY_600, Palette.GREY_900])
     add_callout(slide, Inches(9.05), Inches(2.15), Inches(3.7), Inches(3.4),
                 "본원적 활동 중 운영이 원가의 가장 큰 비중을 차지한다. 운영 효율화에 "
                 "투자를 집중해 마진을 직접 개선하라.")

@@ -32,6 +32,19 @@ _IMPLICATIONS = [
     ("지속적 우위", Palette.ACCENT, Palette.WHITE),      # all four pass — the highlight
 ]
 
+# Legend ladder (weakest → strongest), derived from _IMPLICATIONS so the swatch colours
+# are the SAME objects as the cell fills — a single source of truth, no hand-copied parallel
+# list that could drift out of sync with the cells. Deduplicated by label (the two 일시적 우위
+# rows collapse to one swatch) while preserving order.
+def _legend_ladder():
+    names, colors, seen = [], [], set()
+    for label, fill, _ in _IMPLICATIONS:
+        if label not in seen:
+            seen.add(label)
+            names.append(label)
+            colors.append(fill)
+    return names, colors
+
 
 def _is_yes(v):
     """Recognize a ✓ (True) vs ✗ (False) answer token (cf. comparison_table._is_mark)."""
@@ -136,11 +149,15 @@ def add_vrio(slide, left, top, width, height, resources, answers,
         sy = grid_y + i * row_h
         add_rect(slide, grid_x, sy, grid_w, Pt(0.75), fill=Palette.WHITE)
 
-    # legend reading the implication ladder left→right (weakest → strongest)
+    # legend reading the implication ladder left→right (weakest → strongest).
+    # Pull names+colours straight from _IMPLICATIONS so each swatch is the exact same
+    # fill object as the matching cell — guaranteeing the legend and the result chips
+    # never disagree on colour. A larger swatch (vs the 10pt default) also keeps the
+    # dark-navy 일시적 우위 reading as navy rather than collapsing to near-black at a
+    # tiny size, so it matches its (large-area) cell to the eye.
+    leg_names, leg_colors = _legend_ladder()
     add_legend(slide, left, top + height + int(Inches(0.12)),
-               ["경쟁열위", "경쟁등위", "일시적 우위", "지속적 우위"],
-               [Palette.GREY_400, Palette.GREY_600, Palette.NAVY, Palette.ACCENT],
-               size=10)
+               leg_names, leg_colors, swatch=Pt(13), size=10)
     return left, top, width, height
 
 

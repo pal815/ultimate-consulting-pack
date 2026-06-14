@@ -10,11 +10,19 @@ is the message zone, drawn in solid teal ACCENT while Core/Adjacent recede to na
 (data-ink discipline). The whole framework is self-contained autoshapes (no native chart)
 so it always renders cleanly at presentation size.
 """
+from pptx.dml.color import RGBColor
 from pptx.util import Inches, Pt, Emu
 from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
 from pptx.enum.shapes import MSO_SHAPE
-from .theme import (Palette, SERIES, FONT, add_text, add_rect,
+from .theme import (Palette, SERIES, FONT, lum, ink_on, add_text, add_rect,
                     add_action_title, add_callout, add_legend, MARGIN)
+
+
+def _tint(rgb, amount):
+    """Blend `rgb` toward white by `amount` (0..1). amount=0 → unchanged, 1 → white.
+    Used to soften the non-anchor cells of the highlight zone so they read as an
+    'emphasis region, no data here' wash rather than saturated empty placeholders."""
+    return RGBColor(*(round(c + (255 - c) * amount) for c in rgb))
 
 
 # Zone band, outermost (Core) → innermost (Transformational):
@@ -87,7 +95,26 @@ def add_innovation_ambition(slide, left, top, width, height, zones=None,
     col_w = pw // 3
     row_h = ph // 3
 
-    # ── 3x3 cells: every cell is tinted by its zone; the message zone is solid teal ──
+    # anchor cells: each zone's label/number lives on exactly one representative cell
+    # (Core = bottom-left, Adjacent = centre, Transf = top-right). The other cells of a
+    # zone carry the same fill family but no data.
+    anchor = {0: (0, 2), 1: (1, 1), 2: (2, 0)}
+
+    # The highlight (message) zone spans several cells but only its anchor carries the
+    # allocation number; the others would otherwise be saturated ACCENT with no label,
+    # reading as empty placeholders (QA defect). So the anchor stays full-strength ACCENT
+    # and the rest of the highlight zone is washed to a light tint of the same hue — same
+    # colour identity, but unmistakably a "data-free emphasis region", not a missing label.
+    hi_anchor = anchor[highlight]
+    accent_wash = _tint(Palette.ACCENT, 0.78)        # ≈ light teal wash, well above 0.52 lum
+
+    def cell_fill(col, row, zi):
+        if zi == highlight and (col, row) != hi_anchor:
+            return accent_wash
+        return zone_fill(zi)
+
+    # ── 3x3 cells: every cell is tinted by its zone; the message zone's anchor is solid
+    #    teal, its companion cells a light teal wash (emphasis region, no data) ──
     for col in (0, 1, 2):
         for row in (0, 1, 2):
             zi = _zone_of(col, row)
@@ -95,12 +122,10 @@ def add_innovation_ambition(slide, left, top, width, height, zones=None,
             cy = pt + row * row_h
             cw = (pr - cx) if col == 2 else col_w
             ch = (pb - cy) if row == 2 else row_h
-            add_rect(slide, cx, cy, cw, ch, fill=zone_fill(zi),
+            add_rect(slide, cx, cy, cw, ch, fill=cell_fill(col, row, zi),
                      line=Palette.WHITE, line_w=Pt(2))
 
-    # ── zone labels: one name+allocation chip per zone, centred on a representative cell ──
-    # anchor cells: Core = bottom-left corner, Adjacent = true centre, Transf = top-right.
-    anchor = {0: (0, 2), 1: (1, 1), 2: (2, 0)}
+    # ── zone labels: one name+allocation chip per zone, centred on its anchor cell ──
     for zi, (ko, en, alloc) in enumerate(zones):
         col, row = anchor[zi]
         cx = pl + col * col_w

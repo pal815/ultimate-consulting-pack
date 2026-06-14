@@ -30,28 +30,55 @@ def _arrow_segment(slide, x1, y1, x2, y2, thick, color):
     return sp
 
 
-_NBSP = " "
 
 
 def _wrap_label(title):
-    """Pre-wrap a short Korean label so line breaks fall only on word boundaries.
+    """Lay a short Korean label out one *word* per line — never mid-syllable.
 
-    CJK text carries no intra-word spaces, and PowerPoint will happily break a Korean
-    word between any two syllables, leaving orphaned single glyphs ('주도연/합 구축').
-    To stop that, glue each word's syllables together with no-break spaces (U+00A0) so a
-    word can never be split mid-token, and rejoin the words with ordinary spaces. The
-    text frame's word_wrap then has only the genuine inter-word spaces to break on, so
-    multi-word labels flow onto extra lines whole — never mid-syllable.
+    CJK text carries no intra-word spaces, so PowerPoint's word_wrap, given a narrow
+    tread, will break a Korean word between any two syllables and leave a visible gap at
+    every break, reading as blown-out letter spacing ('단 기 성 과 창 출'). Rather than
+    feed word_wrap a too-wide string, we pre-break on the genuine word boundaries
+    ourselves: each whitespace-delimited word goes on its own line, joined with hard
+    newlines. word_wrap is then turned off at the call site, so each word renders whole on
+    one line and is never split — multi-word labels stack by word, single words stay intact.
     """
     words = [w for w in str(title).split() if w]
-    if not words:
-        return ""
-    glued = [_NBSP.join(list(w)) for w in words]
-    return " ".join(glued)
+    return "\n".join(words)
+
+
+def _longest_word_len(title):
+    """Glyph count of the longest whitespace-delimited word (drives auto-fit sizing)."""
+    words = [w for w in str(title).split() if w]
+    return max((len(w) for w in words), default=0)
+
+
+def _add_label_lines(slide, x, y, w, h, text, size, bold, color):
+    """A left-aligned, top-anchored label whose words sit one per line and never wrap.
+
+    word_wrap is disabled so each pre-split word renders whole (no mid-syllable break /
+    letter-spacing artifact). Extra word-lines are added as their own paragraphs.
+    """
+    box = add_text(slide, x, y, w, h, "", size=size, bold=bold, color=color,
+                   align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.TOP)
+    tf = box.text_frame
+    tf.word_wrap = False
+    lines = text.split("\n") or [""]
+    for i, line in enumerate(lines):
+        p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
+        p.alignment = PP_ALIGN.LEFT
+        run = p.add_run()
+        run.text = line
+        f = run.font
+        f.size = Pt(size)
+        f.bold = bold
+        f.name = FONT
+        f.color.rgb = color
+    return box
 
 
 def _step_label(slide, x, y, w, h, num, title, num_color, title_color, accent):
-    """A step tread label: a number badge (top) over a short wrapped title (below)."""
+    """A step tread label: a number badge (top) over a short word-wrapped title (below)."""
     pad = int(Pt(6))
     badge = int(Inches(0.34))
     # number badge — a small rounded square, filled in the step's own colour
@@ -60,14 +87,21 @@ def _step_label(slide, x, y, w, h, num, title, num_color, title_color, accent):
     add_text(slide, int(x + pad), int(y + pad), badge, badge, str(num), size=13,
              bold=True, color=Palette.WHITE, align=PP_ALIGN.CENTER,
              anchor=MSO_ANCHOR.MIDDLE)
-    # title fills the rest of the tread. We pre-wrap so breaks fall only at word
-    # boundaries (never mid-syllable) and shave the font ~1pt so the longest single
-    # word still clears the tread width. Tighter left inset + minimal right gutter.
+    # title fills the rest of the tread, one word per line so breaks fall only on word
+    # boundaries (never mid-syllable). Auto-fit the font down a touch when the longest
+    # single word is long, so even a wide word still clears the tread on one line.
     tx = int(x + Pt(4))
     ty = int(y + pad + badge + Pt(3))
-    add_text(slide, tx, ty, int(w - Pt(4) - Pt(3)), int(h - (ty - y) - pad),
-             _wrap_label(title), size=9.5, bold=accent, color=title_color,
-             align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.TOP)
+    box_w = int(w - Pt(4) - Pt(3))
+    # tread width fits ~box_w / (glyph advance); shrink from 9.5pt only as needed,
+    # floored at 8pt so it stays legible at projection size.
+    longest = _longest_word_len(title)
+    size = 9.5
+    if longest > 0:
+        fit = box_w / (longest * (Pt(1) * 0.92))   # ~0.92em advance per Hangul glyph
+        size = max(8.0, min(9.5, fit))
+    _add_label_lines(slide, tx, ty, box_w, int(h - (ty - y) - pad),
+                     _wrap_label(title), size, accent, title_color)
 
 
 def add_kotter_8step(slide, left, top, width, height, steps, highlight=4,

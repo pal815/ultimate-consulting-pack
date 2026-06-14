@@ -52,9 +52,18 @@ def add_steeple(slide, left, top, width, height, notes, colors=None,
     rows = (n + cols - 1) // cols
     hi = 6 if highlight is None else max(0, min(n - 1, int(highlight)))
 
+    # When n isn't a multiple of cols, the final row is short (e.g. 7 over 4 cols → 4+3).
+    # Left-packing it leaves an empty trailing cell, so the last tile reads like a corner
+    # emphasis and the grid looks lopsided. Center the short last row instead so the block
+    # stays symmetric and the highlighted factor never lands as an orphan in a corner.
+    last_row = rows - 1
+    last_count = n - last_row * cols          # tiles in the final row (== cols if exact)
+
     # tile geometry: even columns/rows with a gutter between tiles
     tile_w = (width - (cols - 1) * gap) // cols
     tile_h = (height - (rows - 1) * gap) // rows
+    # half-cell indent that centers a short final row under the full rows above it
+    last_row_off = ((cols - last_count) * (tile_w + gap)) // 2
     head_h = int(min(int(Inches(0.58)), tile_h * 0.26))   # colored header strip
     badge = int(min(head_h - int(Inches(0.10)), int(Inches(0.42))))
     pad = int(Inches(0.10))
@@ -66,7 +75,8 @@ def add_steeple(slide, left, top, width, height, notes, colors=None,
     mi = 0
     for i, (initial, ko, en) in enumerate(_FACTORS):
         r, c = divmod(i, cols)
-        x = left + c * (tile_w + gap)
+        row_off = last_row_off if r == last_row else 0
+        x = left + row_off + c * (tile_w + gap)
         y = top + r * (tile_h + gap)
         is_hi = (i == hi)
         head = Palette.ACCENT if is_hi else muted[mi % len(muted)]

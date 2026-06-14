@@ -149,7 +149,7 @@ def add_aarrr(slide, left, top, width, height, stages, highlight=None,
 
 def demo(slide):
     add_action_title(slide, "활성화에서 유지로 넘어가는 구간의 이탈이 가장 커 성장의 병목이다",
-                     kicker="AARRR 해적지표", source="출처: 예시 데이터 · Pirate Metrics")
+                     kicker="AARRR 해적지표", source="출처: 예시 데이터 · Pirate Metrics · 좌측 %=직전 단계 대비 전환율")
     # 5단계 + 지표 (Acquisition→Activation→Retention→Referral→Revenue)
     stages = [
         {"name": "획득 · Acquisition",  "metric": "신규 방문자",   "value": 50000, "note": "월간"},

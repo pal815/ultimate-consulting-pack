@@ -160,8 +160,11 @@ def add_design_thinking(slide, left, top, width, height, modes=None, highlight=3
 
         # ── three-row label block, CENTRED on the chevron midriff ─────────────────
         #   • NAME (Korean) + EN sit to the RIGHT of the badge, in the upper band where
-        #     the flat body is widest; the name band reserves two lines so the longest
-        #     name (프로토타입) wraps cleanly (프로토 / 타입) instead of being clipped.
+        #     the flat body is widest. The name is auto-fit to ONE line: a long name
+        #     (프로토타입) is drawn one step smaller rather than wrapping mid-word into
+        #     프로토타 / 입 — the QA defect on the highlighted chevron. The reserved band
+        #     still holds two lines so any name that even at the floor size cannot fit
+        #     wraps cleanly inside the body instead of clipping.
         #   • The CAPTION sits BELOW the badge, so it can span the FULL flat width from
         #     `tx` (not just the narrow column right of the badge) — that extra room lets
         #     every one-line caption fit without wrapping into the next chevron's notch.
@@ -180,10 +183,27 @@ def add_design_thinking(slide, left, top, width, height, modes=None, highlight=3
                        int(body_right_at(y_centre)) - x_start - rm)
 
         # NAME: bottom-anchored in its 2-line band so a single-line name sits snug above
-        # the EN line, while a wrapped 2-line name fills upward into the band.
+        # the EN line. The available flat width recedes lower in the band (the arrow
+        # taper), so measure where a single bottom-anchored line actually lands.
         name_w = width_from(lx, block_top + name_h - name_lh / 2)
+
+        # Auto-fit the name to one line: estimate its rendered width (a Hangul/CJK glyph
+        # advances ~font-size pt; Latin/space ~0.55×) and step the size down from 13pt to
+        # a 10.5pt floor until it fits `name_w`. This keeps multi-syllable names like
+        # 프로토타입 on a single line on ANY chevron without touching the shared geometry;
+        # word_wrap stays ON as a safety net for names too long even at the floor.
+        def _est_w_pt(s, sz):
+            w = 0.0
+            for ch in s:
+                w += sz * (1.0 if ord(ch) > 0x2DFF else 0.55)
+            return w
+        name_sz = 13.0
+        for cand in (13.0, 12.0, 11.0, 10.5):
+            name_sz = cand
+            if _est_w_pt(name, cand) * 12700 <= name_w:
+                break
         name_box = add_text(slide, lx, block_top, name_w, name_h,
-                            name, size=13, bold=True, color=Palette.WHITE,
+                            name, size=name_sz, bold=True, color=Palette.WHITE,
                             align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.BOTTOM)
         name_box.text_frame.word_wrap = True
 

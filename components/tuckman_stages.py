@@ -109,6 +109,8 @@ def add_tuckman_stages(slide, left, top, width, height, stages=None, colors=None
     pad = int(Pt(3))                     # extra clearance so no glyph kisses the notch tip
 
     centers = []                         # remember each chevron body center for the cards below
+    pitch_centers = []                   # chevron-to-chevron pitch centers (even spacing) for cards
+    pitch = seg_w - overlap              # left-edge→left-edge advance between chevrons
     x = left
     for i, st in enumerate(stages):
         is_first = (i == 0)
@@ -134,23 +136,30 @@ def add_tuckman_stages(slide, left, top, width, height, stages=None, colors=None
         _chevron_label(slide, int(body_l), top, max(int(Inches(0.5)), int(2 * half)),
                        band_h, num, title, sub, num_color, Palette.WHITE, Palette.GREY_200)
         centers.append(int(body_c))
-        x += seg_w - overlap
+        # Card center sits on the chevron *pitch* (left edge + half a segment), giving an
+        # even row of cards under the flow. Using the pitch center (not the right-shifted
+        # visible-body center) keeps equal gutters on both sides so the card can claim the
+        # full pitch width — wide enough for two-line Korean to break on its space.
+        pitch_centers.append(int(x + seg_w / 2.0))
+        x += pitch
 
     # ── descriptor cards: one under each chevron body (behaviour + leader focus) ─
     if show_cards:
         cy = top + band_h + gap
         ch = int(card_h)
-        # Cards sit centred on chevron *body* centres, which are (seg_w - overlap)
-        # apart. Widen the card toward that spacing (but keep a visible gutter) so two
-        # line Korean descriptors break on the space, not mid-token into orphan
-        # syllables (e.g. 경/쟁, 정/렬). Trim the inner pad for the same reason.
-        cw = min(int(seg_w * 0.94), int(seg_w - overlap) - int(Pt(6)))
-        ipad = int(Pt(6))
+        # Cards sit centred on the chevron *pitch* (even row), so each card can claim the
+        # full pitch width minus one visible gutter — much wider than centring on the
+        # right-shifted body centre allowed. The extra width lets two-line Korean
+        # descriptors break on their space instead of mid-token into orphan syllables
+        # (e.g. 경/쟁, 시너/지, 정/렬). A small inner pad keeps the same generous text width.
+        gutter = int(Pt(8))
+        cw = int(pitch) - gutter
+        ipad = int(Pt(5))
         for i, st in enumerate(stages):
             is_msg = (highlight is not None and i == highlight)
             behaviour = st[3] if len(st) > 3 else ""
             focus = st[4] if len(st) > 4 else ""
-            cx = centers[i]
+            cx = pitch_centers[i]
             px = int(cx - cw / 2)
             # white card with a thin coloured top edge keying it to its stage colour
             edge = Palette.ACCENT if is_msg else Palette.NAVY
@@ -158,24 +167,39 @@ def add_tuckman_stages(slide, left, top, width, height, stages=None, colors=None
                      line=Palette.GREY_200, line_w=Pt(1))
             add_rect(slide, px, cy, cw, int(Pt(4)), fill=edge)
             ty = cy + int(Pt(4)) + ipad
-            # defining team behaviour (bold, dark). 10pt (was 10.5) + a taller band
-            # (0.52 of the card vs 0.46) so the two-line Korean wraps on its space and
-            # keeps each token whole instead of orphaning a single syllable.
+            # defining team behaviour (bold, dark). 9.5pt on the now-wider pitch card +
+            # a taller band (0.52 of the card) so a two-line Korean descriptor wraps on
+            # its space and keeps each token whole instead of orphaning a single syllable
+            # (e.g. 시너지 stays whole, not 시너 / 지).
             if behaviour:
                 bh = int(ch * 0.52)
                 add_text(slide, px + ipad, ty, cw - 2 * ipad, bh, behaviour,
-                         size=10, bold=True,
+                         size=9.5, bold=True,
                          color=(Palette.ACCENT if is_msg else Palette.GREY_900),
                          align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.TOP)
                 ty += bh
-            # leader's focus (muted), prefixed so the two lines read as distinct
-            # registers. 9pt (was 9.5) on the now-wider card so its second token
-            # (e.g. 정렬·합의·촉진·지원) wraps whole rather than orphaning a syllable.
+            # leader's focus (muted). The "리더" label sits on its own eyebrow line and the
+            # focus value drops to the next line, so the value claims the full card width
+            # and wraps only on its OWN internal space (e.g. 갈등 중재 / 규칙 합의) — never
+            # mid-token. Inlining "리더: " before the value ate first-line width and forced
+            # an orphan syllable (정/렬, 합/의, 촉/진); the label/value split is robust for
+            # any input because the prefix no longer competes with the value for a line.
             if focus:
-                add_text(slide, px + ipad, ty, cw - 2 * ipad,
-                         cy + ch - ty - ipad, "리더: " + focus,
-                         size=9, bold=False, color=Palette.GREY_600,
-                         align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.TOP)
+                fbox = slide.shapes.add_textbox(px + ipad, ty,
+                                                cw - 2 * ipad, cy + ch - ty - ipad)
+                ftf = fbox.text_frame
+                ftf.word_wrap = True
+                ftf.vertical_anchor = MSO_ANCHOR.TOP
+                ftf.margin_left = 0; ftf.margin_right = 0
+                ftf.margin_top = 0; ftf.margin_bottom = 0
+                pe = ftf.paragraphs[0]; pe.alignment = PP_ALIGN.CENTER
+                re_ = pe.add_run(); re_.text = "리더"
+                re_.font.size = Pt(8); re_.font.bold = True
+                re_.font.name = FONT; re_.font.color.rgb = Palette.GREY_400
+                pv = ftf.add_paragraph(); pv.alignment = PP_ALIGN.CENTER
+                rv = pv.add_run(); rv.text = focus
+                rv.font.size = Pt(9); rv.font.bold = False
+                rv.font.name = FONT; rv.font.color.rgb = Palette.GREY_600
 
     return left, top, width, height
 

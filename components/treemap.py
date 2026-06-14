@@ -6,7 +6,7 @@ whole". The largest item is the highlight (ACCENT); the rest are muted greys/nav
 """
 from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
 from pptx.util import Inches, Pt
-from .theme import Palette, add_text, add_rect, add_action_title, add_callout, MARGIN
+from .theme import Palette, add_text, add_rect, add_action_title, add_callout, ink_on, MARGIN
 
 # Treemap ramp: teal stays the ONLY accent (the dominant tile); everything else is
 # navy + greys so the eye goes straight to the highlight. No secondary (orange) accent.
@@ -90,9 +90,10 @@ def add_treemap(slide, left, top, width, height, items, colors=None,
         ch = max(rh - gap, 1)
         fill = colors[rank % len(colors)]
         add_rect(slide, rx, ry, cw, ch, fill=fill)
-        # label color: white on the dark tiles (accent/navy/dark+mid grey), ink on the light ones
-        dark = fill in (Palette.ACCENT, Palette.NAVY, Palette.GREY_900, Palette.GREY_600)
-        txt_color = Palette.WHITE if dark else Palette.GREY_900
+        # label color: pick by the fill's actual luminance (single source of truth) so the
+        # text always clears contrast — white on dark fills (navy/teal/dark grey), charcoal
+        # ink on light ones. Replaces a hard-coded fill set that mis-coloured the navy tile.
+        txt_color = ink_on(fill)
         share = 100.0 * val / total
         pad = int(Inches(0.07))
         # only label tiles big enough to hold text; scale detail to tile size

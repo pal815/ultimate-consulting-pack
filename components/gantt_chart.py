@@ -136,24 +136,35 @@ def add_gantt(slide, left, top, width, height, rows, months=12, label_w=Inches(2
                              anchor=MSO_ANCHOR.MIDDLE)
 
         # milestone diamonds on this row — always ACCENT2 (orange) so the
-        # "마일스톤" legend key has a single, truthful referent on every row
+        # "마일스톤" legend key has a single, truthful referent on every row.
+        # A NAVY edge lifts the diamond off the white plot band (the bare fill
+        # read as a pale wash at projection size — QA contrast fix).
         for ms in r.get("milestones", []):
             d = int(barh * 0.6)
             cx = mx(ms)
             add_rect(slide, int(cx - d / 2), int(ry + (row_h - d) / 2), d, d,
-                     fill=Palette.ACCENT2, shape=MSO_SHAPE.DIAMOND)
+                     fill=Palette.ACCENT2, line=Palette.NAVY, line_w=Pt(1.25),
+                     shape=MSO_SHAPE.DIAMOND)
 
     # ── today marker over the plot ───────────────────────────────────────────
-    # Caption sits ABOVE the grid (top of the today line) so it never collides
-    # with the legend that runs along the bottom of the slide.
+    # The line spans the plot; its "오늘" caption is lifted into the clear band
+    # ABOVE the month/quarter axis labels (a vertical offset, not overlapping the
+    # "5월" head as it used to). A filled ACCENT2 pill with white text gives it
+    # legend-strength contrast on the white slide instead of pale orange text.
     if today is not None:
         tx = mx(today)
         add_rect(slide, int(tx - Pt(1.0)), plot_y, int(Pt(2.0)), plot_h,
                  fill=Palette.ACCENT2)
-        cap_h = int(Inches(0.22))
-        add_text(slide, int(tx - Inches(0.4)), int(plot_y - cap_h - Pt(1)),
-                 int(Inches(0.8)), cap_h, "오늘", size=9, bold=True,
-                 color=Palette.ACCENT2, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.BOTTOM)
+        cap_h = int(Inches(0.2))
+        cap_w = int(Inches(0.52))
+        # sit the pill above the whole head band (top) so it clears both the
+        # quarter row and the month row; clamp x so it stays inside the plot.
+        cap_x = min(max(int(tx - cap_w / 2), plot_x), plot_x + plot_w - cap_w)
+        cap_y = int(top - cap_h - Pt(2))
+        add_rect(slide, cap_x, cap_y, cap_w, cap_h, fill=Palette.ACCENT2,
+                 shape=MSO_SHAPE.ROUNDED_RECTANGLE)
+        add_text(slide, cap_x, cap_y, cap_w, cap_h, "오늘", size=9, bold=True,
+                 color=Palette.WHITE, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
 
     # baseline under the plot
     add_rect(slide, plot_x, plot_y + plot_h, plot_w, Pt(1), fill=Palette.GREY_400)

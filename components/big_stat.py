@@ -6,10 +6,29 @@ ACCENT number, a one-line so-what beneath, and an optional row of 2-3 supporting
 Data-ink discipline: nothing competes with the hero number. Self-contained autoshapes (no native
 chart) so every element stays editable in PowerPoint.
 """
+import re
+
 from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
 from pptx.util import Inches, Pt
 from .theme import (Palette, FONT, add_text, add_rect,
                     add_action_title, MARGIN)
+
+# Currency glyphs whose advance width hugs the next digit in many fonts (notably
+# Arial), so "₩1.2조"/"¥120" render with the symbol visually fused to the "1".
+# Insert a hair space (U+200A) after such a symbol when it directly precedes a
+# digit so the symbol reads as a separate token without looking like padding.
+_TIGHT_CURRENCY = "₩¥￦￥"  # ₩ ¥ ￦ ￥
+_HAIR_SPACE = " "
+_CURRENCY_DIGIT = re.compile(r"([" + _TIGHT_CURRENCY + r"])(?=\d)")
+
+
+def _space_currency(text):
+    """Separate a tight currency symbol from a following digit (e.g. "₩1.2조").
+    Idempotent and safe on any string — only fires when a symbol abuts a digit,
+    and never doubles an existing space."""
+    if not text:
+        return text
+    return _CURRENCY_DIGIT.sub(r"\1" + _HAIR_SPACE, text)
 
 
 def add_big_stat(slide, left, top, width, height, value, label="", context="",
@@ -35,7 +54,8 @@ def add_big_stat(slide, left, top, width, height, value, label="", context="",
     # the hero number
     num_top = top + int(Inches(0.55))
     num_h = hero_h - int(Inches(0.55)) - (int(Inches(0.6)) if context else 0)
-    add_text(slide, left, num_top, width, num_h, value, size=value_size, bold=True,
+    add_text(slide, left, num_top, width, num_h, _space_currency(value),
+             size=value_size, bold=True,
              color=Palette.ACCENT, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
 
     # one-line so-what beneath the number
@@ -56,7 +76,8 @@ def add_big_stat(slide, left, top, width, height, value, label="", context="",
         for i, s in enumerate(substats):
             sx = left + i * (sw + gap)
             add_text(slide, sx, sy + int(Inches(0.18)), sw, int(Inches(0.55)),
-                     s.get("value", ""), size=30, bold=True, color=Palette.INK,
+                     _space_currency(s.get("value", "")), size=30, bold=True,
+                     color=Palette.INK,
                      align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
             add_text(slide, sx, sy + int(Inches(0.73)), sw, int(Inches(0.34)),
                      s.get("label", ""), size=10.5, color=Palette.GREY_600,

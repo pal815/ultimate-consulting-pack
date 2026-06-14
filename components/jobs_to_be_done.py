@@ -18,7 +18,26 @@ from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
 from pptx.enum.shapes import MSO_SHAPE
 from pptx.util import Inches, Pt, Emu
 from .theme import (Palette, SERIES, FONT, add_text, add_rect,
-                    add_action_title, add_callout, add_legend, MARGIN)
+                    add_action_title, add_callout, add_legend, MARGIN,
+                    lum, ink_on)
+
+
+def _arrow_text_colors(fill):
+    """Luminance-driven text trio for a force arrow, so left (navy) and right (grey)
+    arrows reach the SAME contrast regardless of fill.
+
+    Returns (label, caption, body) colours chosen off the fill's luminance:
+      • dark fill  → crisp WHITE label, with the EN caption / body a hair softer (GREY_200)
+        but still high-contrast on navy;
+      • light fill → charcoal (GREY_900) label via ink_on, with the EN caption / body in
+        GREY_900 too (NOT the washed GREY_600 that QA flagged as low-contrast on grey).
+    Single source of truth: every colour derives from `fill`, so any theme/palette stays balanced."""
+    label = ink_on(fill)                                   # WHITE on dark, GREY_900 on light
+    if lum(fill) < 0.52:                                   # dark arrow (e.g. navy)
+        caption = body = Palette.GREY_200                  # soft-white, reads clearly on navy
+    else:                                                  # light arrow (e.g. grey)
+        caption = body = Palette.GREY_900                  # charcoal — strong on light grey
+    return label, caption, body
 
 
 # The canonical four forces. Each: (ko_label, en_caption, one_line_body).
@@ -111,22 +130,26 @@ def add_jtbd(slide, left, top, width, height, progress=None, inertia=None,
 
     # ── progress forces (left → right, navy): push then pull ──
     pf_fill = Palette.NAVY
+    pf_label, pf_cap, pf_body = _arrow_text_colors(pf_fill)
     for i, (ko, en, body) in enumerate(progress[:2]):
         ay = top_t if i == 0 else bot_t
         _force_arrow(slide, left, ay, arrow_w, arrow_h, MSO_SHAPE.RIGHT_ARROW,
                      fill=pf_fill, label=ko, en=en, body=body,
-                     text_color=Palette.WHITE, en_color=Palette.GREY_200,
-                     body_color=Palette.GREY_200, align=PP_ALIGN.LEFT)
+                     text_color=pf_label, en_color=pf_cap,
+                     body_color=pf_body, align=PP_ALIGN.LEFT)
 
     # ── inertia forces (right → left, grey): anxiety then habit ──
+    # text colours derive from the SAME fill via _arrow_text_colors, so the grey arrows'
+    # EN caption / body land on charcoal (not washed GREY_600) and match the navy side's contrast.
     if_fill = Palette.GREY_400
+    if_label, if_cap, if_body = _arrow_text_colors(if_fill)
     ix = sw_l + sw_w + gap
     for i, (ko, en, body) in enumerate(inertia[:2]):
         ay = top_t if i == 0 else bot_t
         _force_arrow(slide, ix, ay, arrow_w, arrow_h, MSO_SHAPE.LEFT_ARROW,
                      fill=if_fill, label=ko, en=en, body=body,
-                     text_color=Palette.INK, en_color=Palette.GREY_600,
-                     body_color=Palette.GREY_600, align=PP_ALIGN.RIGHT)
+                     text_color=if_label, en_color=if_cap,
+                     body_color=if_body, align=PP_ALIGN.RIGHT)
 
     # ── side captions: PROGRESS pushes change, INERTIA resists it ──
     cap_h = int(Inches(0.26))

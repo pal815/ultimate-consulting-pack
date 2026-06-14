@@ -25,7 +25,7 @@ _QUAD = {
 
 def add_bcg_matrix(slide, left, top, width, height, businesses, colors=None,
                    highlight=None, x_split=1.0, y_split=None,
-                   x_title="상대적 시장점유율 →", y_title="시장 성장률 →"):
+                   x_title="상대적 시장점유율 (높음 ← 낮음)", y_title="시장 성장률 →"):
     """businesses: list of dicts {"label": str, "growth": float, "share": float,
        "revenue": float}. `growth` is the Y axis (%), `share` the X axis (relative
        share, 1.0 = parity with the largest rival), `revenue` sizes the bubble.

@@ -121,15 +121,26 @@ def add_pareto(slide, left, top, width, height, items, ref=0.80,
         _connector(slide, x1, y1, x2, y2, seg_t, line_color)
 
     # markers + cumulative % labels
+    # Labels sit up-and-to-the-right of each marker instead of centered on it, so they
+    # clear both the marker glyph and the bar's value label (which is centered directly
+    # above the same x). Up-right is always away from the monotonically rising line, so
+    # this stays collision-free for arbitrary inputs. The last marker hugs the right edge
+    # of the plot, so flip its label to the left to keep it on-canvas.
     mk = int(Inches(0.085))
+    lbl_w = int(Inches(0.62))
+    dx = int(Inches(0.10))                       # horizontal nudge off the marker
+    dy = int(Inches(0.30))                        # vertical nudge above the marker
     for i, c in enumerate(cum):
         cx, cy = int(centers[i]), y_of(c)
         add_rect(slide, cx - mk // 2, cy - mk // 2, mk, mk,
                  fill=Palette.WHITE, line=line_color, line_w=Pt(1.6),
                  shape=MSO_SHAPE.OVAL)
-        add_text(slide, cx - int(Inches(0.45)), int(cy - Inches(0.34)),
-                 Inches(0.9), Inches(0.22), f"{c*100:.0f}%",
-                 size=9.5, bold=True, color=line_color, align=PP_ALIGN.CENTER)
+        last = (i == n - 1)
+        lx = cx - dx - lbl_w if last else cx + dx
+        align = PP_ALIGN.RIGHT if last else PP_ALIGN.LEFT
+        add_text(slide, lx, cy - dy,
+                 lbl_w, Inches(0.22), f"{c*100:.0f}%",
+                 size=9.5, bold=True, color=line_color, align=align)
 
     return chart
 

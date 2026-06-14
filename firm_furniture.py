@@ -225,12 +225,12 @@ def cover(slide, tok, title, subtitle=None, meta=None):
         add_text(slide, fx + Inches(0.25), fy + Inches(0.3), Inches(8.0), Inches(1.9),
                  title, size=30, bold=True, color=RGBColor(0xFF, 0xFF, 0xFF))
         if subtitle:
-            add_text(slide, fx + Inches(0.27), fy + Inches(2.35), Inches(8.5), Inches(0.5),
+            add_text(slide, fx + Inches(0.27), fy + Inches(2.62), Inches(8.5), Inches(0.5),
                      subtitle, size=14, color=RGBColor(0xFF, 0xFF, 0xFF))
         _wordmark(slide, firm, W - Inches(1.6), H - Inches(0.7), True, accent)
         add_text(slide, W - Inches(6.2), H - Inches(0.66), Inches(4.5), Inches(0.4),
                  "Shape the future with confidence", size=12,
-                 color=RGBColor(0xFF, 0xFF, 0xFF), align=PP_ALIGN.RIGHT)
+                 color=_rgb("#FFE600"), align=PP_ALIGN.RIGHT)
 
     elif firm == "bcg":
         _ground(slide, _rgb("#000000"))
@@ -240,7 +240,7 @@ def cover(slide, tok, title, subtitle=None, meta=None):
                  size=34, bold=True, color=RGBColor(0xFF, 0xFF, 0xFF))
         if subtitle:
             add_text(slide, Inches(0.82), Inches(4.7), Inches(7.0), Inches(0.7), subtitle,
-                     size=15, color=_rgb("#21C463"))
+                     size=15, color=_rgb("#7DF473"))
         _wordmark(slide, firm, Inches(0.8), Inches(0.55), True, accent)
 
     elif firm == "accenture":
@@ -251,7 +251,7 @@ def cover(slide, tok, title, subtitle=None, meta=None):
                  size=34, bold=True, color=RGBColor(0xFF, 0xFF, 0xFF))
         if subtitle:
             add_text(slide, Inches(0.82), Inches(4.8), Inches(7.0), Inches(0.7), subtitle,
-                     size=15, color=_rgb("#C9A8FF"))
+                     size=15, color=_rgb("#E4D6FF"))
         _wordmark(slide, firm, Inches(0.8), Inches(0.55), True, accent)
 
     elif firm == "kpmg":
@@ -262,7 +262,7 @@ def cover(slide, tok, title, subtitle=None, meta=None):
                  size=33, bold=True, color=RGBColor(0xFF, 0xFF, 0xFF))
         if subtitle:
             add_text(slide, Inches(0.82), Inches(4.8), Inches(7.0), Inches(0.7), subtitle,
-                     size=15, color=_rgb("#C2D4F4"))
+                     size=15, color=_rgb("#D8E2F9"))
         _wordmark(slide, firm, Inches(0.8), Inches(0.55), True, accent)
 
     elif firm == "deloitte":
@@ -297,7 +297,7 @@ def cover(slide, tok, title, subtitle=None, meta=None):
                  size=34, bold=True, color=RGBColor(0xFF, 0xFF, 0xFF), font="Georgia")
         if subtitle:
             add_text(slide, Inches(0.92), Inches(4.7), Inches(9.0), Inches(0.6), subtitle,
-                     size=15, color=_rgb("#CDEBFC"))
+                     size=15, color=_rgb("#DEF2FE"))
         _wordmark(slide, firm, Inches(0.9), Inches(0.6), True, accent)
 
     elif firm == "bain":
@@ -321,12 +321,12 @@ def cover(slide, tok, title, subtitle=None, meta=None):
                  size=34, bold=True, color=RGBColor(0xFF, 0xFF, 0xFF))
         if subtitle:
             add_text(slide, Inches(0.92), Inches(4.6), Inches(9.0), Inches(0.6), subtitle,
-                     size=15, color=_rgb("#CFD8E2"))
+                     size=15, color=_rgb("#E6EBF2"))
 
     if meta:
         on_dark = _is_dark_cover(firm) or firm in ("mckinsey", "neutral")
         add_text(slide, Inches(0.9), H - Inches(0.5), Inches(9.0), Inches(0.35), meta, size=10.5,
-                 color=RGBColor(0xCC, 0xCC, 0xCC) if on_dark else C.Palette.GREY_600)
+                 color=RGBColor(0xB6, 0xC2, 0xD2) if on_dark else C.Palette.GREY_600)
     return slide
 
 

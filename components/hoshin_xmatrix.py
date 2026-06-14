@@ -167,15 +167,34 @@ def add_hoshin_xmatrix(slide, left, top, width, height,
     #    they sit clear of the diagonals (which run to the corners) and read as the four
     #    labelled flows the X joins. The TOP arm is the ACCENT; the rest are navy/grey. ─
     hd = int(Inches(0.27))
+    hd_v = hd + int(Inches(0.06))            # taller white box for the rotated L/R pills
     pill_w = int(Inches(1.55))               # horizontal pill (top/bottom)
-    pill_v = int(Inches(1.15))               # vertical run of the rotated pill (left/right)
+    edge_in = int(Inches(0.05))              # pill's inward offset from the centre edge
 
-    def _pill(px, py, pw, ph, label, color, rot=0):
-        chip = add_rect(slide, int(px), int(py), int(pw), int(ph), fill=Palette.WHITE,
+    # ── Vertical run of the rotated L/R pills, sized so the navy X never crosses the
+    # white box (QA fix: the diagonal was grazing "개선 우선과제"). The two diagonals run
+    # corner→corner, so at horizontal distance dx inward from a centre edge they sit
+    # ±(chh/2)·(1 − 2·dx/cw) off the midline. The pill's inner face reaches dx_in inward;
+    # we cap the half-run at the diagonal's clearance there, minus a white margin, while
+    # keeping enough run to hold the longest label without clipping. ──────────────────
+    L_LABEL, R_LABEL = "핵심 지표", "개선 우선과제"   # rotated pill labels
+    longest = max(len(L_LABEL), len(R_LABEL))
+    need = int(Inches(0.16) + Inches(0.115) * longest)   # run to fit ~longest Hangul glyphs
+    dx_in = edge_in + hd_v                   # inner face's inward reach from the edge
+    clear = (chh / 2.0) * (1 - 2.0 * dx_in / cw) if cw else chh / 2.0
+    cap = int(2 * (clear - int(Pt(3))))      # max run that keeps the X off the white box
+    pill_v = max(int(Inches(0.7)), min(need, cap))
+
+    def _pill_c(ccx, ccy, pw, ph, label, color, rot=0):
+        """Place a pill by its VISUAL centre (ccx, ccy). The box is built pw×ph then
+        rotated about its own centre, so giving the centre directly keeps placement
+        correct for the rotated left/right pills (no fragile pre-rotation offset math)."""
+        px, py = int(ccx - pw / 2), int(ccy - ph / 2)
+        chip = add_rect(slide, px, py, int(pw), int(ph), fill=Palette.WHITE,
                         line=color, line_w=Pt(1.0), shape=MSO_SHAPE.ROUNDED_RECTANGLE)
         if rot:
             chip.rotation = rot
-        tb = add_text(slide, int(px), int(py), int(pw), int(ph), label, size=10.5,
+        tb = add_text(slide, px, py, int(pw), int(ph), label, size=10.5,
                       bold=True, color=color, align=PP_ALIGN.CENTER,
                       anchor=MSO_ANCHOR.MIDDLE)
         tb.text_frame.word_wrap = False
@@ -184,18 +203,19 @@ def add_hoshin_xmatrix(slide, left, top, width, height,
 
     midx = cx0 + cw // 2
     midy = cy0 + chh // 2
+    # Rotated L/R pills carry the taller hd_v white box; its inner face sits dx_in inside
+    # the centre edge, so the visual centre is dx_in − hd_v/2 from the edge.
+    inset = dx_in - hd_v // 2
     # TOP — annual objectives (ACCENT)
-    _pill(midx - pill_w // 2, cy0 + int(Inches(0.05)), pill_w, hd,
-          "연간 목표", Palette.ACCENT)
+    _pill_c(midx, cy0 + edge_in + hd // 2, pill_w, hd,
+            "연간 목표", Palette.ACCENT)
     # BOTTOM — long-term strategy
-    _pill(midx - pill_w // 2, cyb - int(Inches(0.05)) - hd, pill_w, hd,
-          "장기 전략", Palette.GREY_600)
+    _pill_c(midx, cyb - edge_in - hd // 2, pill_w, hd,
+            "장기 전략", Palette.GREY_600)
     # LEFT — targets / metrics (rotated 270°: box built wide-short, then rotated)
-    _pill(cx0 + int(Inches(0.05)) + pill_v // 2 - hd // 2, midy - pill_v // 2,
-          pill_v, hd, "핵심 지표", Palette.NAVY, rot=270)
+    _pill_c(cx0 + inset, midy, pill_v, hd_v, L_LABEL, Palette.NAVY, rot=270)
     # RIGHT — improvement priorities (rotated 90°)
-    _pill(cxr - int(Inches(0.05)) - pill_v // 2 - hd // 2, midy - pill_v // 2,
-          pill_v, hd, "개선 우선과제", Palette.NAVY, rot=90)
+    _pill_c(cxr - inset, midy, pill_v, hd_v, R_LABEL, Palette.NAVY, rot=90)
 
     # ── the four arms on the edge cells ──────────────────────────────────────────────
     # TOP (annual objectives) — the ACCENT message arm

@@ -53,12 +53,12 @@ def _node(slide, cx, cy, d, fill, line, ko, en, note):
                      bold=True, color=Palette.WHITE, align=PP_ALIGN.CENTER,
                      anchor=MSO_ANCHOR.MIDDLE)
     en_tb.text_frame.word_wrap = False
-    # Note: inscribed-chord width + word wrap so long notes fold to a clean 2nd line
-    # inside the circle body (MIDDLE-anchored over the lower midriff, not the edge).
-    tw_note = int(d * 0.74)
+    # Note: use a WIDE chord (0.95·d) so a short Korean note wraps at a word boundary into
+    # ~2 clean lines instead of shattering into single syllables in a narrow column.
+    tw_note = int(d * 0.95)
     tx_note = int(cx - tw_note / 2)
-    note_tb = add_text(slide, tx_note, ty + int(th * 0.66), tw_note, int(th * 0.40), note,
-                       size=7, color=Palette.WHITE, align=PP_ALIGN.CENTER,
+    note_tb = add_text(slide, tx_note, ty + int(th * 0.64), tw_note, int(th * 0.42), note,
+                       size=7.5, color=Palette.WHITE, align=PP_ALIGN.CENTER,
                        anchor=MSO_ANCHOR.MIDDLE)
     note_tb.text_frame.word_wrap = True
 
@@ -153,13 +153,13 @@ def demo(slide):
     add_action_title(slide, "7P를 하나의 시스템으로 정렬해야 차별화된 서비스 경험이 완성된다",
                      kicker="서비스 마케팅 믹스 (7P)", source="출처: 예시 데이터 · 7개 요소")
     add_marketing_7p(slide, MARGIN, Inches(2.0), Inches(8.0), Inches(4.3),
-                     ["프리미엄 멤버십 패키지",
-                      "구독형 가치 기반 가격",
-                      "앱·매장 옴니채널",
-                      "타깃 디지털 캠페인",
-                      "전문 상담 인력 육성",
-                      "표준화된 응대 프로세스",
-                      "매장·앱 UX 일관성"],
+                     ["프리미엄 멤버십",
+                      "구독형 가치 가격",
+                      "옴니채널",
+                      "타깃 캠페인",
+                      "전문 상담 인력",
+                      "표준 응대 절차",
+                      "UX 일관성"],
                      levers=[("제품",   "Product"),
                              ("가격",   "Price"),
                              ("유통",   "Place"),
