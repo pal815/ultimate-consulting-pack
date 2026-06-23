@@ -2,6 +2,7 @@
 from .theme import (
     Palette, SERIES, FONT, set_widescreen, blank_slide,
     add_text, add_rect, add_action_title, add_callout, add_legend,
+    lum, ink_on,
     SLIDE_W, SLIDE_H, MARGIN, CONTENT_TOP, CONTENT_W,
 )
 

@@ -5,6 +5,6 @@
   "author": "pal815",
   "keywords": ["slides", "presentation", "consulting", "mckinsey", "bcg", "bain", "deloitte", "pwc", "ey", "kpmg", "accenture", "pptx", "strategy", "template", "brand"],
   "skills": ["./SKILL.md"],
-  "agents": ["./agents/deck-architect.md", "./agents/visual-qa.md"],
+  "agents": ["./agents/deck-architect.md", "./agents/phrasing-polish.md", "./agents/visual-qa.md"],
   "commands": ["./commands/ultimate-consulting-pack.md"]
 }

@@ -89,17 +89,23 @@ import components as C, theme_engine as TE, firm_furniture as F
    to SCQA; run the Ghost Deck Test; emit `storyline.json` (schema at `$SKILL/reference/storyline.schema.json`).
    Use `reference/library/storyline-patterns.md` (진단→KPI→로드맵 4단계 문법) and `phrasing-library.md`
    for Korean action-title grammar. **No visuals this pass.**
-2. **Pick the firm theme.** `TE.apply_theme("<firm>")`. The whole library adopts the palette. Match
+2. **Polish the phrasing** — `phrasing-polish` subagent. Refine the storyline's TEXT (titles, evidence,
+   callouts, S/C/Q/A) into partner-grade consulting Korean per `$SKILL/reference/phrasing-library.md`
+   (topic labels → so-what sentences; hedges & AI-tells stripped; recommendations grounded) **without
+   changing any number, name, quote, or causal link**. Edit `storyline.json` in place. This is the
+   *writing* pass that complements the *visual* one in step 6.
+3. **Pick the firm theme.** `TE.apply_theme("<firm>")`. The whole library adopts the palette. Match
    the client/brand, or default to `neutral`. Firm graphic anatomy is in `reference/firms/<firm>.md`.
-3. **Select ONE hero visual per slide** — `reference/CATALOG.md` (data-shape → component). Complex MBB
+4. **Select ONE hero visual per slide** — `reference/CATALOG.md` (data-shape → component). Complex MBB
    diagrams come from `components/`; never approximate with text boxes. Open/break with `firm_furniture`
    (`cover`/`divider`/`brand_board`/`agenda`/`closing`).
-4. **Build the .pptx** from `storyline.json`: iterate `slides[]`, route each by `data_shape`/`component_hint`.
+5. **Build the .pptx** from `storyline.json`: iterate `slides[]`, route each by `data_shape`/`component_hint`.
    See `build/build_200.py` as a worked reference for theming + furniture + component calls.
-5. **Visual-QA loop — MANDATORY.** Render with `python "$SKILL/scripts/render_lo.py" deck.pptx --out ./render`
+6. **Visual-QA loop — MANDATORY.** Render with `python "$SKILL/scripts/render_lo.py" deck.pptx --out ./render`
    then hand PNGs to a FRESH `visual-qa` subagent: "Assume there are problems — find them." Check
    **layout** (overlap, overflow, alignment, contrast, dark-ground legibility, stray placeholders) and
-   **logic** (action-title test, titles-only story). At least one fix-and-verify cycle before done.
+   **logic + phrasing** (action-title test, titles-only story, any draft/AI-flavored sentence). At least
+   one fix-and-verify cycle before done.
 
 ## Pipeline notes
 - Native `.pptx` (editable, client-shareable) is the default — `components/` + `firm_furniture`.
@@ -114,5 +120,7 @@ import components as C, theme_engine as TE, firm_furniture as F
 - Prose paragraphs / decorative boxes carrying no logic.
 - Two messages on one slide ("and/그리고" in the title).
 - A chart chosen for looks, not because the data shape demands it.
+- Draft/AI-flavored phrasing — hedging ("~인 것으로 보인다"), 번역투 ("~을 통해 ~화하다"), empty
+  adjectives, uniform robotic rhythm, meta narration — instead of dry partner register (step 2).
 - White text on a white-ground component, or unreadable text on a dark firm cover.
 - Declaring done without a render-and-inspect pass.
